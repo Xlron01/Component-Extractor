@@ -579,6 +579,162 @@ const WebGLLiveProcessor = {
   }
 };
 
+// ── PROCESSOR 4c: Generic WebGL command replay (fallback, no recipes) ──────────
+// Reads the log captured by the document_start MAIN-world recorder and emits a
+// standalone replay of the recorded draw calls. A static compositor frame is
+// embedded underneath and is revealed automatically if replay setup fails.
+function buildGenericReplayScript(log, images) {
+  const setup = [];
+  const frames = [];
+  let current = [];
+  for (const e of log) {
+    if (e.m === 'clear' && current.length) { frames.push(current); current = []; }
+    current.push(e);
+  }
+  if (current.length) frames.push(current);
+
+  return `(function(){
+var SETUP=${JSON.stringify(setup)}, FRAMES=${JSON.stringify(frames)}, IMAGES=${JSON.stringify(images)};
+var c=document.querySelector('canvas[data-suid-generic-replay]');
+if(!c||!FRAMES.length)return;
+var fallback=c.parentNode&&c.parentNode.querySelector('img[data-suid-static-fallback]');
+var gl=c.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true});
+function fail(e){window.__suidReplayError=String(e);if(fallback)fallback.style.display='block';c.style.display='none';}
+if(!gl){fail('WebGL2 unavailable');return;}
+var map=new Map(), IMG={}, pending=Object.keys(IMAGES).length;
+var CREATE=new Set(['createShader','createProgram','createBuffer','createTexture','createFramebuffer','createRenderbuffer','createVertexArray','createSampler']);
+Object.keys(IMAGES).forEach(function(k){var im=new Image();im.onload=im.onerror=function(){IMG[k]=this;pending--;};im.src=IMAGES[k];});
+function dec(v){
+ if(v===null||v===undefined)return v;
+ if(v&&v.__obj!==undefined)return map.get(v.__obj)||null;
+ if(v&&v.__buf){var bin=atob(v.data),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  if(v.__buf==='Uint8Array')return u; if(v.__buf==='Uint16Array')return new Uint16Array(u.buffer);
+  if(v.__buf==='Int32Array')return new Int32Array(u.buffer); if(v.__buf==='Float32Array')return new Float32Array(u.buffer); return u;}
+ if(v&&v.__img)return IMG[v.__img]||null;
+ if(v&&v.__dataUrl)return IMG[v.__dataUrl]||null;
+ if(Array.isArray(v))return v.map(dec);
+ return v;
+}
+function run(e){var a=e.a.map(dec);var r;
+ if(e.m==='getUniformLocation'){r=gl.getUniformLocation.apply(gl,a);if(e.r)map.set(e.r,r);return;}
+ if(e.m==='getAttribLocation'){gl.getAttribLocation.apply(gl,a);return;}
+ r=gl[e.m].apply(gl,a);if(e.r&&CREATE.has(e.m))map.set(e.r,r);
+}
+var ready=false;
+function tick(){requestAnimationFrame(tick);if(pending>0||!ready)return;
+ var f=FRAMES[fi%FRAMES.length];try{for(var i=0;i<f.length;i++)run(f[i]);}catch(err){fail(err);ready=false;return;}
+ var ge=gl.getError();if(ge!==0){fail('GL error during frame: '+ge);ready=false;return;}
+ fi++;window.__suidReplayFrames=fi;
+}
+var fi=0;
+function start(){try{SETUP.forEach(run);}catch(err){fail(err);return;}
+ if(gl.getError()!==0){fail('GL error after setup: '+gl.getError());return;}
+ if(fallback)fallback.style.display='none';
+ ready=true;
+}
+(function wait(){if(pending>0){setTimeout(wait,80);return;}start();tick();})();
+})();`;
+}
+
+const GenericRecorderProcessor = {
+  name: 'GenericRecorderProcessor',
+
+  async process(context) {
+    if (context.liveWebGLCount) return; // Specialized recipe always wins.
+    const node = context.ownerDocument.getElementById('__suid_webgl_recording__');
+    if (!node || !node.textContent) return;
+    let data;
+    try { data = JSON.parse(node.textContent); } catch (_) { return; }
+    const log = data.log || [];
+    if (!log.length) return;
+
+    const images = {};
+    const fetchImage = (url) => new Promise((resolve, reject) => {
+      chrome.runtime.sendMessage({ action: 'fetchImageAsDataUrl', url }, (res) => {
+        if (chrome.runtime.lastError) return reject(chrome.runtime.lastError);
+        if (!res || !res.success) return reject(new Error(res && res.error || 'image fetch failed'));
+        resolve(res.dataUrl);
+      });
+    });
+    for (const e of log) {
+      for (const a of e.a || []) {
+        if (!a || typeof a !== 'object') continue;
+        if (a.__dataUrl && !images[a.__dataUrl]) images[a.__dataUrl] = a.__dataUrl;
+        if (a.__img && a.__img !== 'tainted' && !images[a.__img]) {
+          try { images[a.__img] = await fetchImage(a.__img); }
+          catch (_) { console.warn('[SUID] GenericRecorder image skipped:', a.__img.slice(0, 80)); }
+        }
+      }
+    }
+
+    const captureFrame = (rect) => new Promise((resolve, reject) => {
+      chrome.runtime.sendMessage({ action: 'captureCanvas', rect }, (res) => {
+        if (chrome.runtime.lastError) return reject(chrome.runtime.lastError);
+        if (!res || !res.success) return reject(new Error(res && res.error || 'capture failed'));
+        resolve(res.dataUrl);
+      });
+    });
+    const viewportRect = (el) => {
+      const r = el.getBoundingClientRect();
+      let x = r.left, y = r.top, win = el.ownerDocument.defaultView;
+      while (win && win !== win.top && win.frameElement) {
+        const fr = win.frameElement.getBoundingClientRect();
+        x += fr.left; y += fr.top; win = win.top;
+      }
+      return { x, y, width: r.width, height: r.height };
+    };
+
+    const originals = [context.originalElement, ...context.originalElement.querySelectorAll('canvas')];
+    const clones = [context.clonedElement, ...context.clonedElement.querySelectorAll('canvas')];
+    for (let i = 0; i < originals.length; i++) {
+      const orig = originals[i], cl = clones[i];
+      if (!orig || orig.tagName !== 'CANVAS' || !cl || cl.tagName !== 'CANVAS') continue;
+      const r = viewportRect(orig);
+      if (r.width < 2 || r.height < 2) continue;
+      const topWin = context.ownerWindow.top || context.ownerWindow;
+      const left = Math.max(0, Math.round(r.x));
+      const top = Math.max(0, Math.round(r.y));
+      const clip = {
+        x: left, y: top,
+        width: Math.min(Math.round(r.width), topWin.innerWidth - left),
+        height: Math.min(Math.round(r.height), topWin.innerHeight - top)
+      };
+
+      let staticUrl = null;
+      if (clip.width > 1 && clip.height > 1) {
+        try { staticUrl = await captureFrame(clip); } catch (_) {}
+      }
+      if (!staticUrl) continue; // keep the static path intact
+
+      const w = Math.round(r.width), hgt = Math.round(r.height);
+      const wrapper = context.ownerDocument.createElement('div');
+      wrapper.setAttribute('style', `position:relative;width:${w}px;height:${hgt}px;overflow:hidden;`);
+      wrapper.setAttribute('data-suid-generic-replay', 'true');
+
+      const fallback = context.ownerDocument.createElement('img');
+      fallback.src = staticUrl;
+      fallback.alt = '';
+      fallback.setAttribute('data-suid-static-fallback', 'true');
+      fallback.setAttribute('style', `position:absolute;inset:0;width:${w}px;height:${hgt}px;object-fit:cover;`);
+      wrapper.appendChild(fallback);
+
+      const live = context.ownerDocument.createElement('canvas');
+      live.width = w; live.height = hgt;
+      live.setAttribute('data-suid-generic-replay', 'true');
+      live.setAttribute('style', `position:absolute;inset:0;width:${w}px;height:${hgt}px;`);
+      wrapper.appendChild(live);
+
+      const script = context.ownerDocument.createElement('script');
+      script.textContent = buildGenericReplayScript(log, images);
+      wrapper.appendChild(script);
+
+      if (cl === context.clonedElement) context.clonedElement = wrapper;
+      else cl.replaceWith(wrapper);
+      context.genericReplayCount = (context.genericReplayCount || 0) + 1;
+    }
+  }
+};
+
 // ── PROCESSOR 4b: Canvas / WebGL visual freeze (compositor frame capture) ──────
 // A cloned <canvas> is blank: its pixels live in WebGL memory, not in the DOM.
 // toDataURL() is also blank for preserveDrawingBuffer:false contexts. The only
@@ -620,8 +776,8 @@ const CanvasFreezeProcessor = {
       const orig = originals[i];
       const cl = clones[i];
       if (!orig || orig.tagName !== 'CANVAS' || !cl || cl.tagName !== 'CANVAS') continue;
-      // A live WebGL replay already owns this canvas — don't freeze it over.
-      if (cl.hasAttribute('data-suid-live')) continue;
+      // A live WebGL replay (recipe or generic) already owns this canvas.
+      if (cl.hasAttribute('data-suid-live') || cl.hasAttribute('data-suid-generic-replay')) continue;
 
       const r = viewportRect(orig);
       if (r.width < 2 || r.height < 2) continue; // offscreen / collapsed canvas
@@ -874,6 +1030,7 @@ async function extractStandaloneElement(element) {
     UnicornProcessor,
     StyleFlatteningProcessor,
     WebGLLiveProcessor,
+    GenericRecorderProcessor,
     CanvasFreezeProcessor
   ];
 

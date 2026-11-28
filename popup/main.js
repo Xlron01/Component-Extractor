@@ -106,6 +106,29 @@ document.addEventListener('DOMContentLoaded', () => {
     );
   });
 
+  // ── Arm generic WebGL recorder (reloads the tab with a document_start hook) ─
+  const armWebGLBtn = document.getElementById('armWebGLBtn');
+  if (armWebGLBtn) {
+    armWebGLBtn.addEventListener('click', async () => {
+      try {
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        if (!tab) return;
+        armWebGLBtn.textContent = 'Arming…';
+        chrome.runtime.sendMessage({ action: 'armWebGLRecorder', tabId: tab.id }, (res) => {
+          if (chrome.runtime.lastError || !res || !res.success) {
+            armWebGLBtn.textContent = 'Arm failed';
+          } else {
+            armWebGLBtn.textContent = 'Armed ✓';
+          }
+          setTimeout(() => { armWebGLBtn.textContent = 'Arm WebGL Capture'; }, 2500);
+        });
+      } catch (err) {
+        armWebGLBtn.textContent = 'Arm failed';
+        setTimeout(() => { armWebGLBtn.textContent = 'Arm WebGL Capture'; }, 2500);
+      }
+    });
+  }
+
   // ── Listen for live extraction from content script ────────────────────────
   chrome.runtime.onMessage.addListener((request) => {
     if (request.action === 'elementExtracted') {

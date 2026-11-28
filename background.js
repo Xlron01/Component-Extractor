@@ -78,6 +78,29 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     return true;
   }
 
+  // ── Arm the generic WebGL recorder for the next page load ───────────────────
+  // document_start in MAIN world is required to see shader/program creation.
+  if (request.action === 'armWebGLRecorder') {
+    const SCRIPT_ID = 'suid-webgl-recorder';
+    const registration = {
+      id: SCRIPT_ID,
+      matches: ['<all_urls>'],
+      js: ['content/webgl-recorder.js'],
+      runAt: 'document_start',
+      world: 'MAIN',
+      persistAcrossSessions: false,
+    };
+    chrome.scripting.unregisterContentScripts({ ids: [SCRIPT_ID] })
+      .catch(() => {})
+      .then(() => chrome.scripting.registerContentScripts([registration]))
+      .then(() => {
+        if (request.tabId) chrome.tabs.reload(request.tabId);
+        sendResponse({ success: true });
+      })
+      .catch(err => sendResponse({ success: false, error: err.message }));
+    return true;
+  }
+
   // ── Fetch an image asset as an inline data URL (for live WebGL recipes) ────
   if (request.action === 'fetchImageAsDataUrl') {
     fetch(request.url)
