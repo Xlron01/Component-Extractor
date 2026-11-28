@@ -93,3 +93,17 @@ set `Visual = Verified` by itself.
 ```
 
 The validator must not modify the product HTML; it only observes.
+
+## Implementation addendum (commit `fbb48d9`)
+
+`validateHtml(html, detection, plan)` in `content/intelligence-core.js` implements the
+static checks. `runtimeProbe(html)` in `content/intelligence.js` creates a hidden
+`srcdoc` iframe with an injected error collector, samples two canvas data URLs ~450 ms
+apart, reads `__suidReplayFrames` / `__suidReplayError`, then removes the iframe.
+`mergeValidation()` upgrades `motion` to `Verified` only when a frame actually changed,
+and sets `runtime=Failed` on a replay error.
+
+Differences from the design: no automated visual comparison was implemented; visual
+stays `Not Tested`. Offline remains a static URL scan (no network-blocked browser run
+inside the extension). Interaction is `Partial` when a pointer handler is present, never
+`Verified`, because the probe does not drive new input. See `VALIDATION-RESULTS.md`.

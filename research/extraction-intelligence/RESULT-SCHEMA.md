@@ -114,3 +114,20 @@ ignore them. Persistence stays in `chrome.storage.local` key `extractedData`
 The user-facing card reads `status` + `strategy.selected` + `knownLimitations`;
 Diagnostics shows evidence, skipped strategies, and failure reasons. See
 `UX-PROPOSAL.md`.
+
+## Implementation addendum (commit `fbb48d9`)
+
+Implemented in `content/intelligence-core.js:createResult` with these differences from
+the design sketch:
+
+- `visual` is emitted as `Not Tested` unless an external visual comparison is supplied;
+  non-empty HTML alone is **not** treated as verified visual recovery.
+- `status.component` becomes `Requires Reload` when the planner flagged a missing
+  recorder log, even if `motion=Static`.
+- New strategy id `StaticCanvasRecovery` appears for canvases without an observed context.
+- Evidence is compact only: HTML byte count, markers, detection confidence and probe
+  flags. No screenshots or large assets are stored in the result.
+- Backward compatibility is asserted by tests: top-level `html`, `css`, `mode` remain
+  exactly as produced by the legacy engine.
+
+Real outputs are in `UNIFIED-RESULT-EXAMPLES.md`; test evidence in `REGRESSION-REPORT.md`.

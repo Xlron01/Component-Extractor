@@ -88,3 +88,14 @@ compatibility). Failures are recorded as structured events, not only `console.wa
 4. `chroma-current` → iframe route labelled with explicit frame-context reason, not silent static.
 5. Component with two canvases → per-node plan with two strategy records.
 6. Cross-origin iframe → `Failed / UnsupportedFrame` with evidence, not `Success`.
+
+## Implementation addendum (commit `fbb48d9`)
+
+`plan()` in `content/intelligence-core.js` implements the rules deterministically.
+One change from this document: an unobserved canvas uses the new
+`StaticCanvasRecovery` strategy instead of being labelled WebGL. Frame context is
+implemented by putting `IframeRecovery` before static canvas strategies whenever
+`ctx.frame !== 'none'`; the generic recorder is recorded as rejected with
+`FrameContextBypass`. Acceptance tests 1-6 above were exercised in
+`tests/intelligence.test.js` and the 13-case harness; results are in
+`REGRESSION-REPORT.md`.

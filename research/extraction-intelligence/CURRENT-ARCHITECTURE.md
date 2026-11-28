@@ -104,3 +104,27 @@ Mode B ──▶ clone element ──▶ 9 processors ──▶ assemble HTML �
 - **Cross-origin iframe**: explicitly warned and not recovered (`inspector.js:179-181`).
 - **Hidden site dependency**: Tailwind CDN (`extractor.js:213`) and Unicorn CDN
   (`extractor.js:286`) are injected; they are not original-site requests but are external.
+
+## Implementation addendum (commit `fbb48d9`)
+
+The cycle above now has an intelligence wrapper around steps 3-10:
+
+```
+inspector click → window.suidExtract(target)        [content/inspector.js:130-140]
+    → gatherSignals + classify                      [content/intelligence.js, intelligence-core.js]
+    → plan (eligible/selected/rejected)             [intelligence-core.js:plan]
+    → window.extractElementData(target)             [existing engines, unchanged]
+    → validateHtml + runtimeProbe                   [content/intelligence.js]
+    → createResult + storeEvidence                  [chrome.storage.local:extractionEvidence]
+    → popup renders capability badges + Diagnostics [popup/main.js:12-72]
+```
+
+`background.js:18` injects `intelligence-core.js` and `intelligence.js` before
+`inspector.js`. `content/webgl-recorder.js` gained an additive `getContext` hook and
+includes `contexts` in its DOM dump; the recorder command log format is unchanged.
+Existing fallback paths inside `extractor.js` are untouched; the orchestrator records
+them as `fallbacksAttempted` instead of replacing them.
+
+New strategy id introduced during implementation: `StaticCanvasRecovery` — used when a
+canvas exists but its drawing context was not observed. This avoids claiming WebGL
+recovery without evidence. See `IMPLEMENTATION-REPORT.md` for all deviations.
