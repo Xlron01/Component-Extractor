@@ -126,6 +126,13 @@ function finishExtraction(data) {
   });
 }
 
+// ── Extraction entry point: use the intelligence orchestrator when available ──
+// Falls back to the legacy engine call so older injection combinations keep working.
+function runExtraction(target) {
+  if (typeof window.suidExtract === 'function') return window.suidExtract(target);
+  return window.extractElementData(target);
+}
+
 // ── Click handler — quarantines clicked element and isolates it ───────────────
 function handleClick(e) {
   if (!isInspectorActive) return;
@@ -154,7 +161,7 @@ function handleClick(e) {
           inner.children.length === 1 && inner.firstElementChild.tagName !== 'SCRIPT'
             ? inner.firstElementChild
             : inner;
-        extractElementData(firstReal).then(data => {
+        runExtraction(firstReal).then(data => {
           tmpFrame.remove();
           finishExtraction(data);
         }).catch(err => {
@@ -171,7 +178,7 @@ function handleClick(e) {
     try {
       const inner = target.contentDocument && target.contentDocument.body;
       if (inner) {
-        extractElementData(inner.firstElementChild || inner)
+        runExtraction(inner.firstElementChild || inner)
           .then(finishExtraction)
           .catch(err => console.error('[SUID] Extraction failed:', err));
         return;
@@ -182,7 +189,7 @@ function handleClick(e) {
   }
 
   // ── Case 3: normal element on any website (isolates the exact element clicked) ──
-  extractElementData(target)
+  runExtraction(target)
     .then(finishExtraction)
     .catch(err => console.error('[SUID] Extraction failed:', err));
 }

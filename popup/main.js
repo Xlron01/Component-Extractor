@@ -8,11 +8,59 @@ document.addEventListener('DOMContentLoaded', () => {
   let isInspecting = false;
   let currentHtml  = '';
 
+  // ── Extraction Intelligence summary (capability statuses, not one boolean) ─
+  function renderIntelligence(data) {
+    const card = document.getElementById('intelSummary');
+    if (!card) return;
+    if (!data || !data.status || !data.schemaVersion) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+
+    document.getElementById('intelStrategy').textContent =
+      (data.strategy && data.strategy.selected) || 'Extraction';
+    document.getElementById('intelTech').textContent =
+      (data.detection && data.detection.technologies || [])
+        .map(t => `${t.name}: ${t.state}`).join(' · ') || 'Unknown';
+
+    const badge = document.getElementById('intelBadge');
+    const component = data.status.component || 'Unknown';
+    badge.textContent = component;
+    badge.className = 'intel-badge ' + String(component).toLowerCase().replace(/\s+/g, '-');
+
+    const caps = document.getElementById('intelCaps');
+    caps.textContent = '';
+    ['visual', 'motion', 'interaction', 'offline', 'runtime'].forEach(k => {
+      const span = document.createElement('span');
+      const st = data.status[k] || 'Not Tested';
+      span.textContent = `${k}: ${st}`;
+      if (/Verified/.test(st)) span.className = 'good';
+      else if (/Static|Not Recovered|Not Tested/.test(st)) span.className = 'neutral';
+      else span.className = 'warn';
+      caps.appendChild(span);
+    });
+
+    const warning = document.getElementById('intelWarning');
+    const limits = Array.isArray(data.knownLimitations) ? data.knownLimitations : [];
+    warning.textContent = data.strategy && data.strategy.requiresReload
+      ? 'Live WebGL capture requires Arm WebGL Capture, then reload the page.'
+      : (limits.length ? 'Limits: ' + limits.slice(0, 2).join(' · ') : '');
+
+    const diag = document.getElementById('intelDiagnostics');
+    diag.textContent = JSON.stringify({
+      detection: data.detection,
+      strategy: data.strategy,
+      fallbacks: data.fallbacksAttempted,
+      capabilities: data.capabilities,
+      failureReasons: data.failureReasons,
+      evidence: data.evidence
+    }, null, 2);
+  }
+
   // ── Helper: display raw HTML text in the code panel ──────────────────────
   function displayResult(data) {
     currentHtml = data.html || '';
     htmlCode.textContent = currentHtml;
     resultContainer.style.display = 'block';
+    renderIntelligence(data);
   }
 
   // ── Load previously extracted data on popup open ──────────────────────────

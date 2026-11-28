@@ -49,6 +49,42 @@ h2 {
 }
 .btn.danger:hover { background-color: #dc2626; }
 
+/* Extraction Intelligence summary ─────────────── */
+.intel-card {
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  background: #161b22;
+  font-size: 12px;
+}
+.intel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.intel-tech { color: #9ca3af; margin-top: 3px; }
+.intel-badge {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  padding: 3px 7px; border-radius: 10px; white-space: nowrap;
+  border: 1px solid #4b5563; color: #9ca3af;
+}
+.intel-badge.verified { background: #14532d; color: #86efac; border-color: #166534; }
+.intel-badge.static { background: #1f2937; color: #cbd5e1; }
+.intel-badge.partial, .intel-badge.requires-reload { background: #78350f; color: #fcd34d; border-color: #92400e; }
+.intel-badge.failed { background: #7f1d1d; color: #fca5a5; border-color: #991b1b; }
+.intel-caps { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.intel-caps span {
+  padding: 2px 6px; border-radius: 4px; background: #21262d;
+  border: 1px solid #30363d; font-size: 11px;
+}
+.intel-caps span.good { color: #86efac; }
+.intel-caps span.neutral { color: #cbd5e1; }
+.intel-caps span.warn { color: #fcd34d; }
+.intel-warning { color: #fcd34d; margin-top: 8px; }
+.intel-card details { margin-top: 9px; }
+.intel-card summary { cursor: pointer; color: #93c5fd; font-size: 11px; }
+.intel-card pre {
+  margin-top: 8px; font-size: 10px; max-height: 160px; overflow: auto;
+  white-space: pre-wrap; word-break: break-word;
+}
+
 /* Code Panel ─────────────────────────────────── */
 .code-header {
   display: flex;

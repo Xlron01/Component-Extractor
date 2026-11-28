@@ -13,6 +13,20 @@
     if (!S.ids.has(o)) S.ids.set(o, S.next++);
     return S.ids.get(o);
   };
+  // Direct evidence for the Detection Layer: which canvas got which context.
+  // This does not create a context; it only observes getContext calls.
+  try {
+    const origGetContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      const ctx = origGetContext.call(this, type, ...args);
+      try {
+        S.contexts = S.contexts || [];
+        S.contexts.push({ canvasId: id(this), type: String(type), ok: !!ctx });
+      } catch (_) {}
+      return ctx;
+    };
+  } catch (_) {}
+
   const b64 = (view) => {
     try {
       const u = new Uint8Array(view.buffer, view.byteOffset, view.byteLength);
@@ -84,7 +98,7 @@
       node.type = 'application/json';
       (document.head || document.documentElement).appendChild(node);
     }
-    node.textContent = JSON.stringify({ log: S.log, capturedAt: Date.now() });
+    node.textContent = JSON.stringify({ log: S.log, contexts: S.contexts || [], capturedAt: Date.now() });
     S.dumped = node.textContent;
     return S.dumped;
   }

@@ -15,7 +15,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
     chrome.scripting.executeScript({
       target: { tabId, allFrames: true },
-      files: ['content/extractor.js', 'content/inspector.js'],
+      files: ['content/extractor.js', 'content/intelligence-core.js', 'content/intelligence.js', 'content/inspector.js'],
     }).then(() => {
       // Send toggle only to the MAIN frame — iframes are passive (Mode A handled
       // by the main frame's srcdoc bypass, never need their own active inspector)
