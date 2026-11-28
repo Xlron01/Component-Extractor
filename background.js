@@ -50,6 +50,52 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     return true;
   }
 
+  // ── Capture a live canvas frame (WebGL / 2D) from the visible compositor ────
+  // Cloned <canvas> nodes are blank, and toDataURL() is blank when
+  // preserveDrawingBuffer is false. captureVisibleTab grabs what is really on
+  // screen, which is the only faithful static fallback for shader effects.
+  if (request.action === 'captureCanvas') {
+    const tab = sender.tab;
+    if (!tab || !tab.windowId) {
+      sendResponse({ success: false, error: 'No sender tab/window' });
+      return true;
+    }
+    const r = request.rect || {};
+    const clip = {
+      x: Math.max(0, Math.floor(r.x || 0)),
+      y: Math.max(0, Math.floor(r.y || 0)),
+      width: Math.max(1, Math.floor(r.width || 1)),
+      height: Math.max(1, Math.floor(r.height || 1))
+    };
+
+    chrome.tabs.captureVisibleTab(tab.windowId, { format: 'png', clip }, (dataUrl) => {
+      if (chrome.runtime.lastError) {
+        sendResponse({ success: false, error: chrome.runtime.lastError.message });
+        return;
+      }
+      sendResponse({ success: true, dataUrl });
+    });
+    return true;
+  }
+
+  // ── Fetch an image asset as an inline data URL (for live WebGL recipes) ────
+  if (request.action === 'fetchImageAsDataUrl') {
+    fetch(request.url)
+      .then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.blob();
+      })
+      .then(blob => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(blob);
+      }))
+      .then(dataUrl => sendResponse({ success: true, dataUrl }))
+      .catch(err => sendResponse({ success: false, error: err.message }));
+    return true;
+  }
+
   // ── Fetch Unicorn Studio Scene JSON ─────────────────────────────────────────
   if (request.action === 'fetchUnicornScene') {
     const projectId = request.projectId;
