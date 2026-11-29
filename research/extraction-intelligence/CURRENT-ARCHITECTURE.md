@@ -125,6 +125,13 @@ includes `contexts` in its DOM dump; the recorder command log format is unchange
 Existing fallback paths inside `extractor.js` are untouched; the orchestrator records
 them as `fallbacksAttempted` instead of replacing them.
 
+Operational addendum (`f401a61`, `7bbcddd`, `fa60663`): the pipeline now records
+`processorTrace` with `applied` flags, so a selected strategy can be checked against the
+processor that actually changed the artifact. The orchestrator requests the MAIN-world
+recorder dump before detection. `background.js` captures the full visible tab and crops
+it with `OffscreenCanvas` because MV3 `captureVisibleTab` has no `clip` option. See
+`research/operational-verification/EXECUTION-TRACEABILITY.md` and `CHROME-E2E.md`.
+
 New strategy id introduced during implementation: `StaticCanvasRecovery` — used when a
 canvas exists but its drawing context was not observed. This avoids claiming WebGL
 recovery without evidence. See `IMPLEMENTATION-REPORT.md` for all deviations.
