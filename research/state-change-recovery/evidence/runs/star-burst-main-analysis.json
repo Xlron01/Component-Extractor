@@ -1,0 +1,188 @@
+[
+  {
+    "phase": "A",
+    "duration": 1586,
+    "counts": {
+      "texImage2D": 0,
+      "texSubImage2D": 0,
+      "bufferData": 0,
+      "bufferSubData": 0,
+      "bindFramebuffer": 0,
+      "framebufferTexture2D": 0,
+      "bindTexture": 0,
+      "useProgram": 0,
+      "drawElements": 28
+    },
+    "uniqueUploadHashes": 0,
+    "uploadSamples": [],
+    "pointer": null
+  },
+  {
+    "phase": "B",
+    "duration": 1503,
+    "counts": {
+      "texImage2D": 0,
+      "texSubImage2D": 0,
+      "bufferData": 0,
+      "bufferSubData": 0,
+      "bindFramebuffer": 0,
+      "framebufferTexture2D": 0,
+      "bindTexture": 0,
+      "useProgram": 0,
+      "drawElements": 27
+    },
+    "uniqueUploadHashes": 0,
+    "uploadSamples": [],
+    "pointer": [
+      860,
+      630
+    ]
+  },
+  {
+    "phase": "C",
+    "duration": 1576,
+    "counts": {
+      "texImage2D": 0,
+      "texSubImage2D": 0,
+      "bufferData": 0,
+      "bufferSubData": 0,
+      "bindFramebuffer": 0,
+      "framebufferTexture2D": 0,
+      "bindTexture": 0,
+      "useProgram": 0,
+      "drawElements": 28
+    },
+    "uniqueUploadHashes": 0,
+    "uploadSamples": [],
+    "pointer": [
+      1243,
+      630
+    ]
+  },
+  {
+    "phase": "D",
+    "duration": 1053,
+    "counts": {
+      "texImage2D": 0,
+      "texSubImage2D": 0,
+      "bufferData": 0,
+      "bufferSubData": 0,
+      "bindFramebuffer": 0,
+      "framebufferTexture2D": 0,
+      "bindTexture": 0,
+      "useProgram": 0,
+      "drawElements": 19
+    },
+    "uniqueUploadHashes": 0,
+    "uploadSamples": [],
+    "pointer": [
+      860,
+      810
+    ]
+  },
+  {
+    "phase": "E",
+    "duration": 1625,
+    "counts": {
+      "texImage2D": 0,
+      "texSubImage2D": 0,
+      "bufferData": 0,
+      "bufferSubData": 0,
+      "bindFramebuffer": 0,
+      "framebufferTexture2D": 0,
+      "bindTexture": 0,
+      "useProgram": 0,
+      "drawElements": 31
+    },
+    "uniqueUploadHashes": 0,
+    "uploadSamples": [],
+    "pointer": [
+      1243,
+      810
+    ]
+  },
+  {
+    "phase": "F",
+    "duration": 1841,
+    "counts": {
+      "texImage2D": 0,
+      "texSubImage2D": 0,
+      "bufferData": 0,
+      "bufferSubData": 0,
+      "bindFramebuffer": 0,
+      "framebufferTexture2D": 0,
+      "bindTexture": 0,
+      "useProgram": 0,
+      "drawElements": 34
+    },
+    "uniqueUploadHashes": 0,
+    "uploadSamples": [],
+    "pointer": [
+      532,
+      630
+    ]
+  },
+  {
+    "phase": "G",
+    "duration": 1669,
+    "counts": {
+      "texImage2D": 0,
+      "texSubImage2D": 0,
+      "bufferData": 0,
+      "bufferSubData": 0,
+      "bindFramebuffer": 0,
+      "framebufferTexture2D": 0,
+      "bindTexture": 0,
+      "useProgram": 0,
+      "drawElements": 32
+    },
+    "uniqueUploadHashes": 0,
+    "uploadSamples": [],
+    "pointer": [
+      696,
+      810
+    ]
+  },
+  {
+    "phase": "I",
+    "duration": 516,
+    "counts": {
+      "texImage2D": 0,
+      "texSubImage2D": 0,
+      "bufferData": 0,
+      "bufferSubData": 0,
+      "bindFramebuffer": 0,
+      "framebufferTexture2D": 0,
+      "bindTexture": 0,
+      "useProgram": 0,
+      "drawElements": 10
+    },
+    "uniqueUploadHashes": 0,
+    "uploadSamples": [],
+    "pointer": [
+      532,
+      630
+    ]
+  },
+  {
+    "phase": "J",
+    "duration": null,
+    "counts": {
+      "texImage2D": 0,
+      "texSubImage2D": 0,
+      "bufferData": 0,
+      "bufferSubData": 0,
+      "bindFramebuffer": 0,
+      "framebufferTexture2D": 0,
+      "bindTexture": 0,
+      "useProgram": 0,
+      "drawElements": 26
+    },
+    "uniqueUploadHashes": 0,
+    "uploadSamples": [],
+    "pointer": [
+      751,
+      570
+    ]
+  }
+]
