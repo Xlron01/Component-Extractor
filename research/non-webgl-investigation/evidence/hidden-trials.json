@@ -1,0 +1,382 @@
+{
+  "endpoint-a": [
+    {
+      "file": "C:\\Users\\ahmed\\AppData\\Local\\Temp\\opencode\\site-inspect\\non-webgl\\runs\\endpoint-a-t1.png",
+      "path": [
+        {
+          "x": 216,
+          "y": 135
+        },
+        {
+          "x": 720,
+          "y": 450
+        },
+        {
+          "x": 1224,
+          "y": 765
+        }
+      ],
+      "canvasRect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "dpr": 1
+    },
+    {
+      "file": "C:\\Users\\ahmed\\AppData\\Local\\Temp\\opencode\\site-inspect\\non-webgl\\runs\\endpoint-a-t2.png",
+      "path": [
+        {
+          "x": 216,
+          "y": 135
+        },
+        {
+          "x": 720,
+          "y": 450
+        },
+        {
+          "x": 1224,
+          "y": 765
+        }
+      ],
+      "canvasRect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "dpr": 1
+    }
+  ],
+  "endpoint-b": [
+    {
+      "file": "C:\\Users\\ahmed\\AppData\\Local\\Temp\\opencode\\site-inspect\\non-webgl\\runs\\endpoint-b-t1.png",
+      "path": [
+        {
+          "x": 1224,
+          "y": 135
+        },
+        {
+          "x": 720,
+          "y": 450
+        },
+        {
+          "x": 1224,
+          "y": 765
+        }
+      ],
+      "canvasRect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "dpr": 1
+    },
+    {
+      "file": "C:\\Users\\ahmed\\AppData\\Local\\Temp\\opencode\\site-inspect\\non-webgl\\runs\\endpoint-b-t2.png",
+      "path": [
+        {
+          "x": 1224,
+          "y": 135
+        },
+        {
+          "x": 720,
+          "y": 450
+        },
+        {
+          "x": 1224,
+          "y": 765
+        }
+      ],
+      "canvasRect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "dpr": 1
+    }
+  ],
+  "identical": [
+    {
+      "file": "C:\\Users\\ahmed\\AppData\\Local\\Temp\\opencode\\site-inspect\\non-webgl\\runs\\identical-t1.png",
+      "path": [
+        {
+          "x": 288,
+          "y": 450
+        },
+        {
+          "x": 720,
+          "y": 270
+        },
+        {
+          "x": 1152,
+          "y": 630
+        }
+      ],
+      "canvasRect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "dpr": 1
+    },
+    {
+      "file": "C:\\Users\\ahmed\\AppData\\Local\\Temp\\opencode\\site-inspect\\non-webgl\\runs\\identical-t2.png",
+      "path": [
+        {
+          "x": 288,
+          "y": 450
+        },
+        {
+          "x": 720,
+          "y": 270
+        },
+        {
+          "x": 1152,
+          "y": 630
+        }
+      ],
+      "canvasRect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "dpr": 1
+    },
+    {
+      "file": "C:\\Users\\ahmed\\AppData\\Local\\Temp\\opencode\\site-inspect\\non-webgl\\runs\\identical-t3.png",
+      "path": [
+        {
+          "x": 288,
+          "y": 450
+        },
+        {
+          "x": 720,
+          "y": 270
+        },
+        {
+          "x": 1152,
+          "y": 630
+        }
+      ],
+      "canvasRect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "dpr": 1
+    }
+  ],
+  "stationary": [
+    {
+      "file": "C:\\Users\\ahmed\\AppData\\Local\\Temp\\opencode\\site-inspect\\non-webgl\\runs\\stationary-t1.png",
+      "path": [
+        {
+          "x": 720,
+          "y": 450
+        }
+      ],
+      "canvasRect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "dpr": 1
+    },
+    {
+      "file": "C:\\Users\\ahmed\\AppData\\Local\\Temp\\opencode\\site-inspect\\non-webgl\\runs\\stationary-t2.png",
+      "path": [
+        {
+          "x": 720,
+          "y": 450
+        }
+      ],
+      "canvasRect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "dpr": 1
+    },
+    {
+      "file": "C:\\Users\\ahmed\\AppData\\Local\\Temp\\opencode\\site-inspect\\non-webgl\\runs\\stationary-t3.png",
+      "path": [
+        {
+          "x": 720,
+          "y": 450
+        }
+      ],
+      "canvasRect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "dpr": 1
+    }
+  ],
+  "horizontal": [
+    {
+      "file": "C:\\Users\\ahmed\\AppData\\Local\\Temp\\opencode\\site-inspect\\non-webgl\\runs\\horizontal-t1.png",
+      "path": [
+        {
+          "x": 216,
+          "y": 450
+        },
+        {
+          "x": 720,
+          "y": 450
+        },
+        {
+          "x": 1224,
+          "y": 450
+        }
+      ],
+      "canvasRect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "dpr": 1
+    },
+    {
+      "file": "C:\\Users\\ahmed\\AppData\\Local\\Temp\\opencode\\site-inspect\\non-webgl\\runs\\horizontal-t2.png",
+      "path": [
+        {
+          "x": 216,
+          "y": 450
+        },
+        {
+          "x": 720,
+          "y": 450
+        },
+        {
+          "x": 1224,
+          "y": 450
+        }
+      ],
+      "canvasRect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "dpr": 1
+    }
+  ],
+  "vertical": [
+    {
+      "file": "C:\\Users\\ahmed\\AppData\\Local\\Temp\\opencode\\site-inspect\\non-webgl\\runs\\vertical-t1.png",
+      "path": [
+        {
+          "x": 720,
+          "y": 135
+        },
+        {
+          "x": 720,
+          "y": 450
+        },
+        {
+          "x": 720,
+          "y": 765
+        }
+      ],
+      "canvasRect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "dpr": 1
+    },
+    {
+      "file": "C:\\Users\\ahmed\\AppData\\Local\\Temp\\opencode\\site-inspect\\non-webgl\\runs\\vertical-t2.png",
+      "path": [
+        {
+          "x": 720,
+          "y": 135
+        },
+        {
+          "x": 720,
+          "y": 450
+        },
+        {
+          "x": 720,
+          "y": 765
+        }
+      ],
+      "canvasRect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "dpr": 1
+    }
+  ]
+}

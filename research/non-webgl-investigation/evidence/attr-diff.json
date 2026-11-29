@@ -1,0 +1,110 @@
+[
+  {
+    "label": "same-endpoint-different-paths",
+    "a": "endpoint-a-t1",
+    "b": "endpoint-b-t1",
+    "regions": {
+      "sidebar": {
+        "mad": 0,
+        "changedPixels": 0,
+        "sampled": 224000
+      },
+      "topbar": {
+        "mad": 0,
+        "changedPixels": 0,
+        "sampled": 144000
+      },
+      "canvasVisible": {
+        "mad": 0,
+        "changedPixels": 0,
+        "sampled": 912000
+      },
+      "whole": {
+        "mad": 0,
+        "changedPixels": 0,
+        "sampled": 1296000
+      }
+    }
+  },
+  {
+    "label": "identical-path-repeat",
+    "a": "identical-t1",
+    "b": "identical-t2",
+    "regions": {
+      "sidebar": {
+        "mad": 0,
+        "changedPixels": 0,
+        "sampled": 224000
+      },
+      "topbar": {
+        "mad": 0,
+        "changedPixels": 0,
+        "sampled": 144000
+      },
+      "canvasVisible": {
+        "mad": 0,
+        "changedPixels": 0,
+        "sampled": 912000
+      },
+      "whole": {
+        "mad": 0,
+        "changedPixels": 0,
+        "sampled": 1296000
+      }
+    }
+  },
+  {
+    "label": "stationary-time",
+    "a": "stationary-t1",
+    "b": "stationary-t2",
+    "regions": {
+      "sidebar": {
+        "mad": 0,
+        "changedPixels": 0,
+        "sampled": 224000
+      },
+      "topbar": {
+        "mad": 0,
+        "changedPixels": 0,
+        "sampled": 144000
+      },
+      "canvasVisible": {
+        "mad": 0,
+        "changedPixels": 0,
+        "sampled": 912000
+      },
+      "whole": {
+        "mad": 0,
+        "changedPixels": 0,
+        "sampled": 1296000
+      }
+    }
+  },
+  {
+    "label": "different-paths-equal-time",
+    "a": "horizontal-t1",
+    "b": "vertical-t1",
+    "regions": {
+      "sidebar": {
+        "mad": 0,
+        "changedPixels": 0,
+        "sampled": 224000
+      },
+      "topbar": {
+        "mad": 0,
+        "changedPixels": 0,
+        "sampled": 144000
+      },
+      "canvasVisible": {
+        "mad": 0,
+        "changedPixels": 0,
+        "sampled": 912000
+      },
+      "whole": {
+        "mad": 0,
+        "changedPixels": 0,
+        "sampled": 1296000
+      }
+    }
+  }
+]
