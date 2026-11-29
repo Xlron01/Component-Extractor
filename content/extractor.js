@@ -675,7 +675,8 @@ const GenericRecorderProcessor = {
     }
 
     const captureFrame = (rect) => new Promise((resolve, reject) => {
-      chrome.runtime.sendMessage({ action: 'captureCanvas', rect }, (res) => {
+      chrome.runtime.sendMessage({ action: 'captureCanvas', rect,
+        scale: (context.ownerWindow.top || context.ownerWindow).devicePixelRatio || 1 }, (res) => {
         if (chrome.runtime.lastError) return reject(chrome.runtime.lastError);
         if (!res || !res.success) return reject(new Error(res && res.error || 'capture failed'));
         resolve(res.dataUrl);
@@ -768,7 +769,8 @@ const CanvasFreezeProcessor = {
     };
 
     const captureFrame = (rect) => new Promise((resolve, reject) => {
-      chrome.runtime.sendMessage({ action: 'captureCanvas', rect }, (res) => {
+      chrome.runtime.sendMessage({ action: 'captureCanvas', rect,
+        scale: (context.ownerWindow.top || context.ownerWindow).devicePixelRatio || 1 }, (res) => {
         if (chrome.runtime.lastError) return reject(chrome.runtime.lastError);
         if (!res || !res.success) return reject(new Error(res && res.error || 'Canvas capture refused'));
         resolve(res.dataUrl);
@@ -957,7 +959,8 @@ async function extractFullDocument(element) {
   };
 
   const captureFrame = (rect) => new Promise((resolve, reject) => {
-    chrome.runtime.sendMessage({ action: 'captureCanvas', rect }, (res) => {
+    chrome.runtime.sendMessage({ action: 'captureCanvas', rect,
+      scale: (win.top || win).devicePixelRatio || 1 }, (res) => {
       if (chrome.runtime.lastError) return reject(chrome.runtime.lastError);
       if (!res || !res.success) return reject(new Error(res && res.error || 'capture failed'));
       resolve(res.dataUrl);

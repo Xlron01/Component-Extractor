@@ -261,7 +261,8 @@
     if (statuses.includes(STATUS.Failed)) component = STATUS.Failed;
     else if (strategy.requiresReload) component = STATUS.RequiresReload;
     else if (statuses.filter(s => s !== STATUS.Static && s !== STATUS.NotRecovered).every(s => s === STATUS.Verified)) component = STATUS.Verified;
-    else if (validation.motion && validation.motion.status === STATUS.Static) component = STATUS.Static;
+    else if (validation.motion && validation.motion.status === STATUS.Static &&
+      !/LiveRecipe|RecordedReplay/.test(i.actualRecoveryMode || '')) component = STATUS.Static;
 
     return {
       schemaVersion: 1,
@@ -269,6 +270,7 @@
       source: i.source || {},
       detection,
       strategy,
+      actualRecoveryMode: i.actualRecoveryMode || 'Unknown',
       execution: {
         engineMode: i.mode || 'unknown',
         processors: Array.isArray(i.processors) ? i.processors : [],

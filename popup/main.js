@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     card.style.display = 'block';
 
     document.getElementById('intelStrategy').textContent =
-      (data.strategy && data.strategy.selected) || 'Extraction';
+      (data.strategy && data.strategy.selected && (data.strategy.selected.strategy || data.strategy.selected)) || 'Extraction';
     document.getElementById('intelTech').textContent =
       (data.detection && data.detection.technologies || [])
         .map(t => `${t.name}: ${t.state}`).join(' · ') || 'Unknown';

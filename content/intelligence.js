@@ -187,6 +187,15 @@
   async function orchestrate(element, options) {
     const opts = options || {};
     const doc = element.ownerDocument;
+
+    // Ask the MAIN-world recorder to publish its log into the shared DOM node.
+    // The old harness did this manually; the real extension never did.
+    try {
+      doc.dispatchEvent(new CustomEvent('__suid_dump_webgl__'));
+      window.postMessage({ type: '__suid_dump_webgl__' }, '*');
+      await new Promise(r => setTimeout(r, 140));
+    } catch (_) {}
+
     const signals = gatherSignals(element, opts);
     const detection = I.classify(signals);
     const planOptions = { recipeHint: signals.__legacyRecipeHint, recipeMatch: signals.__legacyRecipeHint && signals.recipeInputsAvailable };
@@ -242,6 +251,7 @@
       source: { url: doc.location && doc.location.href, frame: detection.context.frame },
       detection, plan,
       mode: raw.mode,
+      actualRecoveryMode: evidence.actualRecoveryMode,
       html, css: raw.css || '',
       processors: Array.isArray(raw.trace) ? raw.trace.map(t => t.name + ':' + t.status)
         : Object.keys(m).filter(k => m[k]),
