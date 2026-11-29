@@ -1,0 +1,455 @@
+[
+  {
+    "pointer": {
+      "seq": 5,
+      "clientX": 216,
+      "clientY": 450,
+      "t": 2908,
+      "frame": 87
+    },
+    "after": [
+      {
+        "m": "disable",
+        "u": null,
+        "seq": 14980,
+        "frame": 87,
+        "program": 29,
+        "input": 5,
+        "args": [],
+        "glErr": null
+      },
+      {
+        "m": "useProgram",
+        "seq": 14981,
+        "frame": 87,
+        "program": 11,
+        "input": 5,
+        "args": [],
+        "glErr": null
+      },
+      {
+        "m": "getUniformLocation",
+        "seq": 14982,
+        "frame": 87,
+        "program": 11,
+        "input": 5,
+        "args": [
+          "uTexel"
+        ],
+        "glErr": null
+      },
+      {
+        "m": "uniform2f",
+        "u": "uTexel",
+        "seq": 14983,
+        "frame": 87,
+        "program": 11,
+        "input": 5,
+        "args": [
+          0.005376344086021506,
+          0.008620689655172414
+        ],
+        "glErr": null
+      },
+      {
+        "m": "activeTexture",
+        "u": null,
+        "seq": 14984,
+        "frame": 87,
+        "program": 11,
+        "input": 5,
+        "args": [],
+        "glErr": null
+      },
+      {
+        "m": "bindTexture",
+        "u": null,
+        "seq": 14985,
+        "frame": 87,
+        "program": 11,
+        "input": 5,
+        "args": [
+          {
+            "o": 34
+          }
+        ],
+        "glErr": null
+      },
+      {
+        "m": "getUniformLocation",
+        "seq": 14986,
+        "frame": 87,
+        "program": 11,
+        "input": 5,
+        "args": [
+          "uVelocity"
+        ],
+        "glErr": null
+      },
+      {
+        "m": "uniform1i",
+        "u": "uVelocity",
+        "seq": 14987,
+        "frame": 87,
+        "program": 11,
+        "input": 5,
+        "args": [
+          0
+        ],
+        "glErr": null
+      },
+      {
+        "m": "viewport",
+        "u": null,
+        "seq": 14988,
+        "frame": 87,
+        "program": 11,
+        "input": 5,
+        "args": [
+          0,
+          186,
+          116
+        ],
+        "glErr": null
+      },
+      {
+        "m": "bindFramebuffer",
+        "u": null,
+        "seq": 14989,
+        "frame": 87,
+        "program": 11,
+        "input": 5,
+        "args": [
+          {
+            "o": 43
+          }
+        ],
+        "glErr": null
+      },
+      {
+        "m": "bindVertexArray",
+        "seq": 14990,
+        "frame": 87,
+        "program": 11,
+        "input": 5,
+        "args": [],
+        "glErr": null
+      },
+      {
+        "m": "drawArrays",
+        "u": null,
+        "seq": 14991,
+        "frame": 87,
+        "program": 11,
+        "input": 5,
+        "args": [
+          0,
+          3
+        ],
+        "glErr": null
+      }
+    ]
+  },
+  {
+    "pointer": {
+      "seq": 15,
+      "clientX": 720,
+      "clientY": 450,
+      "t": 3394,
+      "frame": 108
+    },
+    "after": [
+      {
+        "m": "disable",
+        "u": null,
+        "seq": 18907,
+        "frame": 108,
+        "program": 29,
+        "input": 15,
+        "args": [],
+        "glErr": null
+      },
+      {
+        "m": "useProgram",
+        "seq": 18908,
+        "frame": 108,
+        "program": 11,
+        "input": 15,
+        "args": [],
+        "glErr": null
+      },
+      {
+        "m": "getUniformLocation",
+        "seq": 18909,
+        "frame": 108,
+        "program": 11,
+        "input": 15,
+        "args": [
+          "uTexel"
+        ],
+        "glErr": null
+      },
+      {
+        "m": "uniform2f",
+        "u": "uTexel",
+        "seq": 18910,
+        "frame": 108,
+        "program": 11,
+        "input": 15,
+        "args": [
+          0.005376344086021506,
+          0.008620689655172414
+        ],
+        "glErr": null
+      },
+      {
+        "m": "activeTexture",
+        "u": null,
+        "seq": 18911,
+        "frame": 108,
+        "program": 11,
+        "input": 15,
+        "args": [],
+        "glErr": null
+      },
+      {
+        "m": "bindTexture",
+        "u": null,
+        "seq": 18912,
+        "frame": 108,
+        "program": 11,
+        "input": 15,
+        "args": [
+          {
+            "o": 32
+          }
+        ],
+        "glErr": null
+      },
+      {
+        "m": "getUniformLocation",
+        "seq": 18913,
+        "frame": 108,
+        "program": 11,
+        "input": 15,
+        "args": [
+          "uVelocity"
+        ],
+        "glErr": null
+      },
+      {
+        "m": "uniform1i",
+        "u": "uVelocity",
+        "seq": 18914,
+        "frame": 108,
+        "program": 11,
+        "input": 15,
+        "args": [
+          0
+        ],
+        "glErr": null
+      },
+      {
+        "m": "viewport",
+        "u": null,
+        "seq": 18915,
+        "frame": 108,
+        "program": 11,
+        "input": 15,
+        "args": [
+          0,
+          186,
+          116
+        ],
+        "glErr": null
+      },
+      {
+        "m": "bindFramebuffer",
+        "u": null,
+        "seq": 18916,
+        "frame": 108,
+        "program": 11,
+        "input": 15,
+        "args": [
+          {
+            "o": 43
+          }
+        ],
+        "glErr": null
+      },
+      {
+        "m": "bindVertexArray",
+        "seq": 18917,
+        "frame": 108,
+        "program": 11,
+        "input": 15,
+        "args": [],
+        "glErr": null
+      },
+      {
+        "m": "drawArrays",
+        "u": null,
+        "seq": 18918,
+        "frame": 108,
+        "program": 11,
+        "input": 15,
+        "args": [
+          0,
+          3
+        ],
+        "glErr": null
+      }
+    ]
+  },
+  {
+    "pointer": {
+      "seq": 25,
+      "clientX": 1224,
+      "clientY": 450,
+      "t": 3863,
+      "frame": 128
+    },
+    "after": [
+      {
+        "m": "disable",
+        "u": null,
+        "seq": 22647,
+        "frame": 128,
+        "program": 29,
+        "input": 25,
+        "args": [],
+        "glErr": null
+      },
+      {
+        "m": "useProgram",
+        "seq": 22648,
+        "frame": 128,
+        "program": 11,
+        "input": 25,
+        "args": [],
+        "glErr": null
+      },
+      {
+        "m": "getUniformLocation",
+        "seq": 22649,
+        "frame": 128,
+        "program": 11,
+        "input": 25,
+        "args": [
+          "uTexel"
+        ],
+        "glErr": null
+      },
+      {
+        "m": "uniform2f",
+        "u": "uTexel",
+        "seq": 22650,
+        "frame": 128,
+        "program": 11,
+        "input": 25,
+        "args": [
+          0.005376344086021506,
+          0.008620689655172414
+        ],
+        "glErr": null
+      },
+      {
+        "m": "activeTexture",
+        "u": null,
+        "seq": 22651,
+        "frame": 128,
+        "program": 11,
+        "input": 25,
+        "args": [],
+        "glErr": null
+      },
+      {
+        "m": "bindTexture",
+        "u": null,
+        "seq": 22652,
+        "frame": 128,
+        "program": 11,
+        "input": 25,
+        "args": [
+          {
+            "o": 32
+          }
+        ],
+        "glErr": null
+      },
+      {
+        "m": "getUniformLocation",
+        "seq": 22653,
+        "frame": 128,
+        "program": 11,
+        "input": 25,
+        "args": [
+          "uVelocity"
+        ],
+        "glErr": null
+      },
+      {
+        "m": "uniform1i",
+        "u": "uVelocity",
+        "seq": 22654,
+        "frame": 128,
+        "program": 11,
+        "input": 25,
+        "args": [
+          0
+        ],
+        "glErr": null
+      },
+      {
+        "m": "viewport",
+        "u": null,
+        "seq": 22655,
+        "frame": 128,
+        "program": 11,
+        "input": 25,
+        "args": [
+          0,
+          186,
+          116
+        ],
+        "glErr": null
+      },
+      {
+        "m": "bindFramebuffer",
+        "u": null,
+        "seq": 22656,
+        "frame": 128,
+        "program": 11,
+        "input": 25,
+        "args": [
+          {
+            "o": 43
+          }
+        ],
+        "glErr": null
+      },
+      {
+        "m": "bindVertexArray",
+        "seq": 22657,
+        "frame": 128,
+        "program": 11,
+        "input": 25,
+        "args": [],
+        "glErr": null
+      },
+      {
+        "m": "drawArrays",
+        "u": null,
+        "seq": 22658,
+        "frame": 128,
+        "program": 11,
+        "input": 25,
+        "args": [
+          0,
+          3
+        ],
+        "glErr": null
+      }
+    ]
+  }
+]

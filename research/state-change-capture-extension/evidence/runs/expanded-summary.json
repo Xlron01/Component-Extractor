@@ -1,0 +1,614 @@
+[
+  {
+    "slug": "star-burst",
+    "name": "A",
+    "trialNo": 1,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 642,
+    "pointers": 25,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "star-burst",
+    "name": "A",
+    "trialNo": 2,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 612,
+    "pointers": 25,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "star-burst",
+    "name": "A",
+    "trialNo": 3,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 612,
+    "pointers": 25,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "star-burst",
+    "name": "B",
+    "trialNo": 1,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 492,
+    "pointers": 25,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "star-burst",
+    "name": "B",
+    "trialNo": 2,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 522,
+    "pointers": 25,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "star-burst",
+    "name": "B",
+    "trialNo": 3,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 497,
+    "pointers": 25,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "star-burst",
+    "name": "X7",
+    "trialNo": 1,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 482,
+    "pointers": 25,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "star-burst",
+    "name": "X7",
+    "trialNo": 2,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 477,
+    "pointers": 25,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "star-burst",
+    "name": "X7",
+    "trialNo": 3,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 487,
+    "pointers": 25,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "star-burst",
+    "name": "X9",
+    "trialNo": 1,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 547,
+    "pointers": 26,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "star-burst",
+    "name": "X9",
+    "trialNo": 2,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 532,
+    "pointers": 26,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "star-burst",
+    "name": "X9",
+    "trialNo": 3,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 512,
+    "pointers": 26,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "mosaic-waves",
+    "name": "A",
+    "trialNo": 1,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 1805,
+    "pointers": 30,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "mosaic-waves",
+    "name": "A",
+    "trialNo": 2,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 1999,
+    "pointers": 30,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "mosaic-waves",
+    "name": "A",
+    "trialNo": 3,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 1832,
+    "pointers": 30,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "mosaic-waves",
+    "name": "B",
+    "trialNo": 1,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 1383,
+    "pointers": 30,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "mosaic-waves",
+    "name": "B",
+    "trialNo": 2,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 1325,
+    "pointers": 30,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "mosaic-waves",
+    "name": "B",
+    "trialNo": 3,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 1380,
+    "pointers": 30,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "mosaic-waves",
+    "name": "X7",
+    "trialNo": 1,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 1244,
+    "pointers": 30,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "mosaic-waves",
+    "name": "X7",
+    "trialNo": 2,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 1272,
+    "pointers": 30,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "mosaic-waves",
+    "name": "X7",
+    "trialNo": 3,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 1282,
+    "pointers": 30,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "mosaic-waves",
+    "name": "X9",
+    "trialNo": 1,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 1520,
+    "pointers": 31,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "mosaic-waves",
+    "name": "X9",
+    "trialNo": 2,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 1524,
+    "pointers": 31,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "mosaic-waves",
+    "name": "X9",
+    "trialNo": 3,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 1499,
+    "pointers": 31,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "liquid-swap",
+    "name": "A",
+    "trialNo": 1,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 401,
+    "pointers": 26,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "liquid-swap",
+    "name": "A",
+    "trialNo": 2,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 432,
+    "pointers": 26,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "liquid-swap",
+    "name": "A",
+    "trialNo": 3,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 431,
+    "pointers": 26,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "liquid-swap",
+    "name": "B",
+    "trialNo": 1,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 331,
+    "pointers": 26,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "liquid-swap",
+    "name": "B",
+    "trialNo": 2,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 328,
+    "pointers": 26,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "liquid-swap",
+    "name": "B",
+    "trialNo": 3,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 331,
+    "pointers": 26,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "liquid-swap",
+    "name": "X7",
+    "trialNo": 1,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 291,
+    "pointers": 26,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "liquid-swap",
+    "name": "X7",
+    "trialNo": 2,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 305,
+    "pointers": 26,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "liquid-swap",
+    "name": "X7",
+    "trialNo": 3,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 293,
+    "pointers": 26,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "liquid-swap",
+    "name": "X9",
+    "trialNo": 1,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 362,
+    "pointers": 27,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "liquid-swap",
+    "name": "X9",
+    "trialNo": 2,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 345,
+    "pointers": 27,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "liquid-swap",
+    "name": "X9",
+    "trialNo": 3,
+    "rect": {
+      "x": 313,
+      "y": 329.75,
+      "w": 1094,
+      "h": 600
+    },
+    "calls": 345,
+    "pointers": 27,
+    "dropped": 0,
+    "errors": []
+  },
+  {
+    "slug": "staggered-text",
+    "name": "A",
+    "trialNo": 1,
+    "noCanvas": true
+  },
+  {
+    "slug": "staggered-text",
+    "name": "A",
+    "trialNo": 2,
+    "noCanvas": true
+  },
+  {
+    "slug": "staggered-text",
+    "name": "A",
+    "trialNo": 3,
+    "noCanvas": true
+  },
+  {
+    "slug": "staggered-text",
+    "name": "B",
+    "trialNo": 1,
+    "noCanvas": true
+  },
+  {
+    "slug": "staggered-text",
+    "name": "B",
+    "trialNo": 2,
+    "noCanvas": true
+  },
+  {
+    "slug": "staggered-text",
+    "name": "B",
+    "trialNo": 3,
+    "noCanvas": true
+  },
+  {
+    "slug": "staggered-text",
+    "name": "X7",
+    "trialNo": 1,
+    "noCanvas": true
+  },
+  {
+    "slug": "staggered-text",
+    "name": "X7",
+    "trialNo": 2,
+    "noCanvas": true
+  },
+  {
+    "slug": "staggered-text",
+    "name": "X7",
+    "trialNo": 3,
+    "noCanvas": true
+  },
+  {
+    "slug": "staggered-text",
+    "name": "X9",
+    "trialNo": 1,
+    "noCanvas": true
+  },
+  {
+    "slug": "staggered-text",
+    "name": "X9",
+    "trialNo": 2,
+    "noCanvas": true
+  },
+  {
+    "slug": "staggered-text",
+    "name": "X9",
+    "trialNo": 3,
+    "noCanvas": true
+  }
+]
