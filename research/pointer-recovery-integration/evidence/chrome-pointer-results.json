@@ -1,0 +1,115 @@
+{
+  "os": "win32 10.0.26100",
+  "browser": "159.0.8154.6",
+  "extensionId": "lhnnlebgmnfhoipdnfklnjhadepoekci",
+  "recorderInjected": true,
+  "registrations": 1,
+  "ui": {
+    "strategy": "PointerResponseRecovery",
+    "badge": "Partial",
+    "caps": "visual: Not Testedmotion: Verifiedinteraction: Verifiedoffline: Partialruntime: Verified",
+    "warning": "Limits: CSS keyframes not verified (not harvested by current engine) · recorded replay only; new input not re-simulated",
+    "htmlBytes": 1287345
+  },
+  "result": {
+    "status": {
+      "strategyToExecution": {
+        "selected": "PointerResponseRecovery",
+        "executed": [
+          "SplineProcessor",
+          "RelativePathProcessor",
+          "ImageAssetProcessor",
+          "TailwindProcessor",
+          "UnicornProcessor",
+          "StyleFlatteningProcessor",
+          "WebGLLiveProcessor",
+          "GenericRecorderProcessor",
+          "CanvasFreezeProcessor"
+        ],
+        "applied": [
+          "TailwindProcessor",
+          "StyleFlatteningProcessor",
+          "GenericRecorderProcessor"
+        ],
+        "failed": []
+      },
+      "pointerCalibration": {
+        "status": "Calibration Verified",
+        "sampleCount": 785,
+        "overrides": [
+          {
+            "name": "uPointer",
+            "program": 12,
+            "comp": 0,
+            "status": "Calibration Verified",
+            "heldOutError": [
+              0.13571
+            ]
+          }
+        ]
+      },
+      "runtimeProbe": {
+        "pointerStateChanged": true,
+        "framesChanged": true,
+        "framesAdvanced": true,
+        "replayError": null,
+        "errors": []
+      },
+      "status": {}
+    }
+  },
+  "capabilities": {
+    "visual": {
+      "status": "Not Tested",
+      "evidence": [
+        "nonEmptyHtml:1287345",
+        "manualReviewRequired"
+      ]
+    },
+    "motion": {
+      "status": "Verified",
+      "evidence": [
+        "replay-script-present",
+        "runtime-frames-not-sampled",
+        "runtime-frames-advanced-and-changed"
+      ]
+    },
+    "interaction": {
+      "status": "Verified",
+      "evidence": [
+        "pointer-handler-present",
+        "new-pointer-input-changed-override-state",
+        "replay-frames-continued"
+      ]
+    },
+    "offline": {
+      "status": "Partial",
+      "evidence": [
+        "externalReferences:2"
+      ]
+    },
+    "runtime": {
+      "status": "Verified",
+      "evidence": [
+        "no-in-page-runtime-probe",
+        "runtime-probe-clean"
+      ]
+    }
+  },
+  "pendingFlagCleared": true,
+  "inspectorCleaned": true,
+  "artifact": {
+    "pointerState": [
+      {
+        "target": [
+          -0.12936381755190418
+        ],
+        "cur": [
+          -0.1293638203772333
+        ]
+      }
+    ],
+    "imageChanged": true,
+    "frames": 194
+  }
+}

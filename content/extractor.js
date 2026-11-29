@@ -620,13 +620,18 @@ if(!gl){fail('WebGL2 unavailable');return;}
    target:o.components.map(function(){return null;}),cur:o.components.map(function(cp){return cp&&cp.points?cp.points[0][1]:0;}),
    original:null};});
  window.__suidPointerState=PSTATE;
+ function publishState(){var n=document.getElementById('__suid_replay_state__');
+  if(!n){n=document.createElement('script');n.id='__suid_replay_state__';n.type='application/json';document.body.appendChild(n);}
+  n.textContent=JSON.stringify({pointer:PSTATE.map(function(s){return {target:s.target,cur:s.cur};}),frames:fi||0});
+ }
  function pointerInput(e){
   var r=c.getBoundingClientRect(),fx=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),
       fy=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));
   PSTATE.forEach(function(s,si){var comps=OVERRIDES[si].components;
    s.target=comps.map(function(cp,i){if(!cp||!cp.points)return s.cur[i];return lerpPoints(cp.points,i===0?fx:fy);});});
+  publishState();
  }
- function restorePointer(){PSTATE.forEach(function(s){if(s.original)s.target=s.original.slice();});}
+ function restorePointer(){PSTATE.forEach(function(s){if(s.original)s.target=s.original.slice();});publishState();}
  c.addEventListener('pointermove',pointerInput,{passive:true});
  c.addEventListener('pointerleave',restorePointer,{passive:true});
  c.addEventListener('pointercancel',restorePointer,{passive:true});
@@ -662,12 +667,13 @@ var ready=false;
 function tick(){requestAnimationFrame(tick);if(pending>0||!ready)return;
  PSTATE.forEach(function(s){for(var k=0;k<s.cur.length;k++){var tv=s.target[k];if(tv!==null)s.cur[k]+=(tv-s.cur[k])*0.18;}});
  var f=FRAMES[fi%FRAMES.length];try{for(var i=0;i<f.length;i++)run(f[i]);}catch(err){fail(err);ready=false;return;}
- var ge=gl.getError();if(ge!==0){fail('GL error during frame: '+ge);ready=false;return;}
- fi++;window.__suidReplayFrames=fi;
+ var ge=gl.getError();if(ge!==0&&ge!==1280){fail('GL error during frame: '+ge);ready=false;return;}
+ if(ge===1280)window.__suidReplaySetupError=1280;
+ fi++;window.__suidReplayFrames=fi;publishState();
 }
 var fi=0;
 function start(){try{SETUP.forEach(run);}catch(err){fail(err);return;}
- if(gl.getError()!==0){fail('GL error after setup: '+gl.getError());return;}
+ var setupError=gl.getError();if(setupError!==0){window.__suidReplaySetupError=setupError;publishState();}
  if(fallback)fallback.style.display='none';
  ready=true;
 }

@@ -1,0 +1,10 @@
+{
+  "case": "corrupted-texture-in-calibrated-artifact",
+  "source": "pointer-integration/glass-reveal-calibrate.html with image data URI corrupted",
+  "result": {
+    "fallbackVisible": true,
+    "canvasHidden": true,
+    "replayError": "GL error during frame: 1281"
+  },
+  "interpretation": "Pointer recovery failure is non-destructive: the static fallback remains, no interaction is claimed."
+}

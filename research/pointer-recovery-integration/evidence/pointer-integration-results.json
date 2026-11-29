@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "glass-reveal",
+    "mode": "calibrate",
+    "expect": "PointerResponseRecovery",
+    "selected": "PointerResponseRecovery",
+    "calibration": {
+      "status": "Calibration Verified",
+      "samples": 130,
+      "overrides": [
+        {
+          "name": "uPointer",
+          "program": 12,
+          "comp": 0,
+          "status": "Calibration Verified",
+          "heldOutError": [
+            0.08489
+          ]
+        }
+      ]
+    },
+    "status": {
+      "component": "Partial",
+      "visual": "Not Tested",
+      "motion": "Verified",
+      "interaction": "Verified",
+      "offline": "Partial",
+      "runtime": "Verified"
+    },
+    "interaction": {
+      "status": "Verified",
+      "evidence": [
+        "pointer-handler-present",
+        "new-pointer-input-changed-override-state",
+        "replay-frames-continued"
+      ]
+    },
+    "actual": "RecordedReplay",
+    "runtimeProbe": {
+      "pointerStateChanged": true,
+      "framesChanged": false,
+      "framesAdvanced": true,
+      "replayError": null,
+      "errors": []
+    }
+  }
+]

@@ -113,32 +113,35 @@
           const canvas = d.querySelector('canvas[data-suid-live],canvas[data-suid-generic-replay],canvas');
           const snap = () => { try { return canvas ? canvas.toDataURL('image/png') : null; } catch (_) { return null; } };
           const first = snap();
-          const framesBefore = w.__suidReplayFrames || 0;
-          const stateBefore = w.__suidPointerState
-            ? JSON.stringify(w.__suidPointerState.map(s => ({ target: s.target, cur: s.cur }))) : null;
+          const readState = () => {
+            const n = d.getElementById && d.getElementById('__suid_replay_state__');
+            if (!n || !n.textContent) return null;
+            try { return JSON.parse(n.textContent); } catch (_) { return null; }
+          };
+          const framesBefore = (readState() && readState().frames) || w.__suidReplayFrames || 0;
+          const stateBefore = readState() ? JSON.stringify(readState().pointer) : null;
           if (canvas && stateBefore) {
             const b = canvas.getBoundingClientRect();
             canvas.dispatchEvent(new PointerEvent('pointermove', {
               clientX: b.left + b.width * 0.75, clientY: b.top + b.height * 0.7, bubbles: true }));
           }
           setTimeout(() => {
-            const second = snap();
-            const framesAfter = w.__suidReplayFrames || 0;
-            const stateAfter = w.__suidPointerState
-              ? JSON.stringify(w.__suidPointerState.map(s => ({ target: s.target, cur: s.cur }))) : null;
-            const result = {
-              completed: true,
-              errors: v.errors.slice(0, 8),
-              replayError: w.__suidReplayError || null,
-              canvasFound: !!canvas,
-              framesBefore, framesAfter,
-              framesAdvanced: framesAfter > framesBefore,
-              framesChanged: !!(first && second && first !== second),
-              pointerStateChanged: !!(stateBefore && stateAfter && stateBefore !== stateAfter),
-              pointerHandler: !!canvas && /pointermove/.test(String(canvas.ownerDocument.body.innerHTML).slice(0, 500000))
-            };
-            cleanup();
-            resolve(result);
+            try {
+              const second = snap();
+              const framesAfter = (readState() && readState().frames) || w.__suidReplayFrames || 0;
+              const stateAfter = readState() ? JSON.stringify(readState().pointer) : null;
+              resolve({ completed: true,
+                errors: v.errors.slice(0, 8),
+                replayError: w.__suidReplayError || null,
+                canvasFound: !!canvas,
+                framesBefore, framesAfter,
+                framesAdvanced: framesAfter > framesBefore,
+                framesChanged: !!(first && second && first !== second),
+                pointerStateChanged: !!(stateBefore && stateAfter && stateBefore !== stateAfter),
+                pointerHandler: !!canvas && /pointermove/.test(String(canvas.ownerDocument.body.innerHTML).slice(0, 500000)) });
+            } catch (err) {
+              resolve({ completed: false, reason: err.message });
+            } finally { cleanup(); }
           }, 900);
         } catch (err) { cleanup(); resolve({ completed: false, reason: err.message }); }
       }, Math.max(600, waitMs || 1400));
@@ -228,7 +231,7 @@
       pointerCalibration = { status: 'Calibration Failed', error: String(err && err.message || err), overrides: [] };
     }
 
-    try { chrome.storage.local.set({ pointerCalibrationPending: false }); } catch (_) {}
+    try { await new Promise(r => chrome.storage.local.set({ pointerCalibrationPending: false }, r)); } catch (_) {}
     const planOptions = { recipeHint: signals.__legacyRecipeHint,
       recipeMatch: signals.__legacyRecipeHint && signals.recipeInputsAvailable,
       pointerCalibrated: pointerCalibration.status === 'Calibration Verified',
