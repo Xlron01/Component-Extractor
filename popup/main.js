@@ -177,6 +177,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const calibrateBtn = document.getElementById('calibrateBtn');
+  if (calibrateBtn) {
+    calibrateBtn.addEventListener('click', async () => {
+      try {
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        if (!tab) return;
+        calibrateBtn.textContent = 'Arming…';
+        chrome.runtime.sendMessage({ action: 'armWebGLRecorder', tabId: tab.id, calibratePointer: true }, (res) => {
+          calibrateBtn.textContent = (chrome.runtime.lastError || !res || !res.success) ? 'Arm failed' : 'Armed ✓';
+          setTimeout(() => { calibrateBtn.textContent = 'Arm + Calibrate Pointer'; }, 2500);
+        });
+      } catch (err) {
+        calibrateBtn.textContent = 'Arm failed';
+        setTimeout(() => { calibrateBtn.textContent = 'Arm + Calibrate Pointer'; }, 2500);
+      }
+    });
+  }
+
   // ── Listen for live extraction from content script ────────────────────────
   chrome.runtime.onMessage.addListener((request) => {
     if (request.action === 'elementExtracted') {

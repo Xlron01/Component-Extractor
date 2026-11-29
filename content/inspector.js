@@ -30,6 +30,13 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       document.addEventListener('mouseout',  handleMouseOut,  true);
       document.addEventListener('click',     handleClick,     true);
       document.body.style.cursor = 'crosshair';
+      try {
+        chrome.storage.local.get('pointerCalibrationPending', (r) => {
+          if (r && r.pointerCalibrationPending) {
+            showToast('Move the pointer across the component for ~3 seconds, then click it to extract.');
+          }
+        });
+      } catch (_) {}
     } else {
       deactivateInspector();
     }

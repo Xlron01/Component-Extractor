@@ -5,7 +5,8 @@
   if (window.__suidRecorderReady) return;
   window.__suidRecorderReady = true;
 
-  const S = { log: [], ids: new WeakMap(), next: 1, dumped: null };
+  const S = { log: [], ids: new WeakMap(), next: 1, dumped: null,
+              pointers: [], drawCount: 0 };
   window.__suidRecorderState = S;
 
   const id = (o) => {
@@ -83,11 +84,36 @@
         const res = orig.apply(this, args);
         let r = null;
         if (res && typeof res === 'object' && res.constructor && /^WebGL/.test(res.constructor.name)) r = id(res);
-        try { S.log.push({ m: name, a: args.map(ser), r, t: Math.round(performance.now()) }); } catch (_) {}
+        try {
+          if (name.indexOf('draw') === 0) S.drawCount++;
+          S.log.push({ m: name, a: args.map(ser), r, t: Math.round(performance.now()), draw: S.drawCount });
+        } catch (_) {}
         return res;
       };
     }
   }
+
+  // Pointer inputs are captured in the capture phase: the target may be a parent or
+  // document, so spatial relation to a canvas is computed geometrically later.
+  try {
+    ['pointermove','pointerdown','pointerup','pointerenter','pointerleave','pointercancel']
+      .forEach(type => document.addEventListener(type, (e) => {
+        try {
+          const canvases = Array.from(document.querySelectorAll('canvas')).map(c => {
+            const b = c.getBoundingClientRect();
+            return { id: id(c), x: Math.round(b.x), y: Math.round(b.y),
+                     w: Math.round(b.width), h: Math.round(b.height) };
+          });
+          S.pointers.push({ type, clientX: Math.round(e.clientX), clientY: Math.round(e.clientY),
+            pageX: Math.round(e.pageX), pageY: Math.round(e.pageY),
+            t: Math.round(performance.now()), target: e.target && e.target.tagName,
+            dpr: window.devicePixelRatio || 1,
+            vw: window.innerWidth, vh: window.innerHeight,
+            scrollX: Math.round(window.scrollX), scrollY: Math.round(window.scrollY),
+            draw: S.drawCount, canvases });
+        } catch (_) {}
+      }, true));
+  } catch (_) {}
 
   function dump() {
     if (S.dumped) return S.dumped;
@@ -98,7 +124,23 @@
       node.type = 'application/json';
       (document.head || document.documentElement).appendChild(node);
     }
-    node.textContent = JSON.stringify({ log: S.log, contexts: S.contexts || [], capturedAt: Date.now() });
+    // Additive join: setter entries keep their original shape, but gain the uniform
+    // name, program id and draw index needed for causal analysis.
+    const locMeta = new Map();
+    for (const e of S.log) {
+      if (e.m === 'getUniformLocation' && e.a && e.a[0] && typeof e.a[1] === 'string' && e.r) {
+        locMeta.set(e.r, { name: e.a[1], program: e.a[0].__obj || 0 });
+      }
+    }
+    const log = S.log.map(e => {
+      if (e.m && e.m.indexOf('uniform') === 0 && e.a && e.a[0] && e.a[0].__obj) {
+        const meta = locMeta.get(e.a[0].__obj);
+        if (meta) return Object.assign({}, e, { uName: meta.name, program: meta.program });
+      }
+      return e;
+    });
+    node.textContent = JSON.stringify({ log, contexts: S.contexts || [],
+      pointers: S.pointers || [], capturedAt: Date.now() });
     S.dumped = node.textContent;
     return S.dumped;
   }

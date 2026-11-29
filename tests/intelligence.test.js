@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const I = require('../content/intelligence-core.js');
+const P = require('../content/pointer-response.js');
 
 test('status vocabulary keeps Static and Not Recovered distinct from Verified', () => {
   assert.notEqual(I.STATUS.Static, I.STATUS.Verified);
@@ -76,6 +77,45 @@ test('plan: cross-origin iframe is rejected with InaccessibleIframe and static f
   assert.ok(p.rejected.some(r => r.failure === I.FAILURE.InaccessibleIframe));
   assert.ok(p.eligible.some(e => e.strategy === I.STRATEGIES.StaticImage));
   assert.ok(p.eligible.some(e => e.strategy === I.STRATEGIES.DomCss));
+});
+
+test('planner: verified pointer calibration selects PointerResponseRecovery over generic replay', () => {
+  const d = I.classify({ hasComputedStyles: true, canvasCount: 1, canvasContexts: ['webgl2'],
+    recordingLog: true, captureAvailable: true, webgl2Available: true });
+  const p = I.plan(d, { pointerCalibrated: true });
+  assert.equal(p.selected.strategy, I.STRATEGIES.PointerRecovery);
+  assert.ok(p.exclusiveWith.includes(I.STRATEGIES.GenericReplay));
+  assert.ok(p.eligible.some(e => e.strategy === I.STRATEGIES.GenericReplay));
+});
+
+test('pointer calibration builds a deterministic response surface from numeric uniforms', () => {
+  // Same positions revisited at different times: a time-only model cannot explain this.
+  const positions = [0.2, 0.35, 0.65, 0.8, 0.35, 0.2];
+  const values = [-0.62, -0.21, 0.28, 0.63, -0.21, -0.62];
+  const pointers = positions.map((fx, i) => ({ type: 'pointermove', clientX: fx * 100,
+    clientY: 50, t: 100 + i * 500, canvases: [{ id: 1, x: 0, y: 0, w: 100, h: 100 }] }));
+  const log = [{ m: 'getUniformLocation', a: [{ __obj: 1 }, 'uPointer'], r: 5, t: 90 }];
+  positions.forEach((fx, i) => log.push({ m: 'uniform2f', a: [{ __obj: 5 }, values[i], 0],
+    uName: 'uPointer', program: 1, t: 150 + i * 500, draw: i + 1 }));
+  const c = P.calibrate({ pointers, log });
+  assert.equal(c.status, P.STATUS.Verified);
+  assert.ok(c.overrides.length > 0);
+  assert.equal(c.overrides[0].loc, 5);
+  assert.ok(c.overrides[0].axes[0].points.length >= 3);
+  const model = P.toDispatcherModel(c);
+  assert.equal(model[0].loc, 5);
+  assert.equal(P.predict(model[0].components[0].points, 0.5) > -0.21, true);
+});
+
+test('pointer calibration refuses insufficient or time-only evidence', () => {
+  const few = P.calibrate({ pointers: [], log: [] });
+  assert.equal(few.status, P.STATUS.Unsupported);
+  const timeOnly = P.calibrate({ pointers: [
+    { type: 'pointermove', clientX: 20, clientY: 50, t: 100, canvases: [{ id: 1, x: 0, y: 0, w: 100, h: 100 }] },
+    { type: 'pointermove', clientX: 80, clientY: 50, t: 600, canvases: [{ id: 1, x: 0, y: 0, w: 100, h: 100 }] }
+  ], log: [1, 2, 3, 4].map((n, i) => ({ m: 'uniform1f', a: [{ __obj: 7 }, i],
+    uName: 'uTime', program: 1, t: 150 + i * 150 })) });
+  assert.notEqual(timeOnly.status, P.STATUS.Verified);
 });
 
 test('result: backward compatible {html, css, mode} with additive capability statuses', () => {

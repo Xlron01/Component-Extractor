@@ -17,7 +17,11 @@
     NotTested: 'Not Tested',
     NotApplicable: 'Not Applicable',
     RequiresReload: 'Requires Reload',
-    NotRecovered: 'Not Recovered'
+    NotRecovered: 'Not Recovered',
+    PointerDependencyDetected: 'Pointer Dependency Detected',
+    PointerCalibrationPartial: 'Pointer Calibration Partial',
+    PointerCalibrationVerified: 'Pointer Calibration Verified',
+    PointerRecoveryFailed: 'Pointer Recovery Failed'
   });
 
   const DETECTION_STATE = Object.freeze({ Detected: 'Detected', Suspected: 'Suspected', Unknown: 'Unknown' });
@@ -25,6 +29,7 @@
   const STRATEGIES = Object.freeze({
     Recipe: 'SpecializedLiveRecipe',
     GenericReplay: 'GenericWebGLRecorder',
+    PointerRecovery: 'PointerResponseRecovery',
     StaticWebGL: 'StaticWebGLRecovery',
     Iframe: 'IframeRecovery',
     DomCss: 'DomCssExtraction',
@@ -162,6 +167,16 @@
       reject(STRATEGIES.Recipe, 'no recipe precondition matched');
     }
 
+    // Verified calibration unlocks an interaction-aware replay strategy. It must be
+    // supplied by the orchestrator; never inferred from names or URLs.
+    if (o.pointerCalibrated && cap.recordingLog && ctx.frame === 'none') {
+      eligible.push({ strategy: STRATEGIES.PointerRecovery,
+        reason: 'verified pointer response surface available above the recorded replay',
+        expected: { visual: STATUS.Verified, motion: STATUS.Verified, interaction: STATUS.Verified, offline: STATUS.Verified } });
+    } else if (o.pointerCalibrationStatus === 'Calibration Ambiguous' || o.pointerCalibrationStatus === 'Calibration Failed') {
+      reject(STRATEGIES.PointerRecovery, o.pointerCalibrationStatus, FAILURE.InsufficientEvidence);
+    }
+
     const webgl2 = has(d, 'WebGL2', DETECTION_STATE.Detected);
     const webgl1 = has(d, 'WebGL1', DETECTION_STATE.Detected);
     const canvas2d = has(d, 'Canvas2D', DETECTION_STATE.Detected);
@@ -219,14 +234,14 @@
     // Frame context outranks canvas recovery: an iframe is a document boundary,
     // not just another node in the top-level tree (see WP-EI-01 D5).
     const preferred = ctx.frame !== 'none'
-      ? [STRATEGIES.Recipe, STRATEGIES.GenericReplay, STRATEGIES.Iframe,
+      ? [STRATEGIES.Recipe, STRATEGIES.PointerRecovery, STRATEGIES.GenericReplay, STRATEGIES.Iframe,
          STRATEGIES.StaticWebGL, STRATEGIES.DomCss, STRATEGIES.Canvas2DStatic, STRATEGIES.StaticCanvas, STRATEGIES.StaticImage]
-      : [STRATEGIES.Recipe, STRATEGIES.GenericReplay, STRATEGIES.StaticWebGL,
+      : [STRATEGIES.Recipe, STRATEGIES.PointerRecovery, STRATEGIES.GenericReplay, STRATEGIES.StaticWebGL,
          STRATEGIES.Canvas2DStatic, STRATEGIES.StaticCanvas, STRATEGIES.Iframe, STRATEGIES.DomCss, STRATEGIES.StaticImage];
     const selected = preferred.map(id => eligible.find(e => e.strategy === id)).find(Boolean) ||
       eligible[0] || { strategy: STRATEGIES.StaticImage, reason: 'no eligible strategy', expected: {} };
 
-    const exclusive = [STRATEGIES.Recipe, STRATEGIES.GenericReplay, STRATEGIES.StaticWebGL,
+    const exclusive = [STRATEGIES.Recipe, STRATEGIES.PointerRecovery, STRATEGIES.GenericReplay, STRATEGIES.StaticWebGL,
       STRATEGIES.Canvas2DStatic, STRATEGIES.StaticCanvas].filter(id => id !== selected.strategy);
 
     const suggestsReload = (selected.strategy === STRATEGIES.StaticWebGL ||

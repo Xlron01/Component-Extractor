@@ -15,7 +15,8 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
     chrome.scripting.executeScript({
       target: { tabId, allFrames: true },
-      files: ['content/extractor.js', 'content/intelligence-core.js', 'content/intelligence.js', 'content/inspector.js'],
+      files: ['content/extractor.js', 'content/pointer-response.js', 'content/intelligence-core.js',
+              'content/intelligence.js', 'content/inspector.js'],
     }).then(() => {
       // Send toggle only to the MAIN frame — iframes are passive (Mode A handled
       // by the main frame's srcdoc bypass, never need their own active inspector)
@@ -112,6 +113,9 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     chrome.scripting.unregisterContentScripts({ ids: [SCRIPT_ID] })
       .catch(() => {})
       .then(() => chrome.scripting.registerContentScripts([registration]))
+      .then(() => new Promise(resolve => {
+        chrome.storage.local.set({ pointerCalibrationPending: !!request.calibratePointer }, resolve);
+      }))
       .then(() => {
         if (request.tabId) chrome.tabs.reload(request.tabId);
         sendResponse({ success: true });

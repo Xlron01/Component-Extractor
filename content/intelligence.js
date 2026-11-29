@@ -114,9 +114,18 @@
           const snap = () => { try { return canvas ? canvas.toDataURL('image/png') : null; } catch (_) { return null; } };
           const first = snap();
           const framesBefore = w.__suidReplayFrames || 0;
+          const stateBefore = w.__suidPointerState
+            ? JSON.stringify(w.__suidPointerState.map(s => ({ target: s.target, cur: s.cur }))) : null;
+          if (canvas && stateBefore) {
+            const b = canvas.getBoundingClientRect();
+            canvas.dispatchEvent(new PointerEvent('pointermove', {
+              clientX: b.left + b.width * 0.75, clientY: b.top + b.height * 0.7, bubbles: true }));
+          }
           setTimeout(() => {
             const second = snap();
             const framesAfter = w.__suidReplayFrames || 0;
+            const stateAfter = w.__suidPointerState
+              ? JSON.stringify(w.__suidPointerState.map(s => ({ target: s.target, cur: s.cur }))) : null;
             const result = {
               completed: true,
               errors: v.errors.slice(0, 8),
@@ -125,13 +134,14 @@
               framesBefore, framesAfter,
               framesAdvanced: framesAfter > framesBefore,
               framesChanged: !!(first && second && first !== second),
+              pointerStateChanged: !!(stateBefore && stateAfter && stateBefore !== stateAfter),
               pointerHandler: !!canvas && /pointermove/.test(String(canvas.ownerDocument.body.innerHTML).slice(0, 500000))
             };
             cleanup();
             resolve(result);
-          }, 450);
+          }, 900);
         } catch (err) { cleanup(); resolve({ completed: false, reason: err.message }); }
-      }, Math.max(600, waitMs || 1000));
+      }, Math.max(600, waitMs || 1400));
       iframe.srcdoc = probed;
       document.body.appendChild(iframe);
     });
@@ -158,7 +168,11 @@
       out.runtime.status = I.STATUS.Verified;
       out.runtime.evidence.push('runtime-probe-clean');
     }
-    if (plan && plan.selected && plan.selected.strategy === I.STRATEGIES.Recipe && probe.pointerHandler) {
+    if (probe.pointerStateChanged && probe.framesAdvanced) {
+      out.interaction.status = I.STATUS.Verified;
+      out.interaction.evidence.push('new-pointer-input-changed-override-state');
+      out.interaction.evidence.push('replay-frames-continued');
+    } else if (plan && plan.selected && plan.selected.strategy === I.STRATEGIES.Recipe && probe.pointerHandler) {
       out.interaction.status = I.STATUS.Partial;
       out.interaction.evidence.push('pointer-handler-present-runtime-not-driven');
     }
@@ -198,16 +212,49 @@
 
     const signals = gatherSignals(element, opts);
     const detection = I.classify(signals);
-    const planOptions = { recipeHint: signals.__legacyRecipeHint, recipeMatch: signals.__legacyRecipeHint && signals.recipeInputsAvailable };
+
+    // Optional pointer calibration: only from an actual recording with pointer data.
+    window.__suidPointerModel = [];
+    let pointerCalibration = { status: 'Calibration Pending', sampleCount: 0, overrides: [] };
+    try {
+      const pNode = doc.getElementById('__suid_webgl_recording__');
+      const pData = pNode && pNode.textContent ? JSON.parse(pNode.textContent) : null;
+      if (pData && pData.pointers && pData.pointers.length >= 4 && window.SuidPointer) {
+        pointerCalibration = window.SuidPointer.calibrate(pData);
+        const model = window.SuidPointer.toDispatcherModel(pointerCalibration);
+        if (model && model.length) window.__suidPointerModel = model;
+      }
+    } catch (err) {
+      pointerCalibration = { status: 'Calibration Failed', error: String(err && err.message || err), overrides: [] };
+    }
+
+    try { chrome.storage.local.set({ pointerCalibrationPending: false }); } catch (_) {}
+    const planOptions = { recipeHint: signals.__legacyRecipeHint,
+      recipeMatch: signals.__legacyRecipeHint && signals.recipeInputsAvailable,
+      pointerCalibrated: pointerCalibration.status === 'Calibration Verified',
+      pointerCalibrationStatus: pointerCalibration.status };
     const plan = I.plan(detection, planOptions);
 
-    // Existing engine call — unchanged.
+    // Existing engine call — unchanged; it reads the optional override model.
     const raw = await window.extractElementData(element);
+    window.__suidPointerModel = []; // no leakage between components
     const html = raw.html || '';
     const m = markers(html);
     const staticValidation = I.validateHtml(html, detection, plan);
     const probe = opts.skipRuntimeProbe ? null : await runtimeProbe(html, opts.probeWaitMs);
     const validation = mergeValidation(staticValidation, probe, plan);
+
+    // Capability-specific interaction status: never claim Verified without a new
+    // pointer input actually changing the replayed uniform and frame.
+    if (validation.interaction.status !== I.STATUS.Verified) {
+      if (pointerCalibration.status === I.STATUS.Ambiguous) {
+        validation.interaction.status = I.STATUS.PointerCalibrationPartial;
+      } else if (pointerCalibration.status === I.STATUS.Failed || pointerCalibration.status === I.STATUS.Verified) {
+        validation.interaction.status = I.STATUS.PointerRecoveryFailed;
+      } else if ((pointerCalibration.overrides || []).length) {
+        validation.interaction.status = I.STATUS.PointerDependencyDetected;
+      }
+    }
 
     const fallbacks = [];
     plan.rejected.forEach(r => fallbacks.push({ strategy: r.strategy, outcome: 'Rejected', reason: r.reason, failure: r.failure }));
@@ -233,8 +280,14 @@
       markers: m,
       detectionConfidence: detection.confidence,
       runtimeProbeCompleted: !!(probe && probe.completed),
+      runtimeProbe: probe && { pointerStateChanged: probe.pointerStateChanged,
+        framesChanged: probe.framesChanged, framesAdvanced: probe.framesAdvanced,
+        replayError: probe.replayError, errors: probe.errors.slice(0, 3) },
       runtimeFramesAdvanced: !!(probe && probe.framesAdvanced),
       engineMode: raw.mode,
+      pointerCalibration: { status: pointerCalibration.status, sampleCount: pointerCalibration.sampleCount,
+        overrides: (pointerCalibration.overrides || []).map(o => ({ name: o.name, program: o.program,
+          comp: o.comp, status: o.status, heldOutError: o.axes && o.axes.map(a => a.heldOutError) })) },
       processorTrace: Array.isArray(raw.trace) ? raw.trace : [],
       actualRecoveryMode: m.recipe ? 'LiveRecipe' : (m.generic ? 'RecordedReplay' :
         (m.frozen || m.staticFallback ? 'StaticFrame' : (raw.mode === 'full-document' ? 'FullDocument' : 'DomCss'))),

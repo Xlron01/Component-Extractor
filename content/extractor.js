@@ -590,7 +590,7 @@ const WebGLLiveProcessor = {
 // Reads the log captured by the document_start MAIN-world recorder and emits a
 // standalone replay of the recorded draw calls. A static compositor frame is
 // embedded underneath and is revealed automatically if replay setup fails.
-function buildGenericReplayScript(log, images) {
+function buildGenericReplayScript(log, images, overrides) {
   const setup = [];
   const frames = [];
   let current = [];
@@ -599,15 +599,37 @@ function buildGenericReplayScript(log, images) {
     current.push(e);
   }
   if (current.length) frames.push(current);
+  const pointerOverrides = Array.isArray(overrides) ? overrides : [];
 
   return `(function(){
-var SETUP=${JSON.stringify(setup)}, FRAMES=${JSON.stringify(frames)}, IMAGES=${JSON.stringify(images)};
+var SETUP=${JSON.stringify(setup)}, FRAMES=${JSON.stringify(frames)}, IMAGES=${JSON.stringify(images)}, OVERRIDES=${JSON.stringify(pointerOverrides)};
 var c=document.querySelector('canvas[data-suid-generic-replay]');
 if(!c||!FRAMES.length)return;
 var fallback=c.parentNode&&c.parentNode.querySelector('img[data-suid-static-fallback]');
 var gl=c.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true});
 function fail(e){window.__suidReplayError=String(e);if(fallback)fallback.style.display='block';c.style.display='none';}
 if(!gl){fail('WebGL2 unavailable');return;}
+ function lerpPoints(points,x){
+  if(!points||!points.length)return 0;
+  if(x<=points[0][0])return points[0][1];
+  for(var q=1;q<points.length;q++){if(x<=points[q][0]){var a=points[q-1],b=points[q];
+   var t=(x-a[0])/(b[0]-a[0]||1);return a[1]+(b[1]-a[1])*t;}}
+  return points[points.length-1][1];
+ }
+ var PSTATE=OVERRIDES.map(function(o){return {loc:o.loc,program:o.program,method:o.method,name:o.name,
+   target:o.components.map(function(){return null;}),cur:o.components.map(function(cp){return cp&&cp.points?cp.points[0][1]:0;}),
+   original:null};});
+ window.__suidPointerState=PSTATE;
+ function pointerInput(e){
+  var r=c.getBoundingClientRect(),fx=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),
+      fy=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));
+  PSTATE.forEach(function(s,si){var comps=OVERRIDES[si].components;
+   s.target=comps.map(function(cp,i){if(!cp||!cp.points)return s.cur[i];return lerpPoints(cp.points,i===0?fx:fy);});});
+ }
+ function restorePointer(){PSTATE.forEach(function(s){if(s.original)s.target=s.original.slice();});}
+ c.addEventListener('pointermove',pointerInput,{passive:true});
+ c.addEventListener('pointerleave',restorePointer,{passive:true});
+ c.addEventListener('pointercancel',restorePointer,{passive:true});
 var map=new Map(), IMG={}, pending=Object.keys(IMAGES).length;
 var CREATE=new Set(['createShader','createProgram','createBuffer','createTexture','createFramebuffer','createRenderbuffer','createVertexArray','createSampler']);
 Object.keys(IMAGES).forEach(function(k){var im=new Image();im.onload=im.onerror=function(){IMG[k]=this;pending--;};im.src=IMAGES[k];});
@@ -623,12 +645,22 @@ function dec(v){
  return v;
 }
 function run(e){var a=e.a.map(dec);var r;
+ for(var pi=0;pi<PSTATE.length;pi++){var ps=PSTATE[pi];
+  if(e.m===ps.method && e.a[0] && e.a[0].__obj===ps.loc){
+   if(!ps.original)ps.original=a.slice(1);
+   for(var cj=0;cj<ps.cur.length;cj++){
+    var tv=ps.target[cj];
+    if(tv!==null)a[1+cj]=tv;
+   }
+  }
+ }
  if(e.m==='getUniformLocation'){r=gl.getUniformLocation.apply(gl,a);if(e.r)map.set(e.r,r);return;}
  if(e.m==='getAttribLocation'){gl.getAttribLocation.apply(gl,a);return;}
  r=gl[e.m].apply(gl,a);if(e.r&&CREATE.has(e.m))map.set(e.r,r);
 }
 var ready=false;
 function tick(){requestAnimationFrame(tick);if(pending>0||!ready)return;
+ PSTATE.forEach(function(s){for(var k=0;k<s.cur.length;k++){var tv=s.target[k];if(tv!==null)s.cur[k]+=(tv-s.cur[k])*0.18;}});
  var f=FRAMES[fi%FRAMES.length];try{for(var i=0;i<f.length;i++)run(f[i]);}catch(err){fail(err);ready=false;return;}
  var ge=gl.getError();if(ge!==0){fail('GL error during frame: '+ge);ready=false;return;}
  fi++;window.__suidReplayFrames=fi;
@@ -733,7 +765,8 @@ const GenericRecorderProcessor = {
       wrapper.appendChild(live);
 
       const script = context.ownerDocument.createElement('script');
-      script.textContent = buildGenericReplayScript(log, images);
+      script.textContent = buildGenericReplayScript(log, images,
+        window.__suidPointerModel || []);
       wrapper.appendChild(script);
 
       if (cl === context.clonedElement) context.clonedElement = wrapper;
