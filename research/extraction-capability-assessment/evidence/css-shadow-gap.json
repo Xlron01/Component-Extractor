@@ -1,0 +1,21 @@
+{
+  "html": "<!DOCTYPE html>\n<html class=\"\" style=\"\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Extracted Component</title>\n  <style>\n    *, *::before, *::after { box-sizing: border-box; }\n    body { margin: 0; padding: 16px; }\n  </style>\n  \n</head>\n<body class=\"\" style=\"\">\n  <div id=\"host\" style=\"display: block !important; position: static; inset: auto; z-index: auto; box-sizing: border-box !important; overflow: visible; width: 1184px !important; height: 21px; min-width: 0px; min-height: 0px; padding: 0px; margin-top: 0px; margin-right: 0px !important; margin-bottom: 0px; margin-left: 0px !important; flex-flow: row; align-self: auto; flex: 0 1 auto; order: 0; grid-area: auto; background: rgba(0, 0, 0, 0); color: rgb(0, 0, 0); font: 400 16px &quot;Times New Roman&quot;; word-spacing: 0px; text-align: start; text-overflow: clip; vertical-align: baseline; border: 0px rgb(0, 0, 0); border-radius: 0px; opacity: 1; visibility: visible; transform-origin: 592px 10.5px; transform-style: flat; transition: all; cursor: auto; pointer-events: auto; user-select: auto; outline: 3px none rgb(0, 0, 0); mask-size: auto; mask-position: 0% 0%; isolation: auto; aspect-ratio: auto; object-fit: fill; object-position: 50% 50%; list-style: outside none disc; max-width: 100% !important;\" data-suid=\"suid-h7sw7b0uc\"><div id=\"animated\" class=\"animated\" style=\"\" data-suid=\"suid-khbx3zffo\">Animated box</div></div>\n</body>\n</html>",
+  "strategy": "DomCssExtraction",
+  "detected": [
+    "DOM:Detected",
+    "CSS:Detected",
+    "MixedRendering:Detected"
+  ],
+  "status": {
+    "component": "Partial",
+    "visual": "Not Tested",
+    "motion": "Not Tested",
+    "interaction": "Not Tested",
+    "offline": "Verified",
+    "runtime": "Not Tested"
+  },
+  "hasKeyframes": false,
+  "hasAnimationProperty": false,
+  "hasShadowContent": false,
+  "htmlBytes": 1482
+}
