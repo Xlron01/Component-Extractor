@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "componentId": "c-mx1yiidz-wjmf",
+  "source": {
+    "url": "http://127.0.0.1:8787/ws",
+    "frame": "none"
+  },
+  "detection": {
+    "technologies": [
+      {
+        "name": "DOM",
+        "state": "Detected",
+        "confidence": "high",
+        "evidence": [
+          "namespace:html",
+          "element:present"
+        ]
+      },
+      {
+        "name": "CSS",
+        "state": "Detected",
+        "confidence": "high",
+        "evidence": [
+          "computed:styleSnapshot"
+        ]
+      },
+      {
+        "name": "MixedRendering",
+        "state": "Detected",
+        "confidence": "high",
+        "evidence": [
+          "multiple-detected-technologies"
+        ]
+      }
+    ],
+    "context": {
+      "frame": "none",
+      "innerAccess": false,
+      "canvasCount": 0,
+      "nestedComponents": 0,
+      "canvasesInFrame": 0
+    },
+    "composition": {
+      "hasImageOverlay": false,
+      "hasDomOverCanvas": false,
+      "multiCanvas": false
+    },
+    "capabilities": {
+      "recorderArmed": false,
+      "recordingLog": false,
+      "captureAvailable": true,
+      "webgl2Available": true,
+      "recipeInputsAvailable": false
+    },
+    "confidence": "high",
+    "unknowns": [
+      "CSS keyframes not verified (not harvested by current engine)"
+    ]
+  },
+  "strategy": {
+    "eligible": [
+      {
+        "strategy": "DomCssExtraction",
+        "reason": "DOM/CSS subtree is the structural carrier",
+        "expected": {
+          "visual": "Verified",
+          "motion": "Not Tested",
+          "interaction": "Not Tested",
+          "offline": "Partial"
+        }
+      },
+      {
+        "strategy": "StaticImageRecovery",
+        "reason": "last-resort static recovery",
+        "expected": {
+          "visual": "Partial",
+          "motion": "Static",
+          "interaction": "Not Recovered",
+          "offline": "Verified"
+        }
+      }
+    ],
+    "selected": {
+      "strategy": "DomCssExtraction",
+      "reason": "DOM/CSS subtree is the structural carrier",
+      "expected": {
+        "visual": "Verified",
+        "motion": "Not Tested",
+        "interaction": "Not Tested",
+        "offline": "Partial"
+      }
+    },
+    "rejected": [
+      {
+        "strategy": "SpecializedLiveRecipe",
+        "reason": "no recipe precondition matched",
+        "failure": null
+      },
+      {
+        "strategy": "GenericWebGLRecorder",
+        "reason": "WebGL2 not Detected",
+        "failure": "InsufficientEvidence"
+      }
+    ],
+    "missingRequirements": [],
+    "exclusiveWith": [
+      "SpecializedLiveRecipe",
+      "PointerResponseRecovery",
+      "GenericWebGLRecorder",
+      "StaticWebGLRecovery",
+      "Canvas2DStaticRecovery",
+      "StaticCanvasRecovery"
+    ],
+    "selectionReason": "DOM/CSS subtree is the structural carrier",
+    "expectedRecovery": {
+      "visual": "Verified",
+      "motion": "Not Tested",
+      "interaction": "Not Tested",
+      "offline": "Partial"
+    },
+    "requiresReload": false,
+    "deterministic": true
+  },
+  "actualRecoveryMode": "DomCss",
+  "execution": {
+    "engineMode": "standalone",
+    "processors": [
+      "SplineProcessor:completed",
+      "RelativePathProcessor:completed",
+      "ImageAssetProcessor:completed",
+      "TailwindProcessor:completed",
+      "UnicornProcessor:completed",
+      "StyleFlatteningProcessor:completed",
+      "WebGLLiveProcessor:completed",
+      "GenericRecorderProcessor:completed",
+      "CanvasFreezeProcessor:completed"
+    ],
+    "completedAt": "2026-11-29T14:51:03.959Z"
+  },
+  "fallbacksAttempted": [
+    {
+      "strategy": "SpecializedLiveRecipe",
+      "outcome": "Rejected",
+      "reason": "no recipe precondition matched",
+      "failure": null
+    },
+    {
+      "strategy": "GenericWebGLRecorder",
+      "outcome": "Rejected",
+      "reason": "WebGL2 not Detected",
+      "failure": "InsufficientEvidence"
+    }
+  ],
+  "status": {
+    "component": "Partial",
+    "visual": "Not Tested",
+    "motion": "Not Tested",
+    "interaction": "Not Tested",
+    "offline": "Verified",
+    "runtime": "Not Tested"
+  },
+  "capabilities": {
+    "visual": {
+      "status": "Not Tested",
+      "evidence": [
+        "nonEmptyHtml:1397",
+        "manualReviewRequired"
+      ]
+    },
+    "motion": {
+      "status": "Not Tested",
+      "evidence": []
+    },
+    "interaction": {
+      "status": "Not Tested",
+      "evidence": []
+    },
+    "offline": {
+      "status": "Verified",
+      "evidence": [
+        "noExternalReferencesInHtml"
+      ]
+    },
+    "runtime": {
+      "status": "Not Tested",
+      "evidence": [
+        "no-in-page-runtime-probe",
+        "runtime-probe-unavailable:unknown"
+      ]
+    }
+  },
+  "externalDependencies": [],
+  "knownLimitations": [
+    "CSS keyframes not verified (not harvested by current engine)"
+  ],
+  "failureReasons": [],
+  "evidence": {
+    "htmlBytes": 1397,
+    "markers": {
+      "recipe": false,
+      "generic": false,
+      "frozen": false,
+      "staticFallback": false
+    },
+    "detectionConfidence": "high",
+    "runtimeProbeCompleted": false,
+    "runtimeProbe": null,
+    "runtimeFramesAdvanced": false,
+    "engineMode": "standalone",
+    "pointerCalibration": {
+      "status": "Calibration Pending",
+      "sampleCount": 0,
+      "overrides": []
+    },
+    "processorTrace": [
+      {
+        "name": "SplineProcessor",
+        "status": "completed",
+        "applied": false
+      },
+      {
+        "name": "RelativePathProcessor",
+        "status": "completed",
+        "applied": false
+      },
+      {
+        "name": "ImageAssetProcessor",
+        "status": "completed",
+        "applied": false
+      },
+      {
+        "name": "TailwindProcessor",
+        "status": "completed",
+        "applied": false
+      },
+      {
+        "name": "UnicornProcessor",
+        "status": "completed",
+        "applied": false
+      },
+      {
+        "name": "StyleFlatteningProcessor",
+        "status": "completed",
+        "applied": true
+      },
+      {
+        "name": "WebGLLiveProcessor",
+        "status": "completed",
+        "applied": false
+      },
+      {
+        "name": "GenericRecorderProcessor",
+        "status": "completed",
+        "applied": false
+      },
+      {
+        "name": "CanvasFreezeProcessor",
+        "status": "completed",
+        "applied": false
+      }
+    ],
+    "actualRecoveryMode": "DomCss",
+    "strategyToExecution": {
+      "selected": "DomCssExtraction",
+      "executed": [
+        "SplineProcessor",
+        "RelativePathProcessor",
+        "ImageAssetProcessor",
+        "TailwindProcessor",
+        "UnicornProcessor",
+        "StyleFlatteningProcessor",
+        "WebGLLiveProcessor",
+        "GenericRecorderProcessor",
+        "CanvasFreezeProcessor"
+      ],
+      "applied": [
+        "StyleFlatteningProcessor"
+      ],
+      "failed": []
+    }
+  },
+  "html": "<!DOCTYPE html>\n<html class=\"\" style=\"\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Extracted Component</title>\n  <style>\n    *, *::before, *::after { box-sizing: border-box; }\n    body { margin: 0; padding: 16px; }\n  </style>\n  \n</head>\n<body class=\"\" style=\"\">\n  <h1 style=\"display: block !important; position: static; inset: auto; z-index: auto; box-sizing: border-box !important; overflow: visible; width: 1264px !important; height: 37px; min-width: 0px; min-height: 0px; padding: 0px; margin-top: 21.44px; margin-right: 0px !important; margin-bottom: 21.44px; margin-left: 0px !important; flex-flow: row; align-self: auto; flex: 0 1 auto; order: 0; grid-area: auto; background: rgba(0, 0, 0, 0); color: rgb(0, 0, 0); font: 700 32px &quot;Times New Roman&quot;; word-spacing: 0px; text-align: start; text-overflow: clip; vertical-align: baseline; border: 0px rgb(0, 0, 0); border-radius: 0px; opacity: 1; visibility: visible; transform-origin: 632px 18.5px; transform-style: flat; transition: all; cursor: auto; pointer-events: auto; user-select: auto; outline: 3px none rgb(0, 0, 0); mask-size: auto; mask-position: 0% 0%; isolation: auto; aspect-ratio: auto; object-fit: fill; object-position: 50% 50%; list-style: outside none disc; max-width: 100% !important;\" data-suid=\"suid-kz6qrytzy\">WebSocket</h1>\n</body>\n</html>",
+  "css": "",
+  "mode": "standalone"
+}

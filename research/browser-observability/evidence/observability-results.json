@@ -1,0 +1,644 @@
+[
+  {
+    "id": "dom",
+    "role": "traditional DOM/CSS",
+    "heldOut": false,
+    "url": "http://127.0.0.1:8787/dom",
+    "current": {
+      "elapsed": 2342,
+      "result": {
+        "mode": "standalone",
+        "strategy": "DomCssExtraction",
+        "detected": [
+          "DOM:Detected",
+          "CSS:Detected",
+          "MixedRendering:Detected"
+        ],
+        "status": {
+          "component": "Partial",
+          "visual": "Not Tested",
+          "motion": "Not Tested",
+          "interaction": "Not Tested",
+          "offline": "Verified",
+          "runtime": "Not Tested"
+        },
+        "htmlBytes": 1476,
+        "markers": {
+          "recipe": false,
+          "generic": false,
+          "frozen": false,
+          "staticFallback": false
+        },
+        "trace": [
+          "SplineProcessor:completed",
+          "RelativePathProcessor:completed",
+          "ImageAssetProcessor:completed",
+          "TailwindProcessor:completed",
+          "UnicornProcessor:completed",
+          "StyleFlatteningProcessor:completed",
+          "WebGLLiveProcessor:completed",
+          "GenericRecorderProcessor:completed",
+          "CanvasFreezeProcessor:completed"
+        ]
+      }
+    },
+    "cdp": {
+      "elapsed": 1707,
+      "counts": {
+        "request": 1,
+        "response": 1,
+        "frame": 1
+      },
+      "events": 3,
+      "serviceWorkers": [],
+      "frameUrls": "{\"frameTree\":{\"frame\":{\"id\":\"A561D865AE98843DD8629CE583C3ADC5\",\"loaderId\":\"08F01EB7F923EB6311C00B9C5E4AF7B4\",\"url\":\"http://127.0.0.1:8787/dom\",\"domainAndRegistry\":\"\",\"securityOrigin\":\"http://127.0.0.1:8787\",\"securityOriginDetails\":{\"isLocalhost\":true},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},\"secureContextType\":\"SecureLocalhost\",\"crossOriginIsolatedContextType\":\"NotIsolated\",\"gatedAPIFeatures\":[]}}}",
+      "state": {
+        "htmlBytes": 480,
+        "frames": [],
+        "sw": "available",
+        "ws": "function",
+        "title": ""
+      },
+      "samples": [
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"08F01EB7F923EB6311C00B9C5E4AF7B4\",\"loaderId\":\"08F01EB7F923EB6311C00B9C5E4AF7B4\",\"documentURL\":\"http://127.0.0.1:8787/dom\",\"request\":{\"url\":\"http://127.0.0.1:8787/dom\",\"method\":\"GET\",\"headers\":{\"Upgrade-Insecure-Requests\":\"1\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"Windows\\\"\"},\"mixedContentType\":\"none\",\"initialPriority\":\"VeryHigh\",\"referrerPolicy\":\"unsafe-url\",\"isSameSite\":true},\"timestamp\":234666.600886,\"wallTime\":1795964337.738971,\"initiator\":{\"type\":\"other\"},\"redirectHasExtraInfo\":false,\"type\":\"Document\",\"frameId\":\"A561D865AE98843DD8629CE583C3ADC5\",\"hasUserGesture\":false}"
+        },
+        {
+          "type": "response",
+          "data": "{\"requestId\":\"08F01EB7F923EB6311C00B9C5E4AF7B4\",\"loaderId\":\"08F01EB7F923EB6311C00B9C5E4AF7B4\",\"timestamp\":234666.607329,\"type\":\"Document\",\"response\":{\"url\":\"http://127.0.0.1:8787/dom\",\"status\":200,\"statusText\":\"OK\",\"headers\":{\"Connection\":\"keep-alive\",\"Date\":\"Sun, 29 Nov 2026 14:58:57 GMT\",\"Keep-Alive\":\"timeout=5\",\"Transfer-Encoding\":\"chunked\",\"cache-control\":\"no-store\",\"content-type\":\"text/html\"},\"mimeType\":\"text/html\",\"charset\":\"\",\"connectionReused\":false,\"connectionId\":35,\"remoteIPAddress\":\"127.0.0.1\",\"remotePort\":8787,\"fromDiskCache\":false,\"fromServiceWorker\":false,\"fromPrefetchCache\":false,\"encodedDataLength\":181,\"timing\":{\"requestTime\":234666.602393,\"proxyStart\":-1,\"proxyEnd\":-1,\"dnsStart\":0.189,\"dnsEnd\":0.687,\"connectStart\":0.687,\"connectEnd\":1.456,\"sslStart\":-1,\"sslEnd\":-1,\"workerStart\":-1,\"workerReady\":-1,\"workerFetchStart\":-1,\"workerRespondWithSettled\":-1,\"sendStart\":1.598,\"sendEnd\":1.699,\"pushStart\":0,\"pushEnd\":0,\"receiveHeadersStart\":2.605,\"receiveHeadersEnd\":2.656},\"responseTime\":1795964337742.979,\"protocol\":\"http/1.1\",\"alternateProtocolUsage\":\"unspecifiedReason\",\"securityState\":\"secure\"},\"hasExtraInfo\":true,\"frameId\":\"A561D865AE98843DD8629CE583C3ADC5\"}"
+        },
+        {
+          "type": "frame",
+          "data": "{\"frame\":{\"id\":\"A561D865AE98843DD8629CE583C3ADC5\",\"loaderId\":\"08F01EB7F923EB6311C00B9C5E4AF7B4\",\"url\":\"http://127.0.0.1:8787/dom\",\"domainAndRegistry\":\"\",\"securityOrigin\":\"http://127.0.0.1:8787\",\"securityOriginDetails\":{\"isLocalhost\":true},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},\"secureContextType\":\"SecureLocalhost\",\"crossOriginIsolatedContextType\":\"NotIsolated\",\"gatedAPIFeatures\":[]},\"type\":\"Navigation\"}"
+        }
+      ]
+    }
+  },
+  {
+    "id": "spa",
+    "role": "SPA JS",
+    "heldOut": true,
+    "url": "http://127.0.0.1:8787/spa",
+    "current": {
+      "elapsed": 1777,
+      "result": {
+        "mode": "standalone",
+        "strategy": "DomCssExtraction",
+        "detected": [
+          "DOM:Detected",
+          "CSS:Detected",
+          "MixedRendering:Detected"
+        ],
+        "status": {
+          "component": "Partial",
+          "visual": "Not Tested",
+          "motion": "Not Tested",
+          "interaction": "Not Tested",
+          "offline": "Verified",
+          "runtime": "Not Tested"
+        },
+        "htmlBytes": 1391,
+        "markers": {
+          "recipe": false,
+          "generic": false,
+          "frozen": false,
+          "staticFallback": false
+        },
+        "trace": [
+          "SplineProcessor:completed",
+          "RelativePathProcessor:completed",
+          "ImageAssetProcessor:completed",
+          "TailwindProcessor:completed",
+          "UnicornProcessor:completed",
+          "StyleFlatteningProcessor:completed",
+          "WebGLLiveProcessor:completed",
+          "GenericRecorderProcessor:completed",
+          "CanvasFreezeProcessor:completed"
+        ]
+      }
+    },
+    "cdp": {
+      "elapsed": 1478,
+      "counts": {
+        "request": 2,
+        "response": 2,
+        "frame": 1
+      },
+      "events": 5,
+      "serviceWorkers": [],
+      "frameUrls": "{\"frameTree\":{\"frame\":{\"id\":\"77F01DEAA4D2FFBA0C63BDA098CB068B\",\"loaderId\":\"F92FB022BF072149384DBFB38E97C1F1\",\"url\":\"http://127.0.0.1:8787/spa\",\"urlFragment\":\"#detail\",\"domainAndRegistry\":\"\",\"securityOrigin\":\"http://127.0.0.1:8787\",\"securityOriginDetails\":{\"isLocalhost\":true},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},\"secureContextType\":\"SecureLocalhost\",\"crossOriginIsolatedContextType\":\"NotIsolated\",\"gatedAPIFeatures\":[]}}}",
+      "state": {
+        "htmlBytes": 463,
+        "frames": [],
+        "sw": "available",
+        "ws": "function",
+        "title": ""
+      },
+      "samples": [
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"F92FB022BF072149384DBFB38E97C1F1\",\"loaderId\":\"F92FB022BF072149384DBFB38E97C1F1\",\"documentURL\":\"http://127.0.0.1:8787/spa\",\"request\":{\"url\":\"http://127.0.0.1:8787/spa\",\"method\":\"GET\",\"headers\":{\"Upgrade-Insecure-Requests\":\"1\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"Windows\\\"\"},\"mixedContentType\":\"none\",\"initialPriority\":\"VeryHigh\",\"referrerPolicy\":\"unsafe-url\",\"isSameSite\":true},\"timestamp\":234670.320753,\"wallTime\":1795964341.458848,\"initiator\":{\"type\":\"other\"},\"redirectHasExtraInfo\":false,\"type\":\"Document\",\"frameId\":\"77F01DEAA4D2FFBA0C63BDA098CB068B\",\"hasUserGesture\":false}"
+        },
+        {
+          "type": "response",
+          "data": "{\"requestId\":\"F92FB022BF072149384DBFB38E97C1F1\",\"loaderId\":\"F92FB022BF072149384DBFB38E97C1F1\",\"timestamp\":234670.327418,\"type\":\"Document\",\"response\":{\"url\":\"http://127.0.0.1:8787/spa\",\"status\":200,\"statusText\":\"OK\",\"headers\":{\"Connection\":\"keep-alive\",\"Date\":\"Sun, 29 Nov 2026 14:59:01 GMT\",\"Keep-Alive\":\"timeout=5\",\"Transfer-Encoding\":\"chunked\",\"cache-control\":\"no-store\",\"content-type\":\"text/html\"},\"mimeType\":\"text/html\",\"charset\":\"\",\"connectionReused\":false,\"connectionId\":63,\"remoteIPAddress\":\"127.0.0.1\",\"remotePort\":8787,\"fromDiskCache\":false,\"fromServiceWorker\":false,\"fromPrefetchCache\":false,\"encodedDataLength\":181,\"timing\":{\"requestTime\":234670.321905,\"proxyStart\":-1,\"proxyEnd\":-1,\"dnsStart\":0.558,\"dnsEnd\":1.391,\"connectStart\":1.391,\"connectEnd\":2.301,\"sslStart\":-1,\"sslEnd\":-1,\"workerStart\":-1,\"workerReady\":-1,\"workerFetchStart\":-1,\"workerRespondWithSettled\":-1,\"sendStart\":2.654,\"sendEnd\":2.929,\"pushStart\":0,\"pushEnd\":0,\"receiveHeadersStart\":3.968,\"receiveHeadersEnd\":4.049},\"responseTime\":1795964341463.854,\"protocol\":\"http/1.1\",\"alternateProtocolUsage\":\"unspecifiedReason\",\"securityState\":\"secure\"},\"hasExtraInfo\":true,\"frameId\":\"77F01DEAA4D2FFBA0C63BDA098CB068B\"}"
+        },
+        {
+          "type": "frame",
+          "data": "{\"frame\":{\"id\":\"77F01DEAA4D2FFBA0C63BDA098CB068B\",\"loaderId\":\"F92FB022BF072149384DBFB38E97C1F1\",\"url\":\"http://127.0.0.1:8787/spa\",\"domainAndRegistry\":\"\",\"securityOrigin\":\"http://127.0.0.1:8787\",\"securityOriginDetails\":{\"isLocalhost\":true},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},\"secureContextType\":\"SecureLocalhost\",\"crossOriginIsolatedContextType\":\"NotIsolated\",\"gatedAPIFeatures\":[]},\"type\":\"Navigation\"}"
+        },
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"18104.2\",\"loaderId\":\"F92FB022BF072149384DBFB38E97C1F1\",\"documentURL\":\"http://127.0.0.1:8787/spa\",\"request\":{\"url\":\"http://127.0.0.1:8787/api/route?r=detail\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Windows\\\"\",\"Referer\":\"http://127.0.0.1:8787/spa\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\"},\"mixedContentType\":\"none\",\"initialPriority\":\"High\",\"referrerPolicy\":\"strict-origin-when-cross-origin\",\"isSameSite\":true},\"timestamp\":234671.061644,\"wallTime\":1795964342.199309,\"initiator\":{\"type\":\"script\",\"stack\":{\"callFrames\":[{\"functionName\":\"\",\"scriptId\":\"4\",\"url\":\"http://127.0.0.1:8787/spa\",\"lineNumber\":4,\"columnNumber\":58}]}},\"redirectHasExtraInfo\":false,\"type\":\"Fetch\",\"frameId\":\"77F01DEAA4D2FFBA0C63BDA098CB068B\",\"hasUserGesture\":true}"
+        },
+        {
+          "type": "response",
+          "data": "{\"requestId\":\"18104.2\",\"loaderId\":\"F92FB022BF072149384DBFB38E97C1F1\",\"timestamp\":234671.067209,\"type\":\"Fetch\",\"response\":{\"url\":\"http://127.0.0.1:8787/api/route?r=detail\",\"status\":200,\"statusText\":\"OK\",\"headers\":{\"Transfer-Encoding\":\"chunked\",\"Keep-Alive\":\"timeout=5\",\"Date\":\"Sun, 29 Nov 2026 14:59:02 GMT\",\"content-type\":\"application/json\",\"Connection\":\"keep-alive\"},\"mimeType\":\"application/json\",\"charset\":\"\",\"connectionReused\":true,\"connectionId\":63,\"remoteIPAddress\":\"127.0.0.1\",\"remotePort\":8787,\"fromDiskCache\":false,\"fromServiceWorker\":false,\"fromPrefetchCache\":false,\"encodedDataLength\":163,\"timing\":{\"requestTime\":234671.063431,\"proxyStart\":-1,\"proxyEnd\":-1,\"dnsStart\":-1,\"dnsEnd\":-1,\"connectStart\":-1,\"connectEnd\":-1,\"sslStart\":-1,\"sslEnd\":-1,\"workerStart\":-1,\"workerReady\":-1,\"workerFetchStart\":-1,\"workerRespondWithSettled\":-1,\"sendStart\":0.391,\"sendEnd\":0.55,\"pushStart\":0,\"pushEnd\":0,\"receiveHeadersStart\":1.721,\"receiveHeadersEnd\":1.87},\"responseTime\":1795964342203.133,\"protocol\":\"http/1.1\",\"alternateProtocolUsage\":\"unspecifiedReason\",\"securityState\":\"secure\"},\"hasExtraInfo\":true,\"frameId\":\"77F01DEAA4D2FFBA0C63BDA098CB068B\"}"
+        }
+      ]
+    }
+  },
+  {
+    "id": "canvas2d",
+    "role": "Canvas 2D",
+    "heldOut": false,
+    "url": "http://127.0.0.1:8787/canvas2d",
+    "current": {
+      "elapsed": 2000,
+      "result": {
+        "mode": "standalone",
+        "strategy": "StaticCanvasRecovery",
+        "detected": [
+          "DOM:Detected",
+          "CSS:Detected",
+          "Canvas2D:Suspected",
+          "MixedRendering:Detected"
+        ],
+        "status": {
+          "component": "Static",
+          "visual": "Not Tested",
+          "motion": "Static",
+          "interaction": "Not Recovered",
+          "offline": "Verified",
+          "runtime": "Not Tested"
+        },
+        "htmlBytes": 5862,
+        "markers": {
+          "recipe": false,
+          "generic": false,
+          "frozen": true,
+          "staticFallback": false
+        },
+        "trace": [
+          "SplineProcessor:completed",
+          "RelativePathProcessor:completed",
+          "ImageAssetProcessor:completed",
+          "TailwindProcessor:completed",
+          "UnicornProcessor:completed",
+          "StyleFlatteningProcessor:completed",
+          "WebGLLiveProcessor:completed",
+          "GenericRecorderProcessor:completed",
+          "CanvasFreezeProcessor:completed"
+        ]
+      }
+    },
+    "cdp": {
+      "elapsed": 1553,
+      "counts": {
+        "request": 1,
+        "response": 1,
+        "frame": 1
+      },
+      "events": 3,
+      "serviceWorkers": [],
+      "frameUrls": "{\"frameTree\":{\"frame\":{\"id\":\"70FDA5504D1C378A80B402E728E427FD\",\"loaderId\":\"F3227E5F25F3CBF037A3753F5133E482\",\"url\":\"http://127.0.0.1:8787/canvas2d\",\"domainAndRegistry\":\"\",\"securityOrigin\":\"http://127.0.0.1:8787\",\"securityOriginDetails\":{\"isLocalhost\":true},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},\"secureContextType\":\"SecureLocalhost\",\"crossOriginIsolatedContextType\":\"NotIsolated\",\"gatedAPIFeatures\":[]}}}",
+      "state": {
+        "htmlBytes": 448,
+        "frames": [],
+        "sw": "available",
+        "ws": "function",
+        "title": ""
+      },
+      "samples": [
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"F3227E5F25F3CBF037A3753F5133E482\",\"loaderId\":\"F3227E5F25F3CBF037A3753F5133E482\",\"documentURL\":\"http://127.0.0.1:8787/canvas2d\",\"request\":{\"url\":\"http://127.0.0.1:8787/canvas2d\",\"method\":\"GET\",\"headers\":{\"Upgrade-Insecure-Requests\":\"1\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"Windows\\\"\"},\"mixedContentType\":\"none\",\"initialPriority\":\"VeryHigh\",\"referrerPolicy\":\"unsafe-url\",\"isSameSite\":true},\"timestamp\":234674.077526,\"wallTime\":1795964345.215592,\"initiator\":{\"type\":\"other\"},\"redirectHasExtraInfo\":false,\"type\":\"Document\",\"frameId\":\"70FDA5504D1C378A80B402E728E427FD\",\"hasUserGesture\":false}"
+        },
+        {
+          "type": "response",
+          "data": "{\"requestId\":\"F3227E5F25F3CBF037A3753F5133E482\",\"loaderId\":\"F3227E5F25F3CBF037A3753F5133E482\",\"timestamp\":234674.08233,\"type\":\"Document\",\"response\":{\"url\":\"http://127.0.0.1:8787/canvas2d\",\"status\":200,\"statusText\":\"OK\",\"headers\":{\"Connection\":\"keep-alive\",\"Date\":\"Sun, 29 Nov 2026 14:59:05 GMT\",\"Keep-Alive\":\"timeout=5\",\"Transfer-Encoding\":\"chunked\",\"cache-control\":\"no-store\",\"content-type\":\"text/html\"},\"mimeType\":\"text/html\",\"charset\":\"\",\"connectionReused\":false,\"connectionId\":91,\"remoteIPAddress\":\"127.0.0.1\",\"remotePort\":8787,\"fromDiskCache\":false,\"fromServiceWorker\":false,\"fromPrefetchCache\":false,\"encodedDataLength\":181,\"timing\":{\"requestTime\":234674.078276,\"proxyStart\":-1,\"proxyEnd\":-1,\"dnsStart\":0.165,\"dnsEnd\":0.524,\"connectStart\":0.524,\"connectEnd\":1.257,\"sslStart\":-1,\"sslEnd\":-1,\"workerStart\":-1,\"workerReady\":-1,\"workerFetchStart\":-1,\"workerRespondWithSettled\":-1,\"sendStart\":1.364,\"sendEnd\":1.448,\"pushStart\":0,\"pushEnd\":0,\"receiveHeadersStart\":2.383,\"receiveHeadersEnd\":2.495},\"responseTime\":1795964345218.64,\"protocol\":\"http/1.1\",\"alternateProtocolUsage\":\"unspecifiedReason\",\"securityState\":\"secure\"},\"hasExtraInfo\":true,\"frameId\":\"70FDA5504D1C378A80B402E728E427FD\"}"
+        },
+        {
+          "type": "frame",
+          "data": "{\"frame\":{\"id\":\"70FDA5504D1C378A80B402E728E427FD\",\"loaderId\":\"F3227E5F25F3CBF037A3753F5133E482\",\"url\":\"http://127.0.0.1:8787/canvas2d\",\"domainAndRegistry\":\"\",\"securityOrigin\":\"http://127.0.0.1:8787\",\"securityOriginDetails\":{\"isLocalhost\":true},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},\"secureContextType\":\"SecureLocalhost\",\"crossOriginIsolatedContextType\":\"NotIsolated\",\"gatedAPIFeatures\":[]},\"type\":\"Navigation\"}"
+        }
+      ]
+    }
+  },
+  {
+    "id": "reactbits",
+    "role": "WebGL / network",
+    "heldOut": true,
+    "url": "https://pro.reactbits.dev/docs/components/star-burst",
+    "current": {
+      "elapsed": 4515,
+      "result": {
+        "mode": "standalone",
+        "strategy": "DomCssExtraction",
+        "detected": [
+          "DOM:Detected",
+          "CSS:Detected",
+          "WebGL2:Suspected",
+          "MixedRendering:Detected"
+        ],
+        "status": {
+          "component": "Partial",
+          "visual": "Not Tested",
+          "motion": "Not Tested",
+          "interaction": "Not Tested",
+          "offline": "Partial",
+          "runtime": "Not Tested"
+        },
+        "htmlBytes": 57652,
+        "markers": {
+          "recipe": false,
+          "generic": false,
+          "frozen": false,
+          "staticFallback": false
+        },
+        "trace": [
+          "SplineProcessor:completed",
+          "RelativePathProcessor:completed",
+          "ImageAssetProcessor:completed",
+          "TailwindProcessor:completed",
+          "UnicornProcessor:completed",
+          "StyleFlatteningProcessor:completed",
+          "WebGLLiveProcessor:completed",
+          "GenericRecorderProcessor:completed",
+          "CanvasFreezeProcessor:completed"
+        ]
+      }
+    },
+    "cdp": {
+      "elapsed": 3508,
+      "counts": {
+        "request": 54,
+        "response": 54,
+        "frame": 1,
+        "dom-attr": 4
+      },
+      "events": 113,
+      "serviceWorkers": [],
+      "frameUrls": "{\"frameTree\":{\"frame\":{\"id\":\"EB91C368F4AC210E264A9372D438D2F1\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"domainAndRegistry\":\"reactbits.dev\",\"securityOrigin\":\"https://pro.reactbits.dev\",\"securityOriginDetails\":{\"isLocalhost\":false},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},\"secureContextType\":\"Secure\",\"crossOriginIsolatedContextType\":\"NotIsolated\",\"gatedAPIFeatures\":[]}}}",
+      "state": {
+        "htmlBytes": 607149,
+        "frames": [],
+        "sw": "available",
+        "ws": "function",
+        "title": "Star Burst | React Bits Pro"
+      },
+      "samples": [
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"7AC9C17668A40088AAAFD38E17132645\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"documentURL\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"request\":{\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"method\":\"GET\",\"headers\":{\"Upgrade-Insecure-Requests\":\"1\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"Windows\\\"\"},\"mixedContentType\":\"none\",\"initialPriority\":\"VeryHigh\",\"referrerPolicy\":\"unsafe-url\",\"isSameSite\":true},\"timestamp\":234680.517385,\"wallTime\":1795964351.65546,\"initiator\":{\"type\":\"other\"},\"redirectHasExtraInfo\":false,\"type\":\"Document\",\"frameId\":\"EB91C368F4AC210E264A9372D438D2F1\",\"hasUserGesture\":false}"
+        },
+        {
+          "type": "response",
+          "data": "{\"requestId\":\"7AC9C17668A40088AAAFD38E17132645\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"timestamp\":234680.75636,\"type\":\"Document\",\"response\":{\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"status\":200,\"statusText\":\"\",\"headers\":{\"access-control-allow-origin\":\"*\",\"age\":\"104330\",\"cache-control\":\"public, max-age=0, must-revalidate\",\"content-disposition\":\"inline\",\"content-encoding\":\"br\",\"content-security-policy\":\"frame-ancestors 'self' https://shoogle.dev;\",\"content-type\":\"text/html; charset=utf-8\",\"date\":\"Sun, 29 Nov 2026 14:59:11 GMT\",\"etag\":\"W/\\\"f4c6637b7a95ceb8835105bcd3d6d9bf\\\"\",\"referrer-policy\":\"strict-origin-when-cross-origin\",\"server\":\"Vercel\",\"strict-transport-security\":\"max-age=63072000\",\"vary\":\"rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch\",\"x-content-type-options\":\"nosniff\",\"x-matched-path\":\"/docs/components/star-burst\",\"x-nextjs-prerender\":\"1\",\"x-nextjs-stale-time\":\"300\",\"x-vercel-cache\":\"HIT\",\"x-vercel-id\":\"fra1::w4vrt-1795964351698-4b889f99b7fd\"},\"mimeType\":\"text/html\",\"charset\":\"utf-8\",\"connectionReused\":false,\"connectionId\":445,\"remoteIPAddress\":\"216.150.1.129\",\"remotePort\":443,\"fromDiskCache\":false,\"fromServiceWorker\":false,\"fromPrefetchCache\":false,\"encodedDataLength\":493,\"timing\":{\"requestTime\":234680.518247,\"proxyStart\":-1,\"proxyEnd\":-1,\"dnsStart\":0.212,\"dnsEnd\":1.186,\"connectStart\":1.239,\"connectEnd\":144.129,\"sslStart\":13.549,\"sslEnd\":144.116,\"workerStart\":-1,\"workerReady\":-1,\"workerFetchStart\":-1,\"workerRespondWithSettled\":-1,\"sendStart\":144.414,\"sendEnd\":144.788,\"pushStart\":0,\"pushEnd\":0,\"receiveHeadersStart\":210.786,\"receiveHeadersEnd\":235.87},\"responseTime\":1795964351891.763,\"protocol\":\"h2\",\"alternateProtocolUsage\":\"unspecifiedReason\",\"securityState\":\"secure\",\"securityDetails\":{\"protocol\":\"TLS 1.3\",\"keyExchange\":\"\",\"keyExchangeGroup\":\"X25519MLKEM768\",\"cipher\":\"AES_128_GCM\",\"certificateId\":0,\"subjectName\":\"pro.reactbits.dev\",\"sanList\":[\"pro.reactbits.dev\"],\"issuer\":\"YR1\",\"validFrom\":1792596"
+        },
+        {
+          "type": "frame",
+          "data": "{\"frame\":{\"id\":\"EB91C368F4AC210E264A9372D438D2F1\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"domainAndRegistry\":\"reactbits.dev\",\"securityOrigin\":\"https://pro.reactbits.dev\",\"securityOriginDetails\":{\"isLocalhost\":false},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},\"secureContextType\":\"Secure\",\"crossOriginIsolatedContextType\":\"NotIsolated\",\"gatedAPIFeatures\":[]},\"type\":\"Navigation\"}"
+        },
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"9520.2\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"documentURL\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"request\":{\"url\":\"https://pro.reactbits.dev/_next/static/media/558ca1a6aa3cb55e-s.p.woff2\",\"method\":\"GET\",\"headers\":{\"Origin\":\"https://pro.reactbits.dev\",\"sec-ch-ua-platform\":\"\\\"Windows\\\"\",\"Referer\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\"},\"mixedContentType\":\"none\",\"initialPriority\":\"High\",\"referrerPolicy\":\"strict-origin-when-cross-origin\",\"isLinkPreload\":true,\"isSameSite\":true},\"timestamp\":234680.78077,\"wallTime\":1795964351.917742,\"initiator\":{\"type\":\"parser\",\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"lineNumber\":0,\"columnNumber\":478},\"redirectHasExtraInfo\":false,\"type\":\"Font\",\"frameId\":\"EB91C368F4AC210E264A9372D438D2F1\",\"hasUserGesture\":false,\"renderBlockingBehavior\":\"NonBlocking\"}"
+        },
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"9520.3\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"documentURL\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"request\":{\"url\":\"https://pro.reactbits.dev/_next/static/css/6e938ab5ea4ff2c5.css?dpl=dpl_6DVLKndgkHcq1x4uiSCCT2H3nYnw\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Windows\\\"\",\"Referer\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\"},\"mixedContentType\":\"none\",\"initialPriority\":\"VeryHigh\",\"referrerPolicy\":\"strict-origin-when-cross-origin\",\"isSameSite\":true},\"timestamp\":234680.781651,\"wallTime\":1795964351.918641,\"initiator\":{\"type\":\"parser\",\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"lineNumber\":0,\"columnNumber\":608},\"redirectHasExtraInfo\":false,\"type\":\"Stylesheet\",\"frameId\":\"EB91C368F4AC210E264A9372D438D2F1\",\"hasUserGesture\":false,\"renderBlockingBehavior\":\"Blocking\"}"
+        },
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"9520.4\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"documentURL\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"request\":{\"url\":\"https://pro.reactbits.dev/_next/static/css/de9fb8141c47e896.css?dpl=dpl_6DVLKndgkHcq1x4uiSCCT2H3nYnw\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Windows\\\"\",\"Referer\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\"},\"mixedContentType\":\"none\",\"initialPriority\":\"VeryHigh\",\"referrerPolicy\":\"strict-origin-when-cross-origin\",\"isSameSite\":true},\"timestamp\":234680.782009,\"wallTime\":1795964351.918975,\"initiator\":{\"type\":\"parser\",\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"lineNumber\":0,\"columnNumber\":738},\"redirectHasExtraInfo\":false,\"type\":\"Stylesheet\",\"frameId\":\"EB91C368F4AC210E264A9372D438D2F1\",\"hasUserGesture\":false,\"renderBlockingBehavior\":\"Blocking\"}"
+        },
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"9520.5\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"documentURL\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"request\":{\"url\":\"https://pro.reactbits.dev/_next/static/css/919745b46ec38e3f.css?dpl=dpl_6DVLKndgkHcq1x4uiSCCT2H3nYnw\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Windows\\\"\",\"Referer\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\"},\"mixedContentType\":\"none\",\"initialPriority\":\"VeryHigh\",\"referrerPolicy\":\"strict-origin-when-cross-origin\",\"isSameSite\":true},\"timestamp\":234680.782358,\"wallTime\":1795964351.919291,\"initiator\":{\"type\":\"parser\",\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"lineNumber\":0,\"columnNumber\":882},\"redirectHasExtraInfo\":false,\"type\":\"Stylesheet\",\"frameId\":\"EB91C368F4AC210E264A9372D438D2F1\",\"hasUserGesture\":false,\"renderBlockingBehavior\":\"Blocking\"}"
+        },
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"9520.6\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"documentURL\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"request\":{\"url\":\"https://pro.reactbits.dev/_next/static/chunks/webpack-9cfd559fa7bc5152.js?dpl=dpl_6DVLKndgkHcq1x4uiSCCT2H3nYnw\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Windows\\\"\",\"Referer\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\"},\"mixedContentType\":\"none\",\"initialPriority\":\"Low\",\"referrerPolicy\":\"strict-origin-when-cross-origin\",\"isLinkPreload\":true,\"isSameSite\":true},\"timestamp\":234680.782699,\"wallTime\":1795964351.919669,\"initiator\":{\"type\":\"parser\",\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"lineNumber\":0,\"columnNumber\":1028},\"redirectHasExtraInfo\":false,\"type\":\"Script\",\"frameId\":\"EB91C368F4AC210E264A9372D438D2F1\",\"hasUserGesture\":false,\"renderBlockingBehavior\":\"NonBlocking\"}"
+        },
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"9520.7\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"documentURL\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"request\":{\"url\":\"https://pro.reactbits.dev/_next/static/chunks/4bd1b696-0070c5e1dce7c46a.js?dpl=dpl_6DVLKndgkHcq1x4uiSCCT2H3nYnw\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Windows\\\"\",\"Referer\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\"},\"mixedContentType\":\"none\",\"initialPriority\":\"Low\",\"referrerPolicy\":\"strict-origin-when-cross-origin\",\"isSameSite\":true},\"timestamp\":234680.782993,\"wallTime\":1795964351.919922,\"initiator\":{\"type\":\"parser\",\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"lineNumber\":0,\"columnNumber\":1138},\"redirectHasExtraInfo\":false,\"type\":\"Script\",\"frameId\":\"EB91C368F4AC210E264A9372D438D2F1\",\"hasUserGesture\":false,\"renderBlockingBehavior\":\"PotentiallyBlocking\"}"
+        },
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"9520.8\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"documentURL\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"request\":{\"url\":\"https://pro.reactbits.dev/_next/static/chunks/8732-739ed454114ebbe1.js?dpl=dpl_6DVLKndgkHcq1x4uiSCCT2H3nYnw\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Windows\\\"\",\"Referer\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\"},\"mixedContentType\":\"none\",\"initialPriority\":\"Low\",\"referrerPolicy\":\"strict-origin-when-cross-origin\",\"isSameSite\":true},\"timestamp\":234680.783177,\"wallTime\":1795964351.92007,\"initiator\":{\"type\":\"parser\",\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"lineNumber\":0,\"columnNumber\":1253},\"redirectHasExtraInfo\":false,\"type\":\"Script\",\"frameId\":\"EB91C368F4AC210E264A9372D438D2F1\",\"hasUserGesture\":false,\"renderBlockingBehavior\":\"PotentiallyBlocking\"}"
+        },
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"9520.9\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"documentURL\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"request\":{\"url\":\"https://pro.reactbits.dev/_next/static/chunks/main-app-c3af38f4afbd4fc8.js?dpl=dpl_6DVLKndgkHcq1x4uiSCCT2H3nYnw\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Windows\\\"\",\"Referer\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\"},\"mixedContentType\":\"none\",\"initialPriority\":\"Low\",\"referrerPolicy\":\"strict-origin-when-cross-origin\",\"isSameSite\":true},\"timestamp\":234680.783343,\"wallTime\":1795964351.920243,\"initiator\":{\"type\":\"parser\",\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"lineNumber\":0,\"columnNumber\":1372},\"redirectHasExtraInfo\":false,\"type\":\"Script\",\"frameId\":\"EB91C368F4AC210E264A9372D438D2F1\",\"hasUserGesture\":false,\"renderBlockingBehavior\":\"PotentiallyBlocking\"}"
+        },
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"9520.10\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"documentURL\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"request\":{\"url\":\"https://pro.reactbits.dev/_next/static/chunks/39551-cc6ca4d2b12b0990.js?dpl=dpl_6DVLKndgkHcq1x4uiSCCT2H3nYnw\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Windows\\\"\",\"Referer\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\"},\"mixedContentType\":\"none\",\"initialPriority\":\"Low\",\"referrerPolicy\":\"strict-origin-when-cross-origin\",\"isSameSite\":true},\"timestamp\":234680.783588,\"wallTime\":1795964351.920531,\"initiator\":{\"type\":\"parser\",\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"lineNumber\":0,\"columnNumber\":1488},\"redirectHasExtraInfo\":false,\"type\":\"Script\",\"frameId\":\"EB91C368F4AC210E264A9372D438D2F1\",\"hasUserGesture\":false,\"renderBlockingBehavior\":\"PotentiallyBlocking\"}"
+        },
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"9520.11\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"documentURL\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"request\":{\"url\":\"https://pro.reactbits.dev/_next/static/chunks/20137-d4b9df1c541eec53.js?dpl=dpl_6DVLKndgkHcq1x4uiSCCT2H3nYnw\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Windows\\\"\",\"Referer\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\"},\"mixedContentType\":\"none\",\"initialPriority\":\"Low\",\"referrerPolicy\":\"strict-origin-when-cross-origin\",\"isSameSite\":true},\"timestamp\":234680.783832,\"wallTime\":1795964351.920753,\"initiator\":{\"type\":\"parser\",\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"lineNumber\":0,\"columnNumber\":1604},\"redirectHasExtraInfo\":false,\"type\":\"Script\",\"frameId\":\"EB91C368F4AC210E264A9372D438D2F1\",\"hasUserGesture\":false,\"renderBlockingBehavior\":\"PotentiallyBlocking\"}"
+        },
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"9520.12\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"documentURL\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"request\":{\"url\":\"https://pro.reactbits.dev/_next/static/chunks/7775-7319e9930e62a04e.js?dpl=dpl_6DVLKndgkHcq1x4uiSCCT2H3nYnw\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Windows\\\"\",\"Referer\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\"},\"mixedContentType\":\"none\",\"initialPriority\":\"Low\",\"referrerPolicy\":\"strict-origin-when-cross-origin\",\"isSameSite\":true},\"timestamp\":234680.784023,\"wallTime\":1795964351.920947,\"initiator\":{\"type\":\"parser\",\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"lineNumber\":0,\"columnNumber\":1719},\"redirectHasExtraInfo\":false,\"type\":\"Script\",\"frameId\":\"EB91C368F4AC210E264A9372D438D2F1\",\"hasUserGesture\":false,\"renderBlockingBehavior\":\"PotentiallyBlocking\"}"
+        },
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"9520.13\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"documentURL\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"request\":{\"url\":\"https://pro.reactbits.dev/_next/static/chunks/51926-ee4948872b16c8c5.js?dpl=dpl_6DVLKndgkHcq1x4uiSCCT2H3nYnw\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Windows\\\"\",\"Referer\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\"},\"mixedContentType\":\"none\",\"initialPriority\":\"Low\",\"referrerPolicy\":\"strict-origin-when-cross-origin\",\"isSameSite\":true},\"timestamp\":234680.784204,\"wallTime\":1795964351.921093,\"initiator\":{\"type\":\"parser\",\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"lineNumber\":0,\"columnNumber\":1835},\"redirectHasExtraInfo\":false,\"type\":\"Script\",\"frameId\":\"EB91C368F4AC210E264A9372D438D2F1\",\"hasUserGesture\":false,\"renderBlockingBehavior\":\"PotentiallyBlocking\"}"
+        },
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"9520.14\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"documentURL\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"request\":{\"url\":\"https://pro.reactbits.dev/_next/static/chunks/8664-dfd16db0a265be15.js?dpl=dpl_6DVLKndgkHcq1x4uiSCCT2H3nYnw\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Windows\\\"\",\"Referer\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\"},\"mixedContentType\":\"none\",\"initialPriority\":\"Low\",\"referrerPolicy\":\"strict-origin-when-cross-origin\",\"isSameSite\":true},\"timestamp\":234680.784342,\"wallTime\":1795964351.921242,\"initiator\":{\"type\":\"parser\",\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"lineNumber\":0,\"columnNumber\":1950},\"redirectHasExtraInfo\":false,\"type\":\"Script\",\"frameId\":\"EB91C368F4AC210E264A9372D438D2F1\",\"hasUserGesture\":false,\"renderBlockingBehavior\":\"PotentiallyBlocking\"}"
+        },
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"9520.15\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"documentURL\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"request\":{\"url\":\"https://pro.reactbits.dev/_next/static/chunks/51114-12f6559d03b71e3c.js?dpl=dpl_6DVLKndgkHcq1x4uiSCCT2H3nYnw\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Windows\\\"\",\"Referer\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\"},\"mixedContentType\":\"none\",\"initialPriority\":\"Low\",\"referrerPolicy\":\"strict-origin-when-cross-origin\",\"isSameSite\":true},\"timestamp\":234680.784494,\"wallTime\":1795964351.921383,\"initiator\":{\"type\":\"parser\",\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"lineNumber\":0,\"columnNumber\":2066},\"redirectHasExtraInfo\":false,\"type\":\"Script\",\"frameId\":\"EB91C368F4AC210E264A9372D438D2F1\",\"hasUserGesture\":false,\"renderBlockingBehavior\":\"PotentiallyBlocking\"}"
+        },
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"9520.16\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"documentURL\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"request\":{\"url\":\"https://pro.reactbits.dev/_next/static/chunks/11358-ca574f13609a2c20.js?dpl=dpl_6DVLKndgkHcq1x4uiSCCT2H3nYnw\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Windows\\\"\",\"Referer\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\"},\"mixedContentType\":\"none\",\"initialPriority\":\"Low\",\"referrerPolicy\":\"strict-origin-when-cross-origin\",\"isSameSite\":true},\"timestamp\":234680.784619,\"wallTime\":1795964351.921509,\"initiator\":{\"type\":\"parser\",\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"lineNumber\":0,\"columnNumber\":2182},\"redirectHasExtraInfo\":false,\"type\":\"Script\",\"frameId\":\"EB91C368F4AC210E264A9372D438D2F1\",\"hasUserGesture\":false,\"renderBlockingBehavior\":\"PotentiallyBlocking\"}"
+        },
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"9520.17\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"documentURL\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"request\":{\"url\":\"https://pro.reactbits.dev/_next/static/chunks/91690-eee4de1bde1d27e0.js?dpl=dpl_6DVLKndgkHcq1x4uiSCCT2H3nYnw\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Windows\\\"\",\"Referer\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\"},\"mixedContentType\":\"none\",\"initialPriority\":\"Low\",\"referrerPolicy\":\"strict-origin-when-cross-origin\",\"isSameSite\":true},\"timestamp\":234680.784765,\"wallTime\":1795964351.921652,\"initiator\":{\"type\":\"parser\",\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"lineNumber\":0,\"columnNumber\":2298},\"redirectHasExtraInfo\":false,\"type\":\"Script\",\"frameId\":\"EB91C368F4AC210E264A9372D438D2F1\",\"hasUserGesture\":false,\"renderBlockingBehavior\":\"PotentiallyBlocking\"}"
+        },
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"9520.18\",\"loaderId\":\"7AC9C17668A40088AAAFD38E17132645\",\"documentURL\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"request\":{\"url\":\"https://pro.reactbits.dev/_next/static/chunks/36019-5e37f174f5566dad.js?dpl=dpl_6DVLKndgkHcq1x4uiSCCT2H3nYnw\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Windows\\\"\",\"Referer\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\"},\"mixedContentType\":\"none\",\"initialPriority\":\"Low\",\"referrerPolicy\":\"strict-origin-when-cross-origin\",\"isSameSite\":true},\"timestamp\":234680.784924,\"wallTime\":1795964351.92182,\"initiator\":{\"type\":\"parser\",\"url\":\"https://pro.reactbits.dev/docs/components/star-burst\",\"lineNumber\":0,\"columnNumber\":2414},\"redirectHasExtraInfo\":false,\"type\":\"Script\",\"frameId\":\"EB91C368F4AC210E264A9372D438D2F1\",\"hasUserGesture\":false,\"renderBlockingBehavior\":\"PotentiallyBlocking\"}"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ws",
+    "role": "WebSocket",
+    "heldOut": true,
+    "url": "http://127.0.0.1:8787/ws",
+    "current": {
+      "elapsed": 1815,
+      "result": {
+        "mode": "standalone",
+        "strategy": "DomCssExtraction",
+        "detected": [
+          "DOM:Detected",
+          "CSS:Detected",
+          "MixedRendering:Detected"
+        ],
+        "status": {
+          "component": "Partial",
+          "visual": "Not Tested",
+          "motion": "Not Tested",
+          "interaction": "Not Tested",
+          "offline": "Verified",
+          "runtime": "Not Tested"
+        },
+        "htmlBytes": 1397,
+        "markers": {
+          "recipe": false,
+          "generic": false,
+          "frozen": false,
+          "staticFallback": false
+        },
+        "trace": [
+          "SplineProcessor:completed",
+          "RelativePathProcessor:completed",
+          "ImageAssetProcessor:completed",
+          "TailwindProcessor:completed",
+          "UnicornProcessor:completed",
+          "StyleFlatteningProcessor:completed",
+          "WebGLLiveProcessor:completed",
+          "GenericRecorderProcessor:completed",
+          "CanvasFreezeProcessor:completed"
+        ]
+      }
+    },
+    "cdp": {
+      "elapsed": 1516,
+      "counts": {
+        "request": 1,
+        "response": 1,
+        "frame": 1,
+        "ws-created": 1,
+        "ws-sent": 1,
+        "ws-received": 1
+      },
+      "events": 6,
+      "serviceWorkers": [],
+      "frameUrls": "{\"frameTree\":{\"frame\":{\"id\":\"15F2F06203EE12D55A516A95A675691E\",\"loaderId\":\"AD7F918B814E0251683FAEB2A7D6034E\",\"url\":\"http://127.0.0.1:8787/ws\",\"domainAndRegistry\":\"\",\"securityOrigin\":\"http://127.0.0.1:8787\",\"securityOriginDetails\":{\"isLocalhost\":true},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},\"secureContextType\":\"SecureLocalhost\",\"crossOriginIsolatedContextType\":\"NotIsolated\",\"gatedAPIFeatures\":[]}}}",
+      "state": {
+        "htmlBytes": 361,
+        "frames": [],
+        "sw": "available",
+        "ws": "function",
+        "title": ""
+      },
+      "samples": [
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"AD7F918B814E0251683FAEB2A7D6034E\",\"loaderId\":\"AD7F918B814E0251683FAEB2A7D6034E\",\"documentURL\":\"http://127.0.0.1:8787/ws\",\"request\":{\"url\":\"http://127.0.0.1:8787/ws\",\"method\":\"GET\",\"headers\":{\"Upgrade-Insecure-Requests\":\"1\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"Windows\\\"\"},\"mixedContentType\":\"none\",\"initialPriority\":\"VeryHigh\",\"referrerPolicy\":\"unsafe-url\",\"isSameSite\":true},\"timestamp\":234686.135851,\"wallTime\":1795964357.273928,\"initiator\":{\"type\":\"other\"},\"redirectHasExtraInfo\":false,\"type\":\"Document\",\"frameId\":\"15F2F06203EE12D55A516A95A675691E\",\"hasUserGesture\":false}"
+        },
+        {
+          "type": "response",
+          "data": "{\"requestId\":\"AD7F918B814E0251683FAEB2A7D6034E\",\"loaderId\":\"AD7F918B814E0251683FAEB2A7D6034E\",\"timestamp\":234686.141237,\"type\":\"Document\",\"response\":{\"url\":\"http://127.0.0.1:8787/ws\",\"status\":200,\"statusText\":\"OK\",\"headers\":{\"Connection\":\"keep-alive\",\"Date\":\"Sun, 29 Nov 2026 14:59:17 GMT\",\"Keep-Alive\":\"timeout=5\",\"Transfer-Encoding\":\"chunked\",\"cache-control\":\"no-store\",\"content-type\":\"text/html\"},\"mimeType\":\"text/html\",\"charset\":\"\",\"connectionReused\":false,\"connectionId\":799,\"remoteIPAddress\":\"127.0.0.1\",\"remotePort\":8787,\"fromDiskCache\":false,\"fromServiceWorker\":false,\"fromPrefetchCache\":false,\"encodedDataLength\":181,\"timing\":{\"requestTime\":234686.1372,\"proxyStart\":-1,\"proxyEnd\":-1,\"dnsStart\":0.227,\"dnsEnd\":1.148,\"connectStart\":1.148,\"connectEnd\":1.934,\"sslStart\":-1,\"sslEnd\":-1,\"workerStart\":-1,\"workerReady\":-1,\"workerFetchStart\":-1,\"workerRespondWithSettled\":-1,\"sendStart\":2.023,\"sendEnd\":2.086,\"pushStart\":0,\"pushEnd\":0,\"receiveHeadersStart\":2.914,\"receiveHeadersEnd\":2.948},\"responseTime\":1795964357278.095,\"protocol\":\"http/1.1\",\"alternateProtocolUsage\":\"unspecifiedReason\",\"securityState\":\"secure\"},\"hasExtraInfo\":true,\"frameId\":\"15F2F06203EE12D55A516A95A675691E\"}"
+        },
+        {
+          "type": "frame",
+          "data": "{\"frame\":{\"id\":\"15F2F06203EE12D55A516A95A675691E\",\"loaderId\":\"AD7F918B814E0251683FAEB2A7D6034E\",\"url\":\"http://127.0.0.1:8787/ws\",\"domainAndRegistry\":\"\",\"securityOrigin\":\"http://127.0.0.1:8787\",\"securityOriginDetails\":{\"isLocalhost\":true},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},\"secureContextType\":\"SecureLocalhost\",\"crossOriginIsolatedContextType\":\"NotIsolated\",\"gatedAPIFeatures\":[]},\"type\":\"Navigation\"}"
+        },
+        {
+          "type": "ws-created",
+          "data": "{\"requestId\":\"31088.2\",\"url\":\"ws://127.0.0.1:8787/\",\"initiator\":{\"type\":\"script\",\"stack\":{\"callFrames\":[{\"functionName\":\"\",\"scriptId\":\"4\",\"url\":\"http://127.0.0.1:8787/ws\",\"lineNumber\":1,\"columnNumber\":19}]}}}"
+        },
+        {
+          "type": "ws-sent",
+          "data": "{\"requestId\":\"31088.2\",\"timestamp\":234686.916721,\"response\":{\"opcode\":1,\"mask\":true,\"payloadData\":\"ping-1795964358053\"}}"
+        },
+        {
+          "type": "ws-received",
+          "data": "{\"requestId\":\"31088.2\",\"timestamp\":234686.918844,\"response\":{\"opcode\":1,\"mask\":false,\"payloadData\":\"echo:ping-1795964358053\"}}"
+        }
+      ]
+    }
+  },
+  {
+    "id": "iframe",
+    "role": "iframe",
+    "heldOut": true,
+    "url": "http://127.0.0.1:8787/iframe",
+    "current": {
+      "elapsed": 1902,
+      "result": {
+        "mode": "standalone",
+        "strategy": "DomCssExtraction",
+        "detected": [
+          "DOM:Detected",
+          "CSS:Detected",
+          "MixedRendering:Detected"
+        ],
+        "status": {
+          "component": "Partial",
+          "visual": "Not Tested",
+          "motion": "Not Tested",
+          "interaction": "Not Tested",
+          "offline": "Verified",
+          "runtime": "Not Tested"
+        },
+        "htmlBytes": 1399,
+        "markers": {
+          "recipe": false,
+          "generic": false,
+          "frozen": false,
+          "staticFallback": false
+        },
+        "trace": [
+          "SplineProcessor:completed",
+          "RelativePathProcessor:completed",
+          "ImageAssetProcessor:completed",
+          "TailwindProcessor:completed",
+          "UnicornProcessor:completed",
+          "StyleFlatteningProcessor:completed",
+          "WebGLLiveProcessor:completed",
+          "GenericRecorderProcessor:completed",
+          "CanvasFreezeProcessor:completed"
+        ]
+      }
+    },
+    "cdp": {
+      "elapsed": 1663,
+      "counts": {
+        "request": 2,
+        "response": 2,
+        "frame": 2
+      },
+      "events": 6,
+      "serviceWorkers": [],
+      "frameUrls": "{\"frameTree\":{\"frame\":{\"id\":\"EF4BDF03B36E4149C2E8719DCBD09D8B\",\"loaderId\":\"AD1BE979271CB2819AE9F3CCAA3816B6\",\"url\":\"http://127.0.0.1:8787/iframe\",\"domainAndRegistry\":\"\",\"securityOrigin\":\"http://127.0.0.1:8787\",\"securityOriginDetails\":{\"isLocalhost\":true},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},\"secureContextType\":\"SecureLocalhost\",\"crossOriginIsolatedContextType\":\"NotIsolated\",\"gatedAPIFeatures\":[]},\"childFrames\":[{\"frame\":{\"id\":\"FAA772410BB0B7F2FA07556098ABB769\",\"parentId\":\"EF4BDF03B36E4149C2E8719DCBD09D8B\",\"loaderId\":\"4F02D6F90117F872B147BA9D7138A680\",\"name\":\"f\",\"url\":\"",
+      "state": {
+        "htmlBytes": 131,
+        "frames": [
+          "http://127.0.0.1:8787/iframe-child"
+        ],
+        "sw": "available",
+        "ws": "function",
+        "title": ""
+      },
+      "samples": [
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"AD1BE979271CB2819AE9F3CCAA3816B6\",\"loaderId\":\"AD1BE979271CB2819AE9F3CCAA3816B6\",\"documentURL\":\"http://127.0.0.1:8787/iframe\",\"request\":{\"url\":\"http://127.0.0.1:8787/iframe\",\"method\":\"GET\",\"headers\":{\"Upgrade-Insecure-Requests\":\"1\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"Windows\\\"\"},\"mixedContentType\":\"none\",\"initialPriority\":\"VeryHigh\",\"referrerPolicy\":\"unsafe-url\",\"isSameSite\":true},\"timestamp\":234689.93995,\"wallTime\":1795964361.078122,\"initiator\":{\"type\":\"other\"},\"redirectHasExtraInfo\":false,\"type\":\"Document\",\"frameId\":\"EF4BDF03B36E4149C2E8719DCBD09D8B\",\"hasUserGesture\":false}"
+        },
+        {
+          "type": "response",
+          "data": "{\"requestId\":\"AD1BE979271CB2819AE9F3CCAA3816B6\",\"loaderId\":\"AD1BE979271CB2819AE9F3CCAA3816B6\",\"timestamp\":234689.947543,\"type\":\"Document\",\"response\":{\"url\":\"http://127.0.0.1:8787/iframe\",\"status\":200,\"statusText\":\"OK\",\"headers\":{\"Connection\":\"keep-alive\",\"Date\":\"Sun, 29 Nov 2026 14:59:21 GMT\",\"Keep-Alive\":\"timeout=5\",\"Transfer-Encoding\":\"chunked\",\"cache-control\":\"no-store\",\"content-type\":\"text/html\"},\"mimeType\":\"text/html\",\"charset\":\"\",\"connectionReused\":false,\"connectionId\":833,\"remoteIPAddress\":\"127.0.0.1\",\"remotePort\":8787,\"fromDiskCache\":false,\"fromServiceWorker\":false,\"fromPrefetchCache\":false,\"encodedDataLength\":181,\"timing\":{\"requestTime\":234689.941794,\"proxyStart\":-1,\"proxyEnd\":-1,\"dnsStart\":0.316,\"dnsEnd\":0.983,\"connectStart\":0.983,\"connectEnd\":2.062,\"sslStart\":-1,\"sslEnd\":-1,\"workerStart\":-1,\"workerReady\":-1,\"workerFetchStart\":-1,\"workerRespondWithSettled\":-1,\"sendStart\":2.258,\"sendEnd\":2.377,\"pushStart\":0,\"pushEnd\":0,\"receiveHeadersStart\":3.145,\"receiveHeadersEnd\":3.206},\"responseTime\":1795964361082.92,\"protocol\":\"http/1.1\",\"alternateProtocolUsage\":\"unspecifiedReason\",\"securityState\":\"secure\"},\"hasExtraInfo\":true,\"frameId\":\"EF4BDF03B36E4149C2E8719DCBD09D8B\"}"
+        },
+        {
+          "type": "frame",
+          "data": "{\"frame\":{\"id\":\"EF4BDF03B36E4149C2E8719DCBD09D8B\",\"loaderId\":\"AD1BE979271CB2819AE9F3CCAA3816B6\",\"url\":\"http://127.0.0.1:8787/iframe\",\"domainAndRegistry\":\"\",\"securityOrigin\":\"http://127.0.0.1:8787\",\"securityOriginDetails\":{\"isLocalhost\":true},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},\"secureContextType\":\"SecureLocalhost\",\"crossOriginIsolatedContextType\":\"NotIsolated\",\"gatedAPIFeatures\":[]},\"type\":\"Navigation\"}"
+        },
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"4F02D6F90117F872B147BA9D7138A680\",\"loaderId\":\"4F02D6F90117F872B147BA9D7138A680\",\"documentURL\":\"http://127.0.0.1:8787/iframe-child\",\"request\":{\"url\":\"http://127.0.0.1:8787/iframe-child\",\"method\":\"GET\",\"headers\":{\"Referer\":\"http://127.0.0.1:8787/iframe\",\"Upgrade-Insecure-Requests\":\"1\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"Windows\\\"\"},\"mixedContentType\":\"none\",\"initialPriority\":\"VeryHigh\",\"referrerPolicy\":\"strict-origin-when-cross-origin\",\"isSameSite\":true},\"timestamp\":234689.97123,\"wallTime\":1795964361.109413,\"initiator\":{\"type\":\"parser\",\"url\":\"http://127.0.0.1:8787/iframe\",\"lineNumber\":1,\"columnNumber\":62},\"redirectHasExtraInfo\":false,\"type\":\"Document\",\"frameId\":\"FAA772410BB0B7F2FA07556098ABB769\",\"hasUserGesture\":false}"
+        },
+        {
+          "type": "response",
+          "data": "{\"requestId\":\"4F02D6F90117F872B147BA9D7138A680\",\"loaderId\":\"4F02D6F90117F872B147BA9D7138A680\",\"timestamp\":234689.976552,\"type\":\"Document\",\"response\":{\"url\":\"http://127.0.0.1:8787/iframe-child\",\"status\":200,\"statusText\":\"OK\",\"headers\":{\"Connection\":\"keep-alive\",\"Date\":\"Sun, 29 Nov 2026 14:59:21 GMT\",\"Keep-Alive\":\"timeout=5\",\"Transfer-Encoding\":\"chunked\",\"cache-control\":\"no-store\",\"content-type\":\"text/html\"},\"mimeType\":\"text/html\",\"charset\":\"\",\"connectionReused\":true,\"connectionId\":833,\"remoteIPAddress\":\"127.0.0.1\",\"remotePort\":8787,\"fromDiskCache\":false,\"fromServiceWorker\":false,\"fromPrefetchCache\":false,\"encodedDataLength\":181,\"timing\":{\"requestTime\":234689.972737,\"proxyStart\":-1,\"proxyEnd\":-1,\"dnsStart\":-1,\"dnsEnd\":-1,\"connectStart\":-1,\"connectEnd\":-1,\"sslStart\":-1,\"sslEnd\":-1,\"workerStart\":-1,\"workerReady\":-1,\"workerFetchStart\":-1,\"workerRespondWithSettled\":-1,\"sendStart\":0.606,\"sendEnd\":0.815,\"pushStart\":0,\"pushEnd\":0,\"receiveHeadersStart\":1.57,\"receiveHeadersEnd\":1.653},\"responseTime\":1795964361112.288,\"protocol\":\"http/1.1\",\"alternateProtocolUsage\":\"unspecifiedReason\",\"securityState\":\"secure\"},\"hasExtraInfo\":true,\"frameId\":\"FAA772410BB0B7F2FA07556098ABB769\"}"
+        },
+        {
+          "type": "frame",
+          "data": "{\"frame\":{\"id\":\"FAA772410BB0B7F2FA07556098ABB769\",\"parentId\":\"EF4BDF03B36E4149C2E8719DCBD09D8B\",\"loaderId\":\"4F02D6F90117F872B147BA9D7138A680\",\"name\":\"f\",\"url\":\"http://127.0.0.1:8787/iframe-child\",\"domainAndRegistry\":\"\",\"securityOrigin\":\"http://127.0.0.1:8787\",\"securityOriginDetails\":{\"isLocalhost\":true},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},\"secureContextType\":\"SecureLocalhost\",\"crossOriginIsolatedContextType\":\"NotIsolated\",\"gatedAPIFeatures\":[]},\"type\":\"Navigation\"}"
+        }
+      ]
+    }
+  },
+  {
+    "id": "sw",
+    "role": "Service Worker",
+    "heldOut": true,
+    "url": "http://127.0.0.1:8787/sw",
+    "current": {
+      "elapsed": 1825,
+      "result": {
+        "mode": "standalone",
+        "strategy": "DomCssExtraction",
+        "detected": [
+          "DOM:Detected",
+          "CSS:Detected",
+          "MixedRendering:Detected"
+        ],
+        "status": {
+          "component": "Partial",
+          "visual": "Not Tested",
+          "motion": "Not Tested",
+          "interaction": "Not Tested",
+          "offline": "Verified",
+          "runtime": "Not Tested"
+        },
+        "htmlBytes": 1402,
+        "markers": {
+          "recipe": false,
+          "generic": false,
+          "frozen": false,
+          "staticFallback": false
+        },
+        "trace": [
+          "SplineProcessor:completed",
+          "RelativePathProcessor:completed",
+          "ImageAssetProcessor:completed",
+          "TailwindProcessor:completed",
+          "UnicornProcessor:completed",
+          "StyleFlatteningProcessor:completed",
+          "WebGLLiveProcessor:completed",
+          "GenericRecorderProcessor:completed",
+          "CanvasFreezeProcessor:completed"
+        ]
+      }
+    },
+    "cdp": {
+      "elapsed": 1529,
+      "counts": {
+        "request": 1,
+        "response": 1,
+        "frame": 1
+      },
+      "events": 3,
+      "serviceWorkers": [
+        "http://127.0.0.1:8787/sw.js"
+      ],
+      "frameUrls": "{\"frameTree\":{\"frame\":{\"id\":\"8FE7DC8A5BF16880A4546AAC4632EC45\",\"loaderId\":\"EE6E2C863139B8F03365B8EF68B3724C\",\"url\":\"http://127.0.0.1:8787/sw\",\"domainAndRegistry\":\"\",\"securityOrigin\":\"http://127.0.0.1:8787\",\"securityOriginDetails\":{\"isLocalhost\":true},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},\"secureContextType\":\"SecureLocalhost\",\"crossOriginIsolatedContextType\":\"NotIsolated\",\"gatedAPIFeatures\":[]}}}",
+      "state": {
+        "htmlBytes": 319,
+        "frames": [],
+        "sw": "available",
+        "ws": "function",
+        "title": ""
+      },
+      "samples": [
+        {
+          "type": "request",
+          "data": "{\"requestId\":\"EE6E2C863139B8F03365B8EF68B3724C\",\"loaderId\":\"EE6E2C863139B8F03365B8EF68B3724C\",\"documentURL\":\"http://127.0.0.1:8787/sw\",\"request\":{\"url\":\"http://127.0.0.1:8787/sw\",\"method\":\"GET\",\"headers\":{\"Upgrade-Insecure-Requests\":\"1\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"Windows\\\"\"},\"mixedContentType\":\"none\",\"initialPriority\":\"VeryHigh\",\"referrerPolicy\":\"unsafe-url\",\"isSameSite\":true},\"timestamp\":234693.783521,\"wallTime\":1795964364.921631,\"initiator\":{\"type\":\"other\"},\"redirectHasExtraInfo\":false,\"type\":\"Document\",\"frameId\":\"8FE7DC8A5BF16880A4546AAC4632EC45\",\"hasUserGesture\":false}"
+        },
+        {
+          "type": "response",
+          "data": "{\"requestId\":\"EE6E2C863139B8F03365B8EF68B3724C\",\"loaderId\":\"EE6E2C863139B8F03365B8EF68B3724C\",\"timestamp\":234693.789043,\"type\":\"Document\",\"response\":{\"url\":\"http://127.0.0.1:8787/sw\",\"status\":200,\"statusText\":\"OK\",\"headers\":{\"Connection\":\"keep-alive\",\"Date\":\"Sun, 29 Nov 2026 14:59:24 GMT\",\"Keep-Alive\":\"timeout=5\",\"Transfer-Encoding\":\"chunked\",\"cache-control\":\"no-store\",\"content-type\":\"text/html\"},\"mimeType\":\"text/html\",\"charset\":\"\",\"connectionReused\":false,\"connectionId\":865,\"remoteIPAddress\":\"127.0.0.1\",\"remotePort\":8787,\"fromDiskCache\":false,\"fromServiceWorker\":false,\"fromPrefetchCache\":false,\"encodedDataLength\":181,\"timing\":{\"requestTime\":234693.784741,\"proxyStart\":-1,\"proxyEnd\":-1,\"dnsStart\":0.252,\"dnsEnd\":0.941,\"connectStart\":0.941,\"connectEnd\":1.833,\"sslStart\":-1,\"sslEnd\":-1,\"workerStart\":-1,\"workerReady\":-1,\"workerFetchStart\":-1,\"workerRespondWithSettled\":-1,\"sendStart\":1.952,\"sendEnd\":2.045,\"pushStart\":0,\"pushEnd\":0,\"receiveHeadersStart\":2.584,\"receiveHeadersEnd\":2.631},\"responseTime\":1795964364925.306,\"protocol\":\"http/1.1\",\"alternateProtocolUsage\":\"unspecifiedReason\",\"securityState\":\"secure\"},\"hasExtraInfo\":true,\"frameId\":\"8FE7DC8A5BF16880A4546AAC4632EC45\"}"
+        },
+        {
+          "type": "frame",
+          "data": "{\"frame\":{\"id\":\"8FE7DC8A5BF16880A4546AAC4632EC45\",\"loaderId\":\"EE6E2C863139B8F03365B8EF68B3724C\",\"url\":\"http://127.0.0.1:8787/sw\",\"domainAndRegistry\":\"\",\"securityOrigin\":\"http://127.0.0.1:8787\",\"securityOriginDetails\":{\"isLocalhost\":true},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},\"secureContextType\":\"SecureLocalhost\",\"crossOriginIsolatedContextType\":\"NotIsolated\",\"gatedAPIFeatures\":[]},\"type\":\"Navigation\"}"
+        }
+      ]
+    }
+  }
+]

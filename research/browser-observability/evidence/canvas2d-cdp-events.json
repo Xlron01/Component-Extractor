@@ -1,0 +1,14 @@
+[
+  {
+    "type": "request",
+    "data": "{\"requestId\":\"F3227E5F25F3CBF037A3753F5133E482\",\"loaderId\":\"F3227E5F25F3CBF037A3753F5133E482\",\"documentURL\":\"http://127.0.0.1:8787/canvas2d\",\"request\":{\"url\":\"http://127.0.0.1:8787/canvas2d\",\"method\":\"GET\",\"headers\":{\"Upgrade-Insecure-Requests\":\"1\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"Windows\\\"\"},\"mixedContentType\":\"none\",\"initialPriority\":\"VeryHigh\",\"referrerPolicy\":\"unsafe-url\",\"isSameSite\":true},\"timestamp\":234674.077526,\"wallTime\":1795964345.215592,\"initiator\":{\"type\":\"other\"},\"redirectHasExtraInfo\":false,\"type\":\"Document\",\"frameId\":\"70FDA5504D1C378A80B402E728E427FD\",\"hasUserGesture\":false}"
+  },
+  {
+    "type": "response",
+    "data": "{\"requestId\":\"F3227E5F25F3CBF037A3753F5133E482\",\"loaderId\":\"F3227E5F25F3CBF037A3753F5133E482\",\"timestamp\":234674.08233,\"type\":\"Document\",\"response\":{\"url\":\"http://127.0.0.1:8787/canvas2d\",\"status\":200,\"statusText\":\"OK\",\"headers\":{\"Connection\":\"keep-alive\",\"Date\":\"Sun, 29 Nov 2026 14:59:05 GMT\",\"Keep-Alive\":\"timeout=5\",\"Transfer-Encoding\":\"chunked\",\"cache-control\":\"no-store\",\"content-type\":\"text/html\"},\"mimeType\":\"text/html\",\"charset\":\"\",\"connectionReused\":false,\"connectionId\":91,\"remoteIPAddress\":\"127.0.0.1\",\"remotePort\":8787,\"fromDiskCache\":false,\"fromServiceWorker\":false,\"fromPrefetchCache\":false,\"encodedDataLength\":181,\"timing\":{\"requestTime\":234674.078276,\"proxyStart\":-1,\"proxyEnd\":-1,\"dnsStart\":0.165,\"dnsEnd\":0.524,\"connectStart\":0.524,\"connectEnd\":1.257,\"sslStart\":-1,\"sslEnd\":-1,\"workerStart\":-1,\"workerReady\":-1,\"workerFetchStart\":-1,\"workerRespondWithSettled\":-1,\"sendStart\":1.364,\"sendEnd\":1.448,\"pushStart\":0,\"pushEnd\":0,\"receiveHeadersStart\":2.383,\"receiveHeadersEnd\":2.495},\"responseTime\":1795964345218.64,\"protocol\":\"http/1.1\",\"alternateProtocolUsage\":\"unspecifiedReason\",\"securityState\":\"secure\"},\"hasExtraInfo\":true,\"frameId\":\"70FDA5504D1C378A80B402E728E427FD\"}"
+  },
+  {
+    "type": "frame",
+    "data": "{\"frame\":{\"id\":\"70FDA5504D1C378A80B402E728E427FD\",\"loaderId\":\"F3227E5F25F3CBF037A3753F5133E482\",\"url\":\"http://127.0.0.1:8787/canvas2d\",\"domainAndRegistry\":\"\",\"securityOrigin\":\"http://127.0.0.1:8787\",\"securityOriginDetails\":{\"isLocalhost\":true},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},\"secureContextType\":\"SecureLocalhost\",\"crossOriginIsolatedContextType\":\"NotIsolated\",\"gatedAPIFeatures\":[]},\"type\":\"Navigation\"}"
+  }
+]

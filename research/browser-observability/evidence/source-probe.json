@@ -1,0 +1,16 @@
+{
+  "scripts": [
+    {
+      "id": "3",
+      "url": "",
+      "len": 0
+    },
+    {
+      "id": "4",
+      "url": "http://127.0.0.1:8787/dom",
+      "len": 2
+    }
+  ],
+  "source": "let n=0;document.getElementById('b').addEventListener('click',()=>{\n    const b=document.getElementById('b');b.classList.toggle('on');n++;\n    document.getElementById('log').textContent='clicks='+n;});",
+  "error": null
+}

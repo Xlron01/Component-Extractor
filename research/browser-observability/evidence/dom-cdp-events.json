@@ -1,0 +1,14 @@
+[
+  {
+    "type": "request",
+    "data": "{\"requestId\":\"08F01EB7F923EB6311C00B9C5E4AF7B4\",\"loaderId\":\"08F01EB7F923EB6311C00B9C5E4AF7B4\",\"documentURL\":\"http://127.0.0.1:8787/dom\",\"request\":{\"url\":\"http://127.0.0.1:8787/dom\",\"method\":\"GET\",\"headers\":{\"Upgrade-Insecure-Requests\":\"1\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"159\\\", \\\"Not/A)Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"159\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"Windows\\\"\"},\"mixedContentType\":\"none\",\"initialPriority\":\"VeryHigh\",\"referrerPolicy\":\"unsafe-url\",\"isSameSite\":true},\"timestamp\":234666.600886,\"wallTime\":1795964337.738971,\"initiator\":{\"type\":\"other\"},\"redirectHasExtraInfo\":false,\"type\":\"Document\",\"frameId\":\"A561D865AE98843DD8629CE583C3ADC5\",\"hasUserGesture\":false}"
+  },
+  {
+    "type": "response",
+    "data": "{\"requestId\":\"08F01EB7F923EB6311C00B9C5E4AF7B4\",\"loaderId\":\"08F01EB7F923EB6311C00B9C5E4AF7B4\",\"timestamp\":234666.607329,\"type\":\"Document\",\"response\":{\"url\":\"http://127.0.0.1:8787/dom\",\"status\":200,\"statusText\":\"OK\",\"headers\":{\"Connection\":\"keep-alive\",\"Date\":\"Sun, 29 Nov 2026 14:58:57 GMT\",\"Keep-Alive\":\"timeout=5\",\"Transfer-Encoding\":\"chunked\",\"cache-control\":\"no-store\",\"content-type\":\"text/html\"},\"mimeType\":\"text/html\",\"charset\":\"\",\"connectionReused\":false,\"connectionId\":35,\"remoteIPAddress\":\"127.0.0.1\",\"remotePort\":8787,\"fromDiskCache\":false,\"fromServiceWorker\":false,\"fromPrefetchCache\":false,\"encodedDataLength\":181,\"timing\":{\"requestTime\":234666.602393,\"proxyStart\":-1,\"proxyEnd\":-1,\"dnsStart\":0.189,\"dnsEnd\":0.687,\"connectStart\":0.687,\"connectEnd\":1.456,\"sslStart\":-1,\"sslEnd\":-1,\"workerStart\":-1,\"workerReady\":-1,\"workerFetchStart\":-1,\"workerRespondWithSettled\":-1,\"sendStart\":1.598,\"sendEnd\":1.699,\"pushStart\":0,\"pushEnd\":0,\"receiveHeadersStart\":2.605,\"receiveHeadersEnd\":2.656},\"responseTime\":1795964337742.979,\"protocol\":\"http/1.1\",\"alternateProtocolUsage\":\"unspecifiedReason\",\"securityState\":\"secure\"},\"hasExtraInfo\":true,\"frameId\":\"A561D865AE98843DD8629CE583C3ADC5\"}"
+  },
+  {
+    "type": "frame",
+    "data": "{\"frame\":{\"id\":\"A561D865AE98843DD8629CE583C3ADC5\",\"loaderId\":\"08F01EB7F923EB6311C00B9C5E4AF7B4\",\"url\":\"http://127.0.0.1:8787/dom\",\"domainAndRegistry\":\"\",\"securityOrigin\":\"http://127.0.0.1:8787\",\"securityOriginDetails\":{\"isLocalhost\":true},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},\"secureContextType\":\"SecureLocalhost\",\"crossOriginIsolatedContextType\":\"NotIsolated\",\"gatedAPIFeatures\":[]},\"type\":\"Navigation\"}"
+  }
+]

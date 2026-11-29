@@ -1,0 +1,74 @@
+[
+  {
+    "site": "local",
+    "mode": "plain",
+    "run": 1,
+    "loadAndSettleMs": 334
+  },
+  {
+    "site": "local",
+    "mode": "plain",
+    "run": 2,
+    "loadAndSettleMs": 333
+  },
+  {
+    "site": "local",
+    "mode": "plain",
+    "run": 3,
+    "loadAndSettleMs": 335
+  },
+  {
+    "site": "local",
+    "mode": "cdp",
+    "run": 1,
+    "loadAndSettleMs": 332
+  },
+  {
+    "site": "local",
+    "mode": "cdp",
+    "run": 2,
+    "loadAndSettleMs": 332
+  },
+  {
+    "site": "local",
+    "mode": "cdp",
+    "run": 3,
+    "loadAndSettleMs": 324
+  },
+  {
+    "site": "reactbits",
+    "mode": "plain",
+    "run": 1,
+    "loadAndSettleMs": 1318
+  },
+  {
+    "site": "reactbits",
+    "mode": "plain",
+    "run": 2,
+    "loadAndSettleMs": 1131
+  },
+  {
+    "site": "reactbits",
+    "mode": "plain",
+    "run": 3,
+    "loadAndSettleMs": 1086
+  },
+  {
+    "site": "reactbits",
+    "mode": "cdp",
+    "run": 1,
+    "loadAndSettleMs": 1094
+  },
+  {
+    "site": "reactbits",
+    "mode": "cdp",
+    "run": 2,
+    "loadAndSettleMs": 1065
+  },
+  {
+    "site": "reactbits",
+    "mode": "cdp",
+    "run": 3,
+    "loadAndSettleMs": 1171
+  }
+]
