@@ -232,6 +232,7 @@
       strategyToExecution: {
         selected: plan.selected.strategy,
         executed: Array.isArray(raw.trace) ? raw.trace.filter(t => t.status === 'completed').map(t => t.name) : [],
+        applied: Array.isArray(raw.trace) ? raw.trace.filter(t => t.applied).map(t => t.name) : [],
         failed: Array.isArray(raw.trace) ? raw.trace.filter(t => t.status === 'failed').map(t => t.name) : []
       }
     };

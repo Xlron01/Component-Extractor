@@ -172,6 +172,7 @@ const ImageAssetProcessor = {
           });
         });
         img.setAttribute('src', dataUrl);
+        context.appliedProcessors.push('ImageAssetProcessor');
       } catch (err) {
         console.warn('[SUID] ImageAssetProcessor kept remote src:', err);
       }
@@ -211,6 +212,7 @@ const TailwindProcessor = {
 
     if (hasTailwind) {
       context.extraScripts.push('https://cdn.tailwindcss.com');
+      context.appliedProcessors.push('TailwindProcessor');
     }
   }
 };
@@ -254,6 +256,7 @@ const UnicornProcessor = {
 
         if (sceneData) {
           hasUnicornStudio = true;
+          context.appliedProcessors.push('UnicornProcessor');
           const scriptId = `us-scene-${projectId}`;
 
           el.removeAttribute('data-us-project');
@@ -321,6 +324,7 @@ const SplineProcessor = {
     if (bgContainer) {
       const bgClone = bgContainer.cloneNode(true);
       context.iframeBackground = bgClone;
+      context.appliedProcessors.push('SplineProcessor');
       context.originalIframeBackground = bgContainer;
 
       // Override negative z-index so background iframe becomes visible
@@ -575,7 +579,10 @@ const WebGLLiveProcessor = {
       }
       replaced++;
     }
-    if (replaced) context.liveWebGLCount = replaced;
+    if (replaced) {
+      context.liveWebGLCount = replaced;
+      context.appliedProcessors.push('WebGLLiveProcessor');
+    }
   }
 };
 
@@ -731,6 +738,7 @@ const GenericRecorderProcessor = {
       if (cl === context.clonedElement) context.clonedElement = wrapper;
       else cl.replaceWith(wrapper);
       context.genericReplayCount = (context.genericReplayCount || 0) + 1;
+      context.appliedProcessors.push('GenericRecorderProcessor');
     }
   }
 };
@@ -815,6 +823,7 @@ const CanvasFreezeProcessor = {
           cl.replaceWith(img);
         }
         context.canvasFreezeCount = (context.canvasFreezeCount || 0) + 1;
+        context.appliedProcessors.push('CanvasFreezeProcessor');
       } catch (err) {
         console.warn('[SUID] CanvasFreezeProcessor skipped a canvas:', err);
       }
@@ -922,6 +931,7 @@ const StyleFlatteningProcessor = {
     if (context.iframeBackground && context.originalIframeBackground) {
       inlineStylesForTree(context.originalIframeBackground, context.iframeBackground);
     }
+    context.appliedProcessors.push('StyleFlatteningProcessor');
   }
 };
 
@@ -956,6 +966,7 @@ async function extractFullDocument(element) {
 
   const originals = Array.from(doc.querySelectorAll('canvas'));
   const clones = Array.from(clone.querySelectorAll('canvas'));
+  let frozenCount = 0;
   for (let i = 0; i < originals.length; i++) {
     const orig = originals[i], cl = clones[i];
     if (!cl) continue;
@@ -978,6 +989,7 @@ async function extractFullDocument(element) {
       img.setAttribute('data-suid-canvas-freeze', 'true');
       img.setAttribute('style', `display:block;width:${Math.round(r.width)}px;height:${Math.round(r.height)}px;`);
       cl.replaceWith(img);
+      frozenCount++;
     } catch (err) {
       console.warn('[SUID] Full-document canvas freeze failed:', err);
     }
@@ -1000,8 +1012,8 @@ async function extractFullDocument(element) {
     html: '<!DOCTYPE html>\n' + clone.outerHTML,
     css: '',
     mode: 'full-document',
-    trace: [{ name: 'FullDocumentCapture', status: 'completed' },
-            { name: 'FullDocumentCanvasFreeze', status: 'completed' }],
+    trace: [{ name: 'FullDocumentCapture', status: 'completed', applied: true },
+            { name: 'FullDocumentCanvasFreeze', status: 'completed', applied: frozenCount > 0, frozenCanvases: frozenCount }],
   };
 }
 
@@ -1020,7 +1032,8 @@ async function extractStandaloneElement(element) {
     originalIframeBackground: null,
     pseudoCSS: '',
     extraStyles: [],
-    extraScripts: []
+    extraScripts: [],
+    appliedProcessors: []
   };
 
   // Execution trace: which processors actually ran, for strategy-to-execution audit.
@@ -1044,6 +1057,7 @@ async function extractStandaloneElement(element) {
     context.processorTrace.push(entry);
     try {
       await processor.process(context);
+      entry.applied = context.appliedProcessors.includes(processor.name);
     } catch (err) {
       entry.status = 'failed';
       entry.error = String((err && err.message) || err);
