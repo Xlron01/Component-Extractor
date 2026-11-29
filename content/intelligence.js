@@ -225,7 +225,15 @@
       detectionConfidence: detection.confidence,
       runtimeProbeCompleted: !!(probe && probe.completed),
       runtimeFramesAdvanced: !!(probe && probe.framesAdvanced),
-      engineMode: raw.mode
+      engineMode: raw.mode,
+      processorTrace: Array.isArray(raw.trace) ? raw.trace : [],
+      actualRecoveryMode: m.recipe ? 'LiveRecipe' : (m.generic ? 'RecordedReplay' :
+        (m.frozen || m.staticFallback ? 'StaticFrame' : (raw.mode === 'full-document' ? 'FullDocument' : 'DomCss'))),
+      strategyToExecution: {
+        selected: plan.selected.strategy,
+        executed: Array.isArray(raw.trace) ? raw.trace.filter(t => t.status === 'completed').map(t => t.name) : [],
+        failed: Array.isArray(raw.trace) ? raw.trace.filter(t => t.status === 'failed').map(t => t.name) : []
+      }
     };
 
     const result = I.createResult({
@@ -234,7 +242,8 @@
       detection, plan,
       mode: raw.mode,
       html, css: raw.css || '',
-      processors: Object.keys(m).filter(k => m[k]),
+      processors: Array.isArray(raw.trace) ? raw.trace.map(t => t.name + ':' + t.status)
+        : Object.keys(m).filter(k => m[k]),
       fallbacks,
       validation,
       evidence,

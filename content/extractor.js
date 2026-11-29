@@ -1000,6 +1000,8 @@ async function extractFullDocument(element) {
     html: '<!DOCTYPE html>\n' + clone.outerHTML,
     css: '',
     mode: 'full-document',
+    trace: [{ name: 'FullDocumentCapture', status: 'completed' },
+            { name: 'FullDocumentCanvasFreeze', status: 'completed' }],
   };
 }
 
@@ -1021,6 +1023,9 @@ async function extractStandaloneElement(element) {
     extraScripts: []
   };
 
+  // Execution trace: which processors actually ran, for strategy-to-execution audit.
+  context.processorTrace = [];
+
   // Run processor pipeline sequentially
   const pipeline = [
     SplineProcessor,
@@ -1035,9 +1040,13 @@ async function extractStandaloneElement(element) {
   ];
 
   for (const processor of pipeline) {
+    const entry = { name: processor.name, status: 'completed' };
+    context.processorTrace.push(entry);
     try {
       await processor.process(context);
     } catch (err) {
+      entry.status = 'failed';
+      entry.error = String((err && err.message) || err);
       console.error(`[SUID] Error in processor ${processor.name}:`, err);
     }
   }
@@ -1121,7 +1130,7 @@ ${styleBlock.split('\n').map(l => '    ' + l).join('\n')}
 </body>
 </html>`;
 
-  return { html: fullHtml, css: '', mode: 'standalone' };
+  return { html: fullHtml, css: '', mode: 'standalone', trace: context.processorTrace };
 }
 
 // ── Offline Unicorn Studio Scene Processor (For Mode A / Iframes) ──────────────
