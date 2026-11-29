@@ -1,0 +1,228 @@
+[
+  {
+    "slug": "depth-image",
+    "stableCategories": [
+      {
+        "key": "uLight@2#0",
+        "category": "PointerX",
+        "suffixes": [
+          "PointerX+PartiallyExplained",
+          "SmoothedResponse",
+          "SmoothedResponse"
+        ],
+        "runs": 3
+      },
+      {
+        "key": "uLight@2#1",
+        "category": "PointerY",
+        "suffixes": [
+          "SmoothedResponse",
+          "SmoothedResponse",
+          "SmoothedResponse"
+        ],
+        "runs": 3
+      }
+    ],
+    "examples": [
+      {
+        "name": "uLight@2",
+        "comp": 0,
+        "category": "PointerX+PartiallyExplained",
+        "axis": "X",
+        "pointerDriven": true,
+        "noise": 0.00346,
+        "aNoise": 0.00346,
+        "b1": -1.156,
+        "b2": 1.0867,
+        "bheld": -0.2936,
+        "c1": -0.0523,
+        "c2": -0.0017,
+        "cheld": -0.0001,
+        "errPosB": 0.2216,
+        "errTimeB": 3.8082,
+        "errPosC": 0.0378,
+        "errTimeC": 0.0498,
+        "e1": -0.965,
+        "eAgain": -0.9584,
+        "repeatErr": 0.0066,
+        "f": [
+          -0.1308,
+          -0.0061,
+          -1.2239,
+          0.9523
+        ]
+      },
+      {
+        "name": "uLight@2",
+        "comp": 1,
+        "category": "SmoothedResponse",
+        "axis": "Y",
+        "pointerDriven": true,
+        "noise": 0.00847,
+        "aNoise": 0.00847,
+        "b1": 0.0013,
+        "b2": 0,
+        "bheld": 0,
+        "c1": 0.5369,
+        "c2": -0.4758,
+        "cheld": 0.2093,
+        "errPosB": 0.0009,
+        "errTimeB": 0.0013,
+        "errPosC": 0.0382,
+        "errTimeC": 1.7123,
+        "e1": -0.084,
+        "eAgain": -0.0001,
+        "repeatErr": 0.0839,
+        "f": [
+          -0.5369,
+          0.4178,
+          0.0573,
+          0.0027
+        ]
+      }
+    ],
+    "timeOnly": []
+  },
+  {
+    "slug": "glass-reveal",
+    "stableCategories": [
+      {
+        "key": "uPointer@2#0",
+        "category": "PointerX",
+        "suffixes": [
+          "PointerX+PartiallyExplained",
+          "PointerX+PartiallyExplained",
+          "PointerX+PartiallyExplained"
+        ],
+        "runs": 3
+      },
+      {
+        "key": "uPointer@2#1",
+        "category": "PointerY",
+        "suffixes": [
+          "SmoothedResponse",
+          "SmoothedResponse",
+          "SmoothedResponse"
+        ],
+        "runs": 3
+      }
+    ],
+    "examples": [
+      {
+        "name": "uPointer@2",
+        "comp": 0,
+        "category": "PointerX+PartiallyExplained",
+        "axis": "X",
+        "pointerDriven": true,
+        "noise": 0.0001,
+        "aNoise": 0,
+        "b1": -0.6699,
+        "b2": 0.6108,
+        "bheld": -0.2068,
+        "c1": -0.0175,
+        "c2": -0.0005,
+        "cheld": 0,
+        "errPosB": 0.0972,
+        "errTimeB": 2.1348,
+        "errPosC": 0.0126,
+        "errTimeC": 0.0186,
+        "e1": -0.5698,
+        "eAgain": -0.6119,
+        "repeatErr": 0.0421,
+        "f": [
+          -0.0433,
+          -0.0008,
+          -0.6551,
+          0.6111
+        ]
+      },
+      {
+        "name": "uPointer@2",
+        "comp": 1,
+        "category": "SmoothedResponse",
+        "axis": "Y",
+        "pointerDriven": true,
+        "noise": 0.0001,
+        "aNoise": 0,
+        "b1": 0,
+        "b2": 0,
+        "bheld": 0,
+        "c1": 0.5615,
+        "c2": -0.4863,
+        "cheld": 0.2444,
+        "errPosB": 0,
+        "errTimeB": 0,
+        "errPosC": 0.0178,
+        "errTimeC": 1.9046,
+        "e1": -0.0543,
+        "eAgain": 0,
+        "repeatErr": 0.0542,
+        "f": [
+          -0.5615,
+          0.5238,
+          0.0371,
+          0.0007
+        ]
+      }
+    ],
+    "timeOnly": [
+      "uWobbleTime@2#0",
+      "uWaveTime@2#0",
+      "uGrainTime@2#0"
+    ]
+  },
+  {
+    "slug": "liquid-swap",
+    "stableCategories": [
+      {
+        "key": "uMix@2#0",
+        "category": "Ambiguous",
+        "suffixes": [
+          "Ambiguous",
+          "Ambiguous",
+          "Ambiguous"
+        ],
+        "runs": 3
+      }
+    ],
+    "examples": [
+      {
+        "name": "uMix@2",
+        "comp": 0,
+        "category": "Ambiguous",
+        "axis": "-",
+        "pointerDriven": false,
+        "noise": 0.0001,
+        "aNoise": 0,
+        "b1": 0.058,
+        "b2": 0.7887,
+        "bheld": 0.6666,
+        "c1": null,
+        "c2": null,
+        "cheld": null,
+        "errPosB": 0.3999,
+        "errTimeB": 0.8225,
+        "errPosC": null,
+        "errTimeC": null,
+        "e1": 0.6666,
+        "eAgain": null,
+        "repeatErr": null,
+        "f": [
+          null,
+          0.1975,
+          0.9091,
+          0.6666
+        ]
+      }
+    ],
+    "timeOnly": []
+  },
+  {
+    "slug": "star-burst",
+    "stableCategories": [],
+    "examples": [],
+    "timeOnly": [
+      "uTime@2#0"
+    ]
+  }
+]

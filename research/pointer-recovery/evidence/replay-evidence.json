@@ -1,0 +1,93 @@
+[
+  {
+    "file": "replay-glass-pointer.html",
+    "frames": 187,
+    "blocked": 0,
+    "errors": [],
+    "pointerChangedImage": true,
+    "timeAnimationContinues": true,
+    "stateAtHeldOut": [
+      {
+        "target": [
+          0.202,
+          -0.162
+        ],
+        "cur": [
+          0.202,
+          -0.162
+        ]
+      }
+    ],
+    "stateAfterSecond": [
+      {
+        "target": [
+          -0.554,
+          -0.405
+        ],
+        "cur": [
+          -0.554,
+          -0.405
+        ]
+      }
+    ],
+    "hashes": {
+      "before": "9b95851f5607",
+      "after": "3923be7e5783",
+      "after2": "cb2396701336",
+      "t1": "a5e50a5abf7d",
+      "t2": "fc5e7782bf8b"
+    },
+    "replayError": "1280"
+  },
+  {
+    "file": "replay-depth-pointer.html",
+    "frames": 84,
+    "blocked": 0,
+    "errors": [],
+    "pointerChangedImage": true,
+    "timeAnimationContinues": true,
+    "stateAtHeldOut": [
+      {
+        "target": [
+          0.397,
+          -0.171,
+          1.2
+        ],
+        "cur": [
+          0.376,
+          -0.162,
+          1.139
+        ]
+      }
+    ],
+    "stateAfterSecond": [
+      {
+        "target": [
+          -0.94,
+          -0.4,
+          1.2
+        ],
+        "cur": [
+          -0.915,
+          -0.395,
+          1.199
+        ]
+      }
+    ],
+    "hashes": {
+      "before": "e12d80d9bd7a",
+      "after": "34f689a565dd",
+      "after2": "27d5e5b1bd18",
+      "t1": "c78d54c032ef",
+      "t2": "c1d9e62f25b9"
+    },
+    "replayError": "1280"
+  },
+  {
+    "file": "star-burst negative control",
+    "hasPointerOverrideState": false,
+    "frames": 63,
+    "imageChanged": true,
+    "note": "change is time animation; no pointer-derived override exists"
+  }
+]
