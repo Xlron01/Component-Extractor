@@ -1,0 +1,20 @@
+[
+  {
+    "tab": "A",
+    "strategy": "DomCssExtraction",
+    "obsStatus": "Completed",
+    "componentId": "c-mx2406cz-vxpc",
+    "counts": {
+      "script": 29,
+      "total": 30,
+      "frame": 1
+    }
+  },
+  {
+    "tab": "B",
+    "strategy": "DomCssExtraction",
+    "obsStatus": "Disabled",
+    "componentId": "c-mx24093e-nilz",
+    "counts": {}
+  }
+]

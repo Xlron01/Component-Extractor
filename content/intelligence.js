@@ -201,6 +201,41 @@
     } catch (_) {}
   }
 
+  // Evidence-only adapter read. Never influences detection, planning, validation or status.
+  function takeObservability(componentId, operationId) {
+    return new Promise(resolve => {
+      let done = false;
+      const timer = setTimeout(() => {
+        if (!done) { done = true; resolve({ status: 'Disabled', reason: 'timeout', componentId, operationId }); }
+      }, 1500);
+      try {
+        chrome.runtime.sendMessage({ action: 'suidObsTake' }, (res) => {
+          if (done) return;
+          done = true; clearTimeout(timer);
+          if (chrome.runtime.lastError) {
+            resolve({ status: 'Disabled', reason: chrome.runtime.lastError.message, componentId, operationId });
+            return;
+          }
+          const o = res || {};
+          resolve({
+            status: o.status || 'Disabled', componentId, operationId,
+            tabId: o.tabId || null, sessionStartedAt: o.sessionStartedAt || null,
+            categories: Array.isArray(o.categories) ? o.categories : [],
+            counts: o.counts || {}, capturedEventCount: Array.isArray(o.events) ? o.events.length : 0,
+            evidenceItems: Array.isArray(o.events) ? o.events : [],
+            serviceWorkers: Array.isArray(o.serviceWorkers) ? o.serviceWorkers : [],
+            enabledDomains: Array.isArray(o.enabledDomains) ? o.enabledDomains : [],
+            errors: Array.isArray(o.errors) ? o.errors.slice(0, 8) : [],
+            limitations: Array.isArray(o.limitations) ? o.limitations : []
+          });
+        });
+      } catch (err) {
+        done = true; clearTimeout(timer);
+        resolve({ status: 'Disabled', reason: String(err && err.message || err), componentId, operationId });
+      }
+    });
+  }
+
   async function orchestrate(element, options) {
     const opts = options || {};
     const doc = element.ownerDocument;
@@ -302,8 +337,10 @@
       }
     };
 
+    const operationId = 'op-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
     const result = I.createResult({
       componentId: 'c-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+      operationId,
       source: { url: doc.location && doc.location.href, frame: detection.context.frame },
       detection, plan,
       mode: raw.mode,
@@ -319,8 +356,13 @@
       failureReasons
     });
 
+    result.browserObservability = await takeObservability(result.componentId, operationId);
+
     storeEvidence({
       componentId: result.componentId,
+      operationId: result.operationId,
+      browserObservability: { status: result.browserObservability.status,
+        categories: result.browserObservability.categories, counts: result.browserObservability.counts },
       detected: detection.technologies.map(t => t.name + ':' + t.state),
       strategy: plan.selected.strategy,
       status: result.status,

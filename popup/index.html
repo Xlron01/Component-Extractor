@@ -13,6 +13,7 @@
       <button id="inspectBtn" class="btn primary">Inspect Element</button>
       <button id="armWebGLBtn" class="btn secondary" title="Reload the page with the WebGL recorder armed">Arm WebGL Capture</button>
       <button id="calibrateBtn" class="btn secondary" title="Arm recording and calibrate pointer response">Arm + Calibrate Pointer</button>
+      <button id="obsBtn" class="btn secondary" title="Optional evidence-only browser observability session">Enable Observability</button>
       <button id="downloadPageBtn" class="btn secondary">Download Page</button>
     </div>
   </div>
@@ -30,6 +31,10 @@
     <details id="intelDetails">
       <summary>Diagnostics</summary>
       <pre id="intelDiagnostics"></pre>
+    </details>
+    <details id="obsDetails">
+      <summary>Browser Observability</summary>
+      <pre id="obsDiagnostics"></pre>
     </details>
   </div>
 

@@ -1,3 +1,5 @@
+importScripts('background/observability.js');
+
 chrome.runtime.onInstalled.addListener(() => {
   console.log('[SUID] Smart UI Decompiler installed.');
 });
@@ -48,6 +50,28 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     }).catch(err => console.warn('[SUID] Stop broadcast error:', err));
 
     sendResponse({ success: true });
+    return true;
+  }
+
+  // ── Optional CDP evidence adapter (never affects extraction) ────────────────
+  if (request.action === 'suidObsActivate') {
+    const targetTab = request.tabId || (sender.tab && sender.tab.id);
+    Promise.resolve(SuidObs.activate(targetTab)).then(r => sendResponse(r))
+      .catch(err => sendResponse({ status: 'Failed', error: String(err && err.message || err) }));
+    return true;
+  }
+  if (request.action === 'suidObsStatus') {
+    sendResponse(SuidObs.status());
+    return true;
+  }
+  if (request.action === 'suidObsTake') {
+    Promise.resolve(SuidObs.take()).then(r => sendResponse(r))
+      .catch(err => sendResponse({ status: 'Failed', error: String(err && err.message || err) }));
+    return true;
+  }
+  if (request.action === 'suidObsCancel') {
+    Promise.resolve(SuidObs.detach('cancelled')).then(r => sendResponse(r))
+      .catch(err => sendResponse({ status: 'Failed', error: String(err && err.message || err) }));
     return true;
   }
 

@@ -53,6 +53,23 @@ document.addEventListener('DOMContentLoaded', () => {
       failureReasons: data.failureReasons,
       evidence: data.evidence
     }, null, 2);
+
+    const obsOut = document.getElementById('obsDiagnostics');
+    if (obsOut) {
+      const obs = data.browserObservability || { status: 'Disabled' };
+      obsOut.textContent = JSON.stringify({
+        status: obs.status,
+        componentId: obs.componentId, operationId: obs.operationId,
+        categories: obs.categories,
+        eventCounts: obs.counts,
+        capturedEvents: obs.capturedEventCount,
+        serviceWorkers: (obs.serviceWorkers || []).length,
+        consoleErrors: (obs.counts && (obs.counts.Console || obs.counts.console)) || 0,
+        enabledDomains: obs.enabledDomains || [], errors: obs.errors || [],
+        limitations: obs.limitations,
+        note: 'Evidence only — does not affect extraction, strategy or recovery status.'
+      }, null, 2);
+    }
   }
 
   // ── Helper: display raw HTML text in the code panel ──────────────────────
@@ -174,6 +191,29 @@ document.addEventListener('DOMContentLoaded', () => {
         armWebGLBtn.textContent = 'Arm failed';
         setTimeout(() => { armWebGLBtn.textContent = 'Arm WebGL Capture'; }, 2500);
       }
+    });
+  }
+
+  const obsBtn = document.getElementById('obsBtn');
+  if (obsBtn) {
+    obsBtn.addEventListener('click', () => {
+      const ok = confirm('Browser Observability is optional and evidence-only.\n\n' +
+        'It requests the debugger permission to read network, WebSocket, frame, console and script metadata for this tab during one extraction. ' +
+        'It never changes extraction decisions, never sends data anywhere, and never stores message bodies, cookies or tokens.\n\n' +
+        'Continue?');
+      if (!ok) { obsBtn.textContent = 'Permission Denied'; setTimeout(() => { obsBtn.textContent = 'Enable Observability'; }, 2200); return; }
+      obsBtn.textContent = 'Requesting…';
+      chrome.permissions.request({ permissions: ['debugger'] }, (granted) => {
+        if (!granted) { obsBtn.textContent = 'Permission Denied'; setTimeout(() => { obsBtn.textContent = 'Enable Observability'; }, 2200); return; }
+        chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+          chrome.runtime.sendMessage({ action: 'suidObsActivate', tabId: tabs[0] && tabs[0].id,
+            tabUrl: tabs[0] && tabs[0].url }, (res) => {
+            obsBtn.textContent = (chrome.runtime.lastError || !res || /Failed|Denied|Required/.test(res.status || ''))
+              ? 'Attach failed' : 'Observing: ' + (res.status || 'unknown');
+            setTimeout(() => { obsBtn.textContent = 'Enable Observability'; }, 2600);
+          });
+        });
+      });
     });
   }
 

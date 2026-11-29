@@ -282,6 +282,7 @@
     return {
       schemaVersion: 1,
       componentId: i.componentId || ('c-' + Date.now().toString(36)),
+      operationId: i.operationId || ('op-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6)),
       source: i.source || {},
       detection,
       strategy,

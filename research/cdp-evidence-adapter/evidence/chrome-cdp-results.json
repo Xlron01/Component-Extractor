@@ -1,0 +1,318 @@
+{
+  "os": "win32 10.0.26100",
+  "results": [
+    {
+      "id": "dom-disabled",
+      "os": "win32 10.0.26100",
+      "extensionVariant": "production-optional",
+      "extensionId": "lhnnlebgmnfhoipdnfklnjhadepoekci",
+      "elapsed": 4682,
+      "ui": {
+        "htmlBytes": 1416,
+        "strategy": "DomCssExtraction",
+        "badge": "Partial",
+        "caps": "visual: Not Testedmotion: Not Testedinteraction: Not Testedoffline: Verifiedruntime: Verified"
+      },
+      "observability": {
+        "status": "Disabled",
+        "categories": [],
+        "counts": {},
+        "events": 0,
+        "serviceWorkers": 0,
+        "componentId": "c-mx245jha-bgzi",
+        "operationId": "op-mx245jha-hq9f",
+        "limitations": [
+          "metadata-only",
+          "no-response-bodies",
+          "no-script-sources",
+          "no-ws-payloads",
+          "no-auth-or-cookie-data",
+          "bounded-300-events"
+        ],
+        "enabledDomains": [],
+        "errors": []
+      }
+    },
+    {
+      "id": "dom-denied",
+      "os": "win32 10.0.26100",
+      "extensionVariant": "production-optional",
+      "extensionId": "lhnnlebgmnfhoipdnfklnjhadepoekci",
+      "obsButton": "Permission Denied",
+      "elapsed": 5577,
+      "ui": {
+        "htmlBytes": 1416,
+        "strategy": "DomCssExtraction",
+        "badge": "Partial",
+        "caps": "visual: Not Testedmotion: Not Testedinteraction: Not Testedoffline: Verifiedruntime: Verified"
+      },
+      "observability": {
+        "status": "Disabled",
+        "categories": [],
+        "counts": {},
+        "events": 0,
+        "serviceWorkers": 0,
+        "componentId": "c-mx245q39-mmhp",
+        "operationId": "op-mx245q39-gvz6",
+        "limitations": [
+          "metadata-only",
+          "no-response-bodies",
+          "no-script-sources",
+          "no-ws-payloads",
+          "no-auth-or-cookie-data",
+          "bounded-300-events"
+        ],
+        "enabledDomains": [],
+        "errors": []
+      }
+    },
+    {
+      "id": "ws-enabled",
+      "os": "win32 10.0.26100",
+      "extensionVariant": "test-debugger-pregranted",
+      "extensionId": "pfmdiepcpkafojdihebcdlhkflomfjno",
+      "obsButton": "Observing: Capturing",
+      "elapsed": 5621,
+      "ui": {
+        "htmlBytes": 1410,
+        "strategy": "DomCssExtraction",
+        "badge": "Partial",
+        "caps": "visual: Not Testedmotion: Not Testedinteraction: Not Testedoffline: Verifiedruntime: Verified"
+      },
+      "observability": {
+        "status": "Completed",
+        "categories": [
+          "script",
+          "websocket",
+          "frame"
+        ],
+        "counts": {
+          "script": 46,
+          "total": 49,
+          "websocket": 2,
+          "frame": 1
+        },
+        "events": 49,
+        "serviceWorkers": 0,
+        "componentId": "c-mx245wrs-m2qc",
+        "operationId": "op-mx245wrs-opmw",
+        "limitations": [
+          "metadata-only",
+          "no-response-bodies",
+          "no-script-sources",
+          "no-ws-payloads",
+          "no-auth-or-cookie-data",
+          "bounded-300-events"
+        ],
+        "enabledDomains": [
+          "Network.enable",
+          "Runtime.enable",
+          "Log.enable",
+          "Page.enable",
+          "Debugger.enable"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "id": "sw-enabled",
+      "os": "win32 10.0.26100",
+      "extensionVariant": "test-debugger-pregranted",
+      "extensionId": "pfmdiepcpkafojdihebcdlhkflomfjno",
+      "obsButton": "Observing: Capturing",
+      "elapsed": 5575,
+      "ui": {
+        "htmlBytes": 1415,
+        "strategy": "DomCssExtraction",
+        "badge": "Partial",
+        "caps": "visual: Not Testedmotion: Not Testedinteraction: Not Testedoffline: Verifiedruntime: Verified"
+      },
+      "observability": {
+        "status": "Completed",
+        "categories": [
+          "script",
+          "frame",
+          "service_worker"
+        ],
+        "counts": {
+          "script": 46,
+          "total": 47,
+          "frame": 1,
+          "service_worker": 1
+        },
+        "events": 47,
+        "serviceWorkers": 1,
+        "componentId": "c-mx2462kl-31x2",
+        "operationId": "op-mx2462kl-1j2s",
+        "limitations": [
+          "metadata-only",
+          "no-response-bodies",
+          "no-script-sources",
+          "no-ws-payloads",
+          "no-auth-or-cookie-data",
+          "bounded-300-events"
+        ],
+        "enabledDomains": [
+          "Network.enable",
+          "Runtime.enable",
+          "Log.enable",
+          "Page.enable",
+          "Debugger.enable"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "id": "spa-enabled",
+      "os": "win32 10.0.26100",
+      "extensionVariant": "test-debugger-pregranted",
+      "extensionId": "pfmdiepcpkafojdihebcdlhkflomfjno",
+      "obsButton": "Observing: Capturing",
+      "elapsed": 5542,
+      "ui": {
+        "htmlBytes": 1404,
+        "strategy": "DomCssExtraction",
+        "badge": "Partial",
+        "caps": "visual: Not Testedmotion: Not Testedinteraction: Not Testedoffline: Verifiedruntime: Verified"
+      },
+      "observability": {
+        "status": "Completed",
+        "categories": [
+          "script",
+          "network",
+          "frame"
+        ],
+        "counts": {
+          "script": 46,
+          "total": 51,
+          "network": 4,
+          "frame": 1
+        },
+        "events": 51,
+        "serviceWorkers": 0,
+        "componentId": "c-mx24685g-6omi",
+        "operationId": "op-mx24685g-h097",
+        "limitations": [
+          "metadata-only",
+          "no-response-bodies",
+          "no-script-sources",
+          "no-ws-payloads",
+          "no-auth-or-cookie-data",
+          "bounded-300-events"
+        ],
+        "enabledDomains": [
+          "Network.enable",
+          "Runtime.enable",
+          "Log.enable",
+          "Page.enable",
+          "Debugger.enable"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "id": "reactbits-enabled",
+      "os": "win32 10.0.26100",
+      "extensionVariant": "test-debugger-pregranted",
+      "extensionId": "pfmdiepcpkafojdihebcdlhkflomfjno",
+      "obsButton": "Observing: Capturing",
+      "elapsed": 5525,
+      "ui": {
+        "htmlBytes": 57884,
+        "strategy": "DomCssExtraction",
+        "badge": "Partial",
+        "caps": "visual: Not Testedmotion: Not Testedinteraction: Not Testedoffline: Partialruntime: Verified"
+      },
+      "observability": {
+        "status": "Completed",
+        "categories": [
+          "script",
+          "frame",
+          "network",
+          "console"
+        ],
+        "counts": {
+          "script": 107,
+          "total": 114,
+          "frame": 1,
+          "network": 5,
+          "console": 1
+        },
+        "events": 114,
+        "serviceWorkers": 0,
+        "componentId": "c-mx246eyh-vy5n",
+        "operationId": "op-mx246eyh-ays7",
+        "limitations": [
+          "metadata-only",
+          "no-response-bodies",
+          "no-script-sources",
+          "no-ws-payloads",
+          "no-auth-or-cookie-data",
+          "bounded-300-events"
+        ],
+        "enabledDomains": [
+          "Network.enable",
+          "Runtime.enable",
+          "Log.enable",
+          "Page.enable",
+          "Debugger.enable"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "id": "ws-cancelled",
+      "os": "win32 10.0.26100",
+      "extensionVariant": "test-debugger-pregranted",
+      "extensionId": "pfmdiepcpkafojdihebcdlhkflomfjno",
+      "obsButton": "Observing: Capturing",
+      "afterCancel": {
+        "status": "Cancelled",
+        "tabId": 1243284901,
+        "attached": false,
+        "counts": {
+          "script": 3,
+          "total": 3
+        },
+        "lastFailure": null
+      },
+      "elapsed": 5562,
+      "ui": {
+        "htmlBytes": 1410,
+        "strategy": "DomCssExtraction",
+        "badge": "Partial",
+        "caps": "visual: Not Testedmotion: Not Testedinteraction: Not Testedoffline: Verifiedruntime: Verified"
+      },
+      "observability": {
+        "status": "Cancelled",
+        "categories": [
+          "script"
+        ],
+        "counts": {
+          "script": 3,
+          "total": 3
+        },
+        "events": 3,
+        "serviceWorkers": 0,
+        "componentId": "c-mx246l08-hoxo",
+        "operationId": "op-mx246l08-868t",
+        "limitations": [
+          "metadata-only",
+          "no-response-bodies",
+          "no-script-sources",
+          "no-ws-payloads",
+          "no-auth-or-cookie-data",
+          "bounded-300-events"
+        ],
+        "enabledDomains": [
+          "Network.enable",
+          "Runtime.enable",
+          "Log.enable",
+          "Page.enable",
+          "Debugger.enable"
+        ],
+        "errors": []
+      }
+    }
+  ]
+}
