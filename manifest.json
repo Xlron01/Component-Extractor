@@ -1,8 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "Smart UI Decompiler",
-  "version": "1.0.0",
-  "description": "Extract clean HTML and CSS from any web element.",
+  "name": "Component Extractor",
+  "version": "1.1.0",
+  "description": "Select, manage, preview and export standalone UI components from any web page.",
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
   "permissions": [
     "activeTab",
     "scripting",

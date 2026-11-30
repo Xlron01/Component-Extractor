@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Unit tests
+        run: node --test tests/*.test.js
+      - name: Build release package
+        shell: pwsh
+        run: |
+          ./scripts/build-release.ps1 -OutRoot ./build
+          $zip = Get-ChildItem ./build/*.zip | Select-Object -First 1
+          (Get-FileHash $zip.FullName -Algorithm SHA256).Hash | Out-File -FilePath ./build/SHA256.txt
+          Write-Output ("ARTIFACT=" + $zip.Name)
+          Get-Content ./build/SHA256.txt
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: component-extractor-package
+          path: build/

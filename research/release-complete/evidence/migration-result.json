@@ -1,0 +1,36 @@
+{
+  "count": 1,
+  "jobs": [
+    {
+      "operationId": "legacy-e36d7110-d059-47cd-9508-8c844d334c44",
+      "sourceTabId": null,
+      "sourceFrameId": 0,
+      "sourceUrl": "[invalid-url]",
+      "componentName": "Legacy Component",
+      "componentIdentity": "legacy-0",
+      "createdAt": "2026-11-30T09:35:45.140Z",
+      "updatedAt": "2026-11-30T09:35:45.140Z",
+      "status": "Completed",
+      "selectedStrategy": null,
+      "executedStrategy": null,
+      "appliedStrategy": null,
+      "result": {
+        "css": "",
+        "html": "<!doctype html><html><body><p>LEGACY_10_RESULT</p></body></html>",
+        "mode": "standalone"
+      },
+      "evidence": [],
+      "diagnostics": [
+        {
+          "note": "migrated from 1.0.0 extractedData"
+        }
+      ],
+      "error": null,
+      "retryInfo": {
+        "attempts": 0,
+        "history": []
+      }
+    }
+  ],
+  "popupText": "◈\nComponent Extractor\n\nTake a component from the page you are on.\n\n⚙\n1\nCompleted\n0\nPartial\n0\nFailed\n\nYour recent extractions are ready in Workspace.\n\nComponent Library\nOpen Workspace\n\nOpen Workspace to review and export your extractions."
+}

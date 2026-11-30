@@ -3,52 +3,63 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart UI Decompiler</title>
+  <title>Component Extractor</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="header">
-    <h2>Smart UI Decompiler</h2>
-    <div class="action-btns">
-      <button id="inspectBtn" class="btn primary">Inspect Element</button>
-      <button id="armWebGLBtn" class="btn secondary" title="Reload the page with the WebGL recorder armed">Arm WebGL Capture</button>
-      <button id="calibrateBtn" class="btn secondary" title="Arm recording and calibrate pointer response">Arm + Calibrate Pointer</button>
-      <button id="obsBtn" class="btn secondary" title="Optional evidence-only browser observability session">Enable Observability</button>
-      <button id="downloadPageBtn" class="btn secondary">Download Page</button>
-    </div>
-  </div>
-
-  <div class="intel-card" id="intelSummary" style="display: none;">
-    <div class="intel-head">
-      <div>
-        <strong id="intelStrategy">Extraction</strong>
-        <div class="intel-tech" id="intelTech"></div>
+  <div class="ce-popup">
+    <header class="ce-head">
+      <span class="ce-mark" aria-hidden="true">◈</span>
+      <div class="ce-heading">
+        <h1>Component Extractor</h1>
+        <p id="ceTagline">Take a component from the page you are on.</p>
       </div>
-      <span class="intel-badge" id="intelBadge"></span>
-    </div>
-    <div class="intel-caps" id="intelCaps"></div>
-    <div class="intel-warning" id="intelWarning"></div>
-    <details id="intelDetails">
-      <summary>Diagnostics</summary>
-      <pre id="intelDiagnostics"></pre>
-    </details>
-    <details id="obsDetails">
-      <summary>Browser Observability</summary>
-      <pre id="obsDiagnostics"></pre>
-    </details>
-  </div>
+      <button id="settingsBtn" class="ce-icon-btn" type="button" aria-label="Settings" aria-expanded="false" title="Settings">⚙</button>
+    </header>
 
-  <div class="content" id="resultContainer" style="display: none;">
-    <div class="code-header">
-      <span id="codeLabel">Full HTML Document</span>
-      <div class="action-btns">
-        <button id="copyBtn" class="btn secondary">Copy HTML</button>
-        <button id="downloadBtn" class="btn primary">Download .html</button>
+    <section id="settingsPanel" class="ce-settings" hidden aria-label="Settings">
+      <h2>Settings</h2>
+      <p>Clear saved extractions from this browser.</p>
+      <div class="ce-settings-actions">
+        <button id="clearHistoryBtn" class="ce-btn ce-btn-quiet" type="button">Clear history</button>
+        <button id="deleteAllBtn" class="ce-btn ce-btn-danger" type="button">Delete all data</button>
       </div>
-    </div>
-    <pre><code id="htmlCode"></code></pre>
-  </div>
+      <button id="workspaceSettingsBtn" class="ce-link" type="button">More options in Workspace →</button>
+    </section>
 
+    <main class="ce-body">
+      <section id="stateIdle" class="ce-state" hidden>
+        <p class="ce-lead">Pick an element on the current page to extract it.</p>
+        <button id="idleSelectBtn" class="ce-btn ce-btn-primary ce-wide" type="button">Select Component</button>
+        <p class="ce-meta" id="idleCount">0 previous extractions.</p>
+      </section>
+
+      <section id="stateActive" class="ce-state" hidden>
+        <div class="ce-counts">
+          <div class="ce-count"><span id="activeQueued">0</span><small>Queued</small></div>
+          <div class="ce-count"><span id="activeProcessing">0</span><small>Extracting</small></div>
+          <div class="ce-count"><span id="activeFinished">0</span><small>Completed</small></div>
+        </div>
+        <p class="ce-status-line">Last update: <strong id="lastStatus">—</strong></p>
+        <button id="activeSelectBtn" class="ce-btn ce-btn-primary ce-wide" type="button">Start Another Extraction</button>
+      </section>
+
+      <section id="stateCompleted" class="ce-state" hidden>
+        <div class="ce-counts">
+          <div class="ce-count"><span id="doneCompleted">0</span><small>Completed</small></div>
+          <div class="ce-count"><span id="donePartial">0</span><small>Partial</small></div>
+          <div class="ce-count"><span id="doneFailed">0</span><small>Failed</small></div>
+        </div>
+        <p class="ce-lead">Your recent extractions are ready in Workspace.</p>
+        <button id="libraryBtn" class="ce-btn ce-btn-secondary ce-wide" type="button">Component Library</button>
+      </section>
+    </main>
+
+    <footer class="ce-foot">
+      <button id="openWorkspaceBtn" class="ce-btn ce-btn-secondary ce-wide" type="button">Open Workspace</button>
+      <p class="ce-hint" id="ceHint">Everything you extract is kept in Workspace.</p>
+    </footer>
+  </div>
   <script src="main.js"></script>
 </body>
 </html>

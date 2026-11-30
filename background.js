@@ -1,10 +1,30 @@
+importScripts('background/security.js');
+importScripts('background/storage.js');
+importScripts('background/job-manager.js');
 importScripts('background/observability.js');
 
+// One Job Manager for the whole service worker: extraction is serialized,
+// survives popup closure, and owns all job/library data commands.
+const SuidJobStore = SuidStorage.createStore({});
+// Storage initialization must never take down the service worker.
+SuidJobStore.ready.catch(err => console.warn('[SUID] storage init failed:', err));
+const SuidJobManager = SuidJobs.create({
+  storage: SuidJobStore,
+  chrome,
+  hooks: {
+    detach: () => (typeof SuidObs !== 'undefined' && SuidObs.status().attached
+      ? SuidObs.detach('cancelled') : Promise.resolve({ detached: false }))
+  }
+});
+
 chrome.runtime.onInstalled.addListener(() => {
-  console.log('[SUID] Smart UI Decompiler installed.');
+  console.log('[SUID] Component Extractor installed.');
 });
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+
+  // ── Reusable job manager contract (jobs, library, workspace, selection) ────
+  if (SuidJobManager.handleMessage(request, sender, sendResponse)) return true;
 
   // ── Toggle inspector: inject scripts & CSS into all frames, then activate ───
   if (request.action === 'injectAndToggle') {
@@ -25,6 +45,9 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       chrome.tabs.sendMessage(tabId, {
         action: 'toggleInspector',
         isActive: request.isActive,
+        tabId,
+        // Legacy popup toggle keeps the direct window.suidExtract path.
+        queueMode: false,
       });
     }).catch(err => console.error('[SUID] JS inject error:', err));
 
@@ -150,19 +173,21 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
   // ── Fetch an image asset as an inline data URL (for live WebGL recipes) ────
   if (request.action === 'fetchImageAsDataUrl') {
-    fetch(request.url)
+    SuidSecurity.safeFetch(request.url)
       .then(r => {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.blob();
       })
-      .then(blob => new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(reader.error);
-        reader.readAsDataURL(blob);
-      }))
+      .then(async blob => {
+        const bytes = new Uint8Array(await blob.arrayBuffer());
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += 8192) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+        }
+        return 'data:' + (blob.type || 'application/octet-stream') + ';base64,' + btoa(binary);
+      })
       .then(dataUrl => sendResponse({ success: true, dataUrl }))
-      .catch(err => sendResponse({ success: false, error: err.message }));
+      .catch(err => sendResponse({ success: false, error: SuidSecurity.redactText(err.message) }));
     return true;
   }
 
@@ -171,27 +196,14 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     const projectId = request.projectId;
     fetchUnicornSceneData(projectId)
       .then(data => sendResponse({ success: true, data }))
-      .catch(err => sendResponse({ success: false, error: err.message }));
+      .catch(err => sendResponse({ success: false, error: SuidSecurity.redactText(err.message) }));
     return true; // asynchronous response
   }
 });
 
-// Helper to fetch project data from official Unicorn Studio hosts
+// Helper to fetch project data from fixed, validated Unicorn Studio hosts.
+// Project ids are allowlisted and every redirect is checked for http(s) only.
 async function fetchUnicornSceneData(projectId) {
-  try {
-    const response = await fetch(`https://assets.unicorn.studio/embeds/${projectId}`);
-    if (response.ok) {
-      return await response.json();
-    }
-  } catch (err) {
-    console.warn(`[SUID] assets.unicorn.studio fetch failed:`, err);
-  }
-
-  // Fallback to storage.googleapis.com
-  const response = await fetch(`https://storage.googleapis.com/unicornstudio-production/embeds/${projectId}`);
-  if (response.ok) {
-    return await response.json();
-  }
-  throw new Error(`Failed to fetch scene data for project: ${projectId}`);
+  return SuidSecurity.fetchUnicornScene(projectId);
 }
 

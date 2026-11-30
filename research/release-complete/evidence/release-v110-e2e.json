@@ -1,0 +1,60 @@
+{
+  "steps": [
+    {
+      "step": "initial-workspace-count",
+      "count": 0
+    },
+    {
+      "step": "after-first-selection",
+      "workspaceCount": 1
+    },
+    {
+      "step": "first-job",
+      "count": 1,
+      "status": "Completed",
+      "source": "http://127.0.0.1:9584/a"
+    },
+    {
+      "step": "ten-jobs",
+      "count": 10,
+      "statuses": [
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed"
+      ],
+      "sources": [
+        "http://127.0.0.1:9584/a",
+        "http://127.0.0.1:9584/c",
+        "http://127.0.0.1:9584/b"
+      ],
+      "workspaceCount": 1
+    }
+  ],
+  "errors": [],
+  "extId": "eodpndmknpmmhimeknbnmaelagpljcge",
+  "browser": "159.0.8154.6",
+  "workspaceText": "☰\n◈\nComponent Extractor\nWORKSPACE\nOverview\nComponent Library\nSettings\nRefresh\nSelect Component\nExtractions\n10\n×\nAll statuses\nStill running\nCompleted\nPartial\nFailed\nCancelled\nNewest first\nOldest first\nName A–Z\ndiv#extra-a\nCOMPLETED\n127.0.0.1\njust now\nRetry\nDelete\ndiv#node-c.node\nCOMPLETED\n127.0.0.1\njust now\nRetry\nDelete\ndiv#box-b.box\nCOMPLETED\n127.0.0.1\njust now\nRetry\nDelete\ndiv#card-a.card\nCOMPLETED\n127.0.0.1\njust now\nRetry\nDelete\ndiv#extra-c\nCOMPLETED\n127.0.0.1\njust now\nRetry\nDelete\ndiv#extra-b\nCOMPLETED\n127.0.0.1\njust now\nRetry\nDelete\ndiv#extra-a\nCOMPLETED\n127.0.0.1\njust now\nRetry\nDelete\ndiv#node-c.node\nCOMPLETED\n127.0.0.1\njust now\nRetry\nDelete\ndiv#box-b.box\nCOMPLETED\n127.0.0.1\njust now\nRetry\nDelete\ndiv#card-a.card\nCOMPLETED\n127.0.0.1\njust now\nRetry\nDelete\n0 selected\nExport selected\nOverview\n\nAll extractions have finished. Open one to review or export it.\n\nStart a new extraction\n10\nTOTAL\n0\nPROCESSING\n0\nQUEUED\n10\nCOMPLETED\n0\nPARTIAL\n0\nFAILED\nRecent extractions\ndiv#extra-a\n127.0.0.1\nCOMPLETED\ndiv#node-c.node\n127.0.0.1\nCOMPLETED\ndiv#box-b.box\n127.0.0.1\nCOMPLETED\ndiv#card-a.card\n127.0.0.1\nCOMPLETED\ndiv#extra-c\n127.0.0.1\nCOMPLETED\ndiv#extra-b\n127.0.0.1\nCOMPLETED\n\nPress ? for keyboard ",
+  "preview": {
+    "frame": true,
+    "sandbox": "allow-scripts",
+    "apis": {
+      "runtime": "undefined",
+      "storage": "undefined",
+      "tabs": "undefined"
+    }
+  },
+  "detail": {
+    "hash": "#job/op-bd66dbdf-036d-4c0c-b299-384ea25b1744",
+    "exportDisabled": false
+  },
+  "export": {
+    "suggested": "div-extra-a-opbd66db.html"
+  }
+}

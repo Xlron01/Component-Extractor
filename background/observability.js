@@ -1,7 +1,10 @@
 // Optional CDP evidence adapter. evidence-only; never influences extraction decisions.
 (function (root) {
   if (root.SuidObs) return;
+  const security = root.SuidSecurity ||
+    (typeof require === 'function' ? require('./security.js') : null);
   const MAX_EVENTS = 300;
+  const MAX_ERRORS = 12;
   const DOMAINS = ['Network.enable', 'Runtime.enable', 'Log.enable', 'Page.enable', 'Debugger.enable'];
   const state = {
     status: 'Disabled', tabId: null, tabUrl: null, attached: false, sessionId: 0,
@@ -10,14 +13,30 @@
   };
 
   function sanitizeUrl(raw) {
+    if (security) return security.sanitizeUrl(raw);
+    // Fallback for isolated loads: query and fragment are never retained and
+    // token-like path segments are replaced.
     try {
       const u = new URL(String(raw || ''));
       const keys = Array.from(u.searchParams.keys()).map(k =>
         /token|auth|key|session|secret|password|code/i.test(k) ? k + '=[redacted]' : k);
-      return { endpoint: u.origin + u.pathname, queryKeys: keys };
+      const path = u.pathname.split('/').map(segment =>
+        /token|auth|key|session|secret|password|code/i.test(segment) ? '[redacted]' : segment).join('/');
+      return { endpoint: u.origin + path, queryKeys: keys };
     } catch (_) {
-      return { endpoint: String(raw || '').slice(0, 160), queryKeys: [] };
+      return { endpoint: String(raw || '').slice(0, 160).replace(/[?#].*$/, ''), queryKeys: [] };
     }
+  }
+
+  // Errors are metadata-only and bounded so a hostile page cannot exhaust the
+  // service worker or leak credentials embedded in CDP error strings.
+  function pushError(value) {
+    if (state.errors.length >= MAX_ERRORS) {
+      state.counts.errorTruncated = (state.counts.errorTruncated || 0) + 1;
+      return;
+    }
+    const message = security ? security.redactText(value) : String(value == null ? '' : value);
+    state.errors.push(message.slice(0, 200));
   }
   const sid = () => 'obs-' + (++state.sessionId).toString(36) + '-' + Date.now().toString(36);
 
@@ -75,7 +94,7 @@
           limitations: ['source-not-persisted'] });
       }
     } catch (err) {
-      state.errors.push(String(err && err.message || err).slice(0, 160));
+      pushError(err && err.message || err);
     }
   }
 
@@ -115,7 +134,7 @@
       state.attached = true;
       for (const cmd of DOMAINS) {
         try { await chrome.debugger.sendCommand({ tabId }, cmd); state.enabledDomains.push(cmd); }
-        catch (err) { state.errors.push(cmd + ':' + String(err && err.message || err).slice(0, 120)); }
+        catch (err) { pushError(cmd + ':' + (err && err.message || err)); }
       }
       state.status = state.enabledDomains.length ? 'Capturing' : 'Failed';
       state.startedAt = Date.now();
@@ -146,7 +165,7 @@
         targetType: t.type, limitations: ['worker-target-type-ambiguous']
       }));
     } catch (err) {
-      state.errors.push('getTargets:' + String(err && err.message || err).slice(0, 120));
+      pushError('getTargets:' + (err && err.message || err));
       return [];
     }
   }
@@ -187,7 +206,7 @@
       return { detached: false };
     }
     try { await chrome.debugger.detach({ tabId: state.tabId }); }
-    catch (err) { state.errors.push('detach:' + String(err && err.message || err).slice(0, 120)); }
+    catch (err) { pushError('detach:' + (err && err.message || err)); }
     state.attached = false;
     state.status = reason === 'cancelled' ? 'Cancelled' : (state.errors.length ? 'Partial' : 'Completed');
     return { detached: true, reason };
@@ -203,5 +222,5 @@
     chrome.debugger.onDetach.addListener(onDetach);
   }
 
-  root.SuidObs = { activate, take, detach, status, MAX_EVENTS, DOMAINS: DOMAINS.slice() };
+  root.SuidObs = { activate, take, detach, status, MAX_EVENTS, MAX_ERRORS, DOMAINS: DOMAINS.slice() };
 })(typeof globalThis !== 'undefined' ? globalThis : self);

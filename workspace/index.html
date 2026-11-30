@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Component Extractor — Workspace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ce-app">
+    <header class="ce-topbar">
+      <button id="sidebarToggle" class="ce-icon-btn ce-mobile-only" type="button" aria-label="Show job list" aria-expanded="false">☰</button>
+
+      <div class="ce-brand">
+        <span class="ce-mark" aria-hidden="true">◈</span>
+        <div>
+          <div class="ce-brand-name">Component Extractor</div>
+          <div class="ce-brand-sub">Workspace</div>
+        </div>
+      </div>
+
+      <nav class="ce-tabs" aria-label="Workspace views">
+        <button class="ce-tab is-active" type="button" data-view="overview" role="tab" aria-selected="true">Overview</button>
+        <button class="ce-tab" type="button" data-view="library" role="tab" aria-selected="false">Component Library</button>
+        <button class="ce-tab" type="button" data-view="settings" role="tab" aria-selected="false">Settings</button>
+      </nav>
+
+      <div class="ce-top-actions">
+        <button id="refreshBtn" class="ce-btn ce-btn-quiet" type="button" title="Refresh (R)">Refresh</button>
+        <button id="selectComponentBtn" class="ce-btn ce-btn-primary" type="button">Select Component</button>
+      </div>
+    </header>
+
+    <div class="ce-shell">
+      <aside id="sidebar" class="ce-sidebar" aria-label="Extractions">
+        <div class="ce-side-head">
+          <h2>Extractions <span id="sidebarCount" class="ce-pill-count">0</span></h2>
+          <button id="sidebarClose" class="ce-icon-btn ce-mobile-only" type="button" aria-label="Hide job list">×</button>
+        </div>
+
+        <div class="ce-job-tools">
+          <input id="jobSearch" class="ce-input" type="search" placeholder="Search by name or site  ( / )" aria-label="Search extractions" autocomplete="off">
+          <div class="ce-select-row">
+            <select id="statusFilter" class="ce-input" aria-label="Filter by status">
+              <option value="all">All statuses</option>
+              <option value="active">Still running</option>
+              <option value="Completed">Completed</option>
+              <option value="Partial">Partial</option>
+              <option value="Failed">Failed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <select id="sortOrder" class="ce-input" aria-label="Sort extractions">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="jobList" class="ce-job-list" role="listbox" aria-label="Extractions" tabindex="0"></div>
+
+        <div class="ce-side-foot">
+          <span id="selectionCount">0 selected</span>
+          <button id="exportSelectedBtn" class="ce-btn ce-btn-quiet ce-btn-sm" type="button" disabled>Export selected</button>
+        </div>
+      </aside>
+
+      <main id="mainPanel" class="ce-main">
+
+        <!-- OVERVIEW -->
+        <section class="ce-view is-active" data-view-panel="overview" aria-label="Overview">
+          <div class="ce-page-head">
+            <div>
+              <h1>Overview</h1>
+              <p id="overviewSummary" class="ce-subtle">Loading your extractions…</p>
+            </div>
+            <button id="overviewStartBtn" class="ce-btn ce-btn-primary" type="button">Start a new extraction</button>
+          </div>
+
+          <div id="overviewCounts" class="ce-count-strip" aria-live="polite"></div>
+
+          <section class="ce-card">
+            <div class="ce-card-head"><h2>Recent extractions</h2></div>
+            <div id="recentList" class="ce-recent-list"></div>
+          </section>
+
+          <p class="ce-footnote">Press <kbd>?</kbd> for keyboard shortcuts.</p>
+        </section>
+
+        <!-- DETAIL -->
+        <section class="ce-view" data-view-panel="detail" aria-label="Selected component" hidden>
+          <div class="ce-page-head">
+            <div>
+              <button id="backBtn" class="ce-link" type="button">← Back to overview</button>
+              <h1 id="detailHeading">Extraction</h1>
+              <p id="detailMeta" class="ce-subtle"></p>
+            </div>
+            <div class="ce-head-actions">
+              <button id="detailRetryBtn" class="ce-btn ce-btn-quiet" type="button">Retry</button>
+              <button id="detailCancelBtn" class="ce-btn ce-btn-quiet" type="button">Cancel</button>
+              <button id="detailDeleteBtn" class="ce-btn ce-btn-danger" type="button">Delete</button>
+            </div>
+          </div>
+
+          <div id="detailLoading" class="ce-state-block" hidden>Loading this extraction…</div>
+          <div id="detailMissing" class="ce-state-block" hidden>
+            <p>This extraction is no longer available.</p>
+            <button id="missingBackBtn" class="ce-btn ce-btn-quiet" type="button">Back to overview</button>
+          </div>
+
+          <div id="detailContent">
+            <div class="ce-detail-grid">
+              <section class="ce-card ce-preview-card">
+                <div class="ce-card-head">
+                  <h2>Preview</h2>
+                  <div class="ce-inline-actions">
+                    <button id="previewReloadBtn" class="ce-btn ce-btn-quiet ce-btn-sm" type="button">Reload preview</button>
+                    <button id="previewOpenBtn" class="ce-btn ce-btn-quiet ce-btn-sm" type="button">Open in new tab</button>
+                  </div>
+                </div>
+                <!-- Isolated preview: scripts allowed, same-origin access not allowed. -->
+                <iframe id="previewFrame" class="ce-preview" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Isolated preview of the extracted component"></iframe>
+                <p id="previewNotice" class="ce-notice">The preview runs in an isolated frame.</p>
+              </section>
+
+              <div class="ce-detail-col">
+                <section class="ce-card">
+                  <div class="ce-card-head"><h2>Details</h2></div>
+                  <div id="detailsGrid" class="ce-kv"></div>
+                </section>
+
+                <section class="ce-card">
+                  <div class="ce-card-head"><h2>Recovery Report</h2></div>
+                  <div id="recoveryReport" class="ce-report"></div>
+                </section>
+
+                <section class="ce-card">
+                  <div class="ce-card-head"><h2>Resources</h2></div>
+                  <div id="resourcesList" class="ce-report"></div>
+                </section>
+              </div>
+            </div>
+
+            <section class="ce-card">
+              <div class="ce-card-head"><h2>Export</h2></div>
+              <div class="ce-export-actions">
+                <button id="exportCurrentBtn" class="ce-btn ce-btn-primary" type="button">Export this component</button>
+                <button id="exportSelectedMainBtn" class="ce-btn ce-btn-quiet" type="button">Export selected</button>
+                <button id="exportAllBtn" class="ce-btn ce-btn-quiet" type="button">Export all eligible</button>
+              </div>
+              <p id="exportReport" class="ce-subtle ce-export-report"></p>
+            </section>
+
+            <section class="ce-card">
+              <div class="ce-card-head"><h2>Job actions</h2></div>
+              <div class="ce-save-row">
+                <label class="ce-field"><span>Save name</span><input id="saveName" class="ce-input" type="text" placeholder="Component name"></label>
+                <label class="ce-field"><span>Category</span><input id="saveCategory" class="ce-input" type="text" placeholder="e.g. Buttons"></label>
+                <button id="saveLibraryBtn" class="ce-btn ce-btn-quiet" type="button">Save to Library</button>
+              </div>
+            </section>
+
+            <details class="ce-diagnostics">
+              <summary>Advanced Diagnostics</summary>
+              <pre id="diagnosticsOut">No diagnostics recorded.</pre>
+            </details>
+          </div>
+        </section>
+
+        <!-- LIBRARY -->
+        <section class="ce-view" data-view-panel="library" aria-label="Component Library" hidden>
+          <div class="ce-page-head">
+            <div>
+              <h1>Component Library</h1>
+              <p id="librarySummary" class="ce-subtle">Saved components from your extractions.</p>
+            </div>
+          </div>
+          <div id="libraryLoading" class="ce-state-block" hidden>Loading your library…</div>
+          <div id="libraryEmpty" class="ce-state-block" hidden>
+            <p>Nothing saved yet. Save a finished extraction from its detail view.</p>
+          </div>
+          <div id="libraryList" class="ce-library-list"></div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="ce-view" data-view-panel="settings" aria-label="Settings" hidden>
+          <div class="ce-page-head">
+            <div>
+              <h1>Settings</h1>
+              <p class="ce-subtle">Control the data kept in this browser.</p>
+            </div>
+          </div>
+          <section class="ce-card">
+            <div class="ce-card-head"><h2>Stored data</h2></div>
+            <p class="ce-subtle">Clearing history removes past extractions. Deleting all data also removes saved library components. Neither changes the pages you visit.</p>
+            <div class="ce-inline-actions">
+              <button id="settingsClearBtn" class="ce-btn ce-btn-quiet" type="button">Clear history</button>
+              <button id="settingsDeleteBtn" class="ce-btn ce-btn-danger" type="button">Delete all data</button>
+            </div>
+          </section>
+          <details id="keyboardHelp" class="ce-diagnostics">
+            <summary>Keyboard shortcuts</summary>
+            <div class="ce-shortcuts">
+              <div><kbd>/</kbd> Focus search</div>
+              <div><kbd>↑</kbd> <kbd>↓</kbd> Move through the job list</div>
+              <div><kbd>Enter</kbd> Open the focused job</div>
+              <div><kbd>x</kbd> Select or deselect the focused job</div>
+              <div><kbd>Delete</kbd> Delete the focused job</div>
+              <div><kbd>e</kbd> Export the current job</div>
+              <div><kbd>r</kbd> Refresh jobs</div>
+              <div><kbd>Esc</kbd> Clear search or return to overview</div>
+              <div><kbd>?</kbd> Show or hide this list</div>
+            </div>
+          </details>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="ce-toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="confirmOverlay" class="ce-overlay" hidden>
+    <div class="ce-dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+      <h2 id="confirmTitle">Are you sure?</h2>
+      <p id="confirmMessage"></p>
+      <div class="ce-dialog-actions">
+        <button id="confirmCancel" class="ce-btn ce-btn-quiet" type="button">Cancel</button>
+        <button id="confirmOk" class="ce-btn ce-btn-danger" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

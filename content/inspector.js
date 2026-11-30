@@ -4,9 +4,16 @@ window.suidInspectorInitialized = true;
 let isInspectorActive = false;
 let hoveredElement = null;
 
+// Queue-backed selection (started by background `suidSelectComponent`).
+// The existing popup toggle leaves queueMode false and keeps the direct
+// window.suidExtract path used by harnesses unchanged.
+let queueMode = false;
+let selectionTabId = null;
+
 // ── Central deactivation — the ONLY place that kills the inspector ────────────
 function deactivateInspector() {
   isInspectorActive = false;
+  queueMode = false;
   document.removeEventListener('mouseover', handleMouseOver, true);
   document.removeEventListener('mouseout',  handleMouseOut,  true);
   document.removeEventListener('click',     handleClick,     true);
@@ -17,9 +24,89 @@ function deactivateInspector() {
 // ── Listen for MAIN-world CustomEvent broadcast (fired by background.js) ──────
 document.addEventListener('__suid_deactivate__', deactivateInspector);
 
+// ── Queue-backed extraction helpers ───────────────────────────────────────────
+function postToBackground(message) {
+  return new Promise(resolve => {
+    try {
+      const maybe = chrome.runtime.sendMessage(message, response =>
+        resolve(response || { success: true }));
+      if (maybe && typeof maybe.then === 'function') {
+        maybe.then(response => resolve(response || { success: true }))
+          .catch(() => resolve({ success: false }));
+      }
+    } catch (_) { resolve({ success: false }); }
+  });
+}
+
+// Stable per-element handle: re-clicking the same element reuses the id.
+function assignTargetId(element) {
+  const existing = element.getAttribute && element.getAttribute('data-suid-target-id');
+  if (existing) return existing;
+  const id = 'suid-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+  element.setAttribute('data-suid-target-id', id);
+  return id;
+}
+
+function describeComponent(element) {
+  const tag = (element.tagName || 'div').toLowerCase();
+  const id = element.id ? '#' + element.id : '';
+  const classes = (typeof element.className === 'string' && element.className.trim())
+    ? '.' + element.className.trim().split(/\s+/).slice(0, 3).join('.') : '';
+  return tag + id + classes;
+}
+
+function componentIdentity(element) {
+  const parts = [];
+  let node = element;
+  for (let depth = 0; node && node.tagName && depth < 8; depth++) {
+    const parent = node.parentNode;
+    let index = 0;
+    if (parent && parent.children) {
+      for (let i = 0; i < parent.children.length; i++) {
+        if (parent.children[i] === node) { index = i; break; }
+      }
+    }
+    parts.unshift(node.tagName.toLowerCase() + (node.id ? '#' + node.id : '') + '[' + index + ']');
+    node = node.parentElement;
+  }
+  return parts.join('>');
+}
+
+function findTargetById(targetId) {
+  if (!targetId) return null;
+  const candidates = document.querySelectorAll('[data-suid-target-id]');
+  for (const element of candidates) {
+    if (element.getAttribute('data-suid-target-id') === targetId) return element;
+  }
+  return null;
+}
+
+async function runQueuedJob(operationId, targetId) {
+  postToBackground({ action: 'suidJobProgress', operationId, status: 'Validating' });
+  const target = findTargetById(targetId);
+  if (!target) {
+    await postToBackground({ action: 'suidJobResult', operationId,
+      status: 'Failed', error: 'Target element no longer present in the source tab' });
+    return;
+  }
+  try {
+    const data = await runExtraction(target);
+    await postToBackground({
+      action: 'suidJobResult', operationId, result: data,
+      evidence: data && data.evidence ? data.evidence : null
+    });
+    showToast('✅ Component extracted and saved to the queue.');
+  } catch (err) {
+    await postToBackground({ action: 'suidJobResult', operationId,
+      status: 'Failed', error: String(err && err.message || err) });
+  }
+}
+
 // ── Listen for messages from background / popup ───────────────────────────────
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === 'toggleInspector') {
+    queueMode = !!(request.isActive && request.queueMode);
+    if (Number.isInteger(request.tabId)) selectionTabId = request.tabId;
     if (request.isActive) {
       document.removeEventListener('mouseover', handleMouseOver, true);
       document.removeEventListener('mouseout',  handleMouseOut,  true);
@@ -46,6 +133,13 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
   if (request.action === 'stopInspector') {
     deactivateInspector();
+    sendResponse({ success: true });
+    return true;
+  }
+
+  // Dispatched by the serialized background queue after a queued selection.
+  if (request.action === 'suidRunJob') {
+    runQueuedJob(request.operationId, request.targetId).catch(() => {});
     sendResponse({ success: true });
     return true;
   }
@@ -148,7 +242,22 @@ function handleClick(e) {
 
   const target = getTargetElement(e);
   clearHover();
+  const enqueueMode = queueMode;
   deactivateInspector();
+
+  if (enqueueMode) {
+    const targetId = assignTargetId(target);
+    postToBackground({
+      action: 'suidJobEnqueue',
+      sourceTabId: selectionTabId,
+      sourceUrl: location.href,
+      componentName: describeComponent(target),
+      componentIdentity: componentIdentity(target),
+      targetId
+    }).then(() => postToBackground({ action: 'suidOpenWorkspace' }));
+    showToast('⏳ Extraction queued…');
+    return;
+  }
 
   const tag = target.tagName.toLowerCase();
 

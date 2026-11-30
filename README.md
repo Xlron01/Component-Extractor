@@ -1,60 +1,38 @@
-# Smart UI Decompiler — Chrome Extension
+# Component Extractor — Chrome Extension
 
-A professional Chrome extension designed for engineering and harvesting visual UI components from any website, compiling them into clean, standalone HTML documents that are Tailwind CSS-compatible and run 100% offline.
+Component Extractor captures a chosen page element as a standalone HTML document, then helps you manage many extractions in one local Workspace.
 
-> 📐 **The engineering story** — reversing sites that actively resist extraction (Framer, Webflow, Unicorn WebGL, Spline 3D) — is documented challenge-by-challenge in **[CASE_STUDY.md](CASE_STUDY.md)**: CSP bypass via message passing, offline WebGL scene recovery, style flattening, and layout freezing.
+> The engineering background is in [CASE_STUDY.md](CASE_STUDY.md).
 
----
+## What is included in 1.1.0
+- Lightweight toolbar popup: start a selection, see job counts, open Workspace or Library.
+- Single reusable Workspace: job queue, search/filter/sort, preview, Recovery Report, Resources, Export and Component Library.
+-Serialized job execution with unique operation IDs, retry/cancel, persistent results and 1.0.0 migration.
+- Sandboxed preview (no extension APIs available to extracted pages).
+- Honest capability statuses: Structure, Appearance, Motion and Interaction.
+- Optional, fail-open Browser Observability with explicit debugger permission request.
 
-## 🎯 Core Features
+See [docs/CAPABILITY-MATRIX.md](docs/CAPABILITY-MATRIX.md) and [docs/KNOWN-LIMITATIONS.md](docs/KNOWN-LIMITATIONS.md).
 
-The extension supports extraction through three primary modes:
+## Install
+See [docs/INSTALLATION.md](docs/INSTALLATION.md). The packaged ZIP contains `manifest.json` at its root and can be loaded with Chrome Developer Mode or installed from the Store when available.
 
-### 1. Standalone Extraction Mode (Mode B)
-* **Precise Component Isolation**: When you click an element, the picker isolates only the targeted element and its child elements, completely avoiding fetching adjacent elements or sidebars (No Sibling Fetching).
-* **Outer Layout & Sizing Freezing**: Reads the dimensions of the live container (`getBoundingClientRect` in pixels), locks its `max-width` to `100%` for responsiveness, preserves original center margins (`margin-left`/`margin-right`), and enforces `box-sizing: border-box !important` and original `display` styles to prevent structural collapses.
-* **Style Flattening**: Automatically converts dynamic layouts and absolute positions (such as Framer Motion elements) into static, inline style properties in pixels.
-* **Environmental Shock Protection**: Automatically extracts custom CSS variables (`--custom-variables`), root classes, and inline styles from the source `<html>` and `<body>` tags and applies them to the compiled local document to preserve dark mode, typography, and theme styling.
-* **3D & Interactive Background Recovery**:
-  - **Unicorn Studio Support**: Automatically intercepts WebGL scene JSON configurations and packages them into the HTML document to render scenes locally and completely offline.
-  - **Spline 3D Support**: Detects parent layout containers containing hidden absolute background iframes (with negative `z-index`), clones them, overrides their styling to `z-index: 0`, and raises the foreground element to `z-index: 1` relative stack.
+## Use
+1. Click the toolbar icon, then **Select Component**.
+2. Click the element on the page. Popup may be closed immediately.
+3. Workspace opens with the queued job. Results persist across restarts.
+4. Save useful results to the Component Library, then export one, several or all eligible jobs as standalone HTML.
 
-### 2. Full-Document Sandbox Extraction (Mode A)
-* Automatically triggered inside sandboxed environments or iframes (e.g., Webflow and Framer canvas screens) to capture the full document context, avoiding losing nested styles or scripts.
+Full guide: [docs/USER-GUIDE.md](docs/USER-GUIDE.md).
 
-### 3. Full-Page Downloader (Download Page)
-* A dedicated button in the extension popup that downloads the entire document structure (`document.documentElement.outerHTML` prepended with `<!DOCTYPE html>`) with a single click, matching the exact code copying experience in the elements panel of browser DevTools.
+## Privacy
+Everything is local to the Chrome profile. No account or backend. Optional Observability never sends data. See [docs/PRIVACY.md](docs/PRIVACY.md).
 
----
+## Build and test
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-release.ps1
+node --test tests/*.test.js
+```
+Details: [docs/BUILD.md](docs/BUILD.md) and [docs/TESTING.md](docs/TESTING.md).
 
-## 🏗️ Processor Pipeline Architecture
-
-The extraction engine in `extractor.js` sequences operations through independent asynchronous modules using a shared `context` object:
-
-1. **`SplineProcessor`**: Captures and restores negative `z-index` background 3D iframe wrappers.
-2. **`RelativePathProcessor`**: Resolves relative asset paths (`src`/`href`) to fully absolute URLs based on `document.baseURI`.
-3. **`TailwindProcessor`**: Detects if Tailwind is used on the page and automatically bundles the Tailwind CSS CDN script.
-4. **`UnicornProcessor`**: Intercepts project IDs, fetches source scene JSON data, and bundles it into adjacent inline scripts.
-5. **`StyleFlatteningProcessor`**: Loops through the elements tree, reads computed values from the live DOM, and writes frozen style properties on the cloned element.
-
----
-
-## ⚙️ Installation & Usage
-
-1. Clone or download the repository locally.
-2. Open Google Chrome and navigate to `chrome://extensions`.
-3. Enable **Developer Mode** using the toggle in the top-right corner.
-4. Click **Load unpacked** and select either the repository root or the extracted `smart-ui-decompiler-1.0.0` release folder (the folder containing `manifest.json`).
-5. Navigate to any website, open the extension popup, and click:
-   - **Inspect Element**: To highlight and extract specific components.
-   - **Download Page**: To download the entire active page structure.
-
----
-
-## 🔮 Future Vision & Roadmap
-
-We plan to expand the capabilities of this tool in upcoming versions:
-* **UI Frameworks Code Exporter**: Support exporting the final compiled HTML directly into React (JSX), Vue, or Svelte component files.
-* **Local Asset Bundler & Zipper**: Download all source images, assets, and custom fonts into a single structured ZIP file alongside the HTML code.
-* **DOM Breadcrumbs Selector**: Display a breadcrumb navigation bar at the bottom during element hovering, allowing developers to target the exact parent or child node before extraction.
-* **Expanded 3D/Canvas Engine Autodetect**: Extend autodetect support to other WebGL-based engines like Three.js, React Three Fiber (R3F), and custom Canvas frameworks.
+**WebGL inside iframes is unsupported in this release.** See `research/wp-webgl-iframe/ATTEMPT-REPORT.md`.
