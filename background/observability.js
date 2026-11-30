@@ -136,8 +136,11 @@
       const originSource = (pageTarget && pageTarget.url) || state.tabUrl;
       let tabOrigin = null;
       try { tabOrigin = originSource ? new URL(originSource).origin : null; } catch (_) {}
+      // Fail closed: without a trusted origin for this tab, never report workers
+      // from unrelated tabs/origins.
+      if (!tabOrigin) return [];
       return targets.filter(t => t.type === 'worker' && /\.js(\?|$)/.test(t.url) &&
-        (!tabOrigin || (() => { try { return new URL(t.url).origin === tabOrigin; } catch (_) { return false; } })()))
+        (() => { try { return new URL(t.url).origin === tabOrigin; } catch (_) { return false; } })())
         .map(t => ({
         targetId: t.id, url: sanitizeUrl(t.url), title: t.title || '',
         targetType: t.type, limitations: ['worker-target-type-ambiguous']

@@ -13,7 +13,7 @@ function loadAdapter(opts) {
       detach: async () => {},
       sendCommand: async (target, cmd) => { if (cmd === 'Bogus.enable') throw new Error('unsupported domain'); },
       getTargets: async () => { if (o.targetFails) throw new Error('targets failed');
-        return [{ type: 'page', tabId: 7, url: 'https://example.com/page' },
+        return o.targets || [{ type: 'page', tabId: 7, url: 'https://example.com/page' },
                 { type: 'worker', id: 'sw1', url: 'https://example.com/sw.js?token=abc' },
                 { type: 'worker', id: 'other', url: 'chrome-extension://x/background.js' }]; }
     }
@@ -73,6 +73,26 @@ test('service worker metadata is discovered without URL secrets and adapter deta
   assert.match(s.serviceWorkers[0].url.endpoint, /sw\.js$/);
   assert.ok(!JSON.stringify(s).includes('abc'));
   assert.equal(api.status().attached, false);
+});
+
+test('cross-tab workers are suppressed when no tab origin can be derived', async () => {
+  const { api } = loadAdapter({ targets: [
+    { type: 'worker', id: 'foreign', url: 'https://unrelated.test/sw.js' }
+  ] });
+  await api.activate(7);
+  const s = await api.take();
+  assert.equal((s.serviceWorkers || []).length, 0);
+});
+
+test('explicit tabUrl binds service-worker reporting to that tab origin', async () => {
+  const { api } = loadAdapter({ targets: [
+    { type: 'worker', id: 'own', url: 'https://example.com/sw.js' },
+    { type: 'worker', id: 'foreign', url: 'https://unrelated.test/sw.js' }
+  ] });
+  await api.activate(7, 'https://example.com/page?token=SECRET');
+  const s = await api.take();
+  assert.equal(s.serviceWorkers.length, 1);
+  assert.match(s.serviceWorkers[0].url.endpoint, /example\.com\/sw\.js$/);
 });
 
 test('event buffer is bounded and counts survive truncation', async () => {

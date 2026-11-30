@@ -44,7 +44,7 @@ The extraction engine in `extractor.js` sequences operations through independent
 1. Clone or download the repository locally.
 2. Open Google Chrome and navigate to `chrome://extensions`.
 3. Enable **Developer Mode** using the toggle in the top-right corner.
-4. Click **Load unpacked** and select the `extension` subdirectory within the project folder.
+4. Click **Load unpacked** and select either the repository root or the extracted `smart-ui-decompiler-1.0.0` release folder (the folder containing `manifest.json`).
 5. Navigate to any website, open the extension popup, and click:
    - **Inspect Element**: To highlight and extract specific components.
    - **Download Page**: To download the entire active page structure.

@@ -56,7 +56,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   // ── Optional CDP evidence adapter (never affects extraction) ────────────────
   if (request.action === 'suidObsActivate') {
     const targetTab = request.tabId || (sender.tab && sender.tab.id);
-    Promise.resolve(SuidObs.activate(targetTab)).then(r => sendResponse(r))
+    Promise.resolve(SuidObs.activate(targetTab, request.tabUrl)).then(r => sendResponse(r))
       .catch(err => sendResponse({ status: 'Failed', error: String(err && err.message || err) }));
     return true;
   }
