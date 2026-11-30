@@ -47,6 +47,9 @@ const STYLE_PROPS = [
   // Transform & Animation
   'transform','transform-origin','transform-style','perspective',
   'transition','animation',
+  'animation-name','animation-duration','animation-delay','animation-timing-function',
+  'animation-iteration-count','animation-direction','animation-fill-mode',
+  'animation-play-state','animation-composition',
   // Misc
   'cursor','pointer-events','user-select','content',
   'outline','outline-width','outline-style','outline-color',
@@ -872,6 +875,212 @@ const CanvasFreezeProcessor = {
   }
 };
 
+// ── CSS animation + Open Shadow DOM support (bounded, DOM/CSS only) ───────────
+const CSS_SHADOW_LIMITS = Object.freeze({ maxDepth: 8, maxNodes: 2000 });
+
+function inlineComputedStyle(orig, elWindow) {
+  const computed = elWindow.getComputedStyle(orig);
+  let inline = '';
+  STYLE_PROPS.forEach(prop => {
+    const val = computed.getPropertyValue(prop);
+    if (val && !SKIP_VALUES.has(val.trim())) inline += `${prop}:${val};`;
+  });
+  for (let i = 0; i < computed.length; i++) {
+    const p = computed[i];
+    if (p.startsWith('--')) {
+      const v = computed.getPropertyValue(p).trim();
+      if (v) inline += `${p}:${v};`;
+    }
+  }
+  return inline;
+}
+
+function cloneComposedTree(orig, doc, elWindow, state) {
+  if (state.nodes >= CSS_SHADOW_LIMITS.maxNodes) {
+    state.limitations.push('shadow-node-limit-reached');
+    return doc.createTextNode('');
+  }
+  state.nodes++;
+  const cl = orig.cloneNode(false);
+  // A cloned script that builds shadow roots would re-run in the standalone
+  // artifact and overwrite the reconstructed declarative shadow DOM.
+  if (orig.tagName === 'SCRIPT' && /attachShadow/.test(orig.textContent || '')) {
+    cl.setAttribute('type', 'text/plain');
+  }
+  try { cl.setAttribute('style', inlineComputedStyle(orig, elWindow)); } catch (_) {}
+  cl.setAttribute('data-suid', `suid-${Math.random().toString(36).substr(2, 9)}`);
+  Array.from(orig.childNodes).forEach(node => {
+    if (node.nodeType === Node.ELEMENT_NODE) cl.appendChild(cloneComposedTree(node, doc, elWindow, state));
+    else cl.appendChild(node.cloneNode(true));
+  });
+
+  let shadow = null;
+  try { shadow = orig.shadowRoot; } catch (_) {}
+  if (shadow) {
+    state.roots++;
+    if (state.depth >= CSS_SHADOW_LIMITS.maxDepth) {
+      state.limitations.push('shadow-depth-limit-reached');
+    } else {
+      state.depth++;
+      const holder = doc.createElement('div');
+      // Keyframes live in their CSS scope: document-level @keyframes are not visible
+      // inside a shadow tree, so every name used there must be copied into this root.
+      try {
+        const shadowNames = collectAnimationNames(shadow, elWindow);
+        animationNamesFromMarkup(shadow.innerHTML || shadow.textContent).forEach(n => shadowNames.add(n));
+        if (shadowNames.size) {
+          const nestedCtx = { cssLimitations: [], animationInfo: null };
+          const nestedCSS = harvestKeyframes(orig, shadowNames, nestedCtx);
+          if (nestedCSS) {
+            const st = doc.createElement('style');
+            st.textContent = nestedCSS;
+            holder.appendChild(st);
+          }
+          nestedCtx.cssLimitations.forEach(l => state.limitations.push('shadow-' + l));
+        }
+      } catch (err) {
+        state.limitations.push('shadow-keyframes-failed:' + String(err && err.message || err).slice(0, 100));
+      }
+      Array.from(shadow.childNodes).forEach(node => {
+        if (node.nodeType === Node.ELEMENT_NODE) holder.appendChild(cloneComposedTree(node, doc, elWindow, state));
+        else holder.appendChild(node.cloneNode(true));
+      });
+      // Some engines upgrade a shadowrootmode template on append and empty its
+      // children. Keep the exact serialized markup and restore it at output build.
+      const shadowId = 'suid-shadow-' + (state.roots) + '-' + Math.random().toString(36).slice(2, 8);
+      const serialized = holder.innerHTML;
+      state.templates[shadowId] = serialized;
+      // A neutral marker survives serialization where a shadowrootmode template
+      // may be upgraded/emptied by the browser. The final HTML rewrites it.
+      const marker = doc.createElement('span');
+      marker.setAttribute('data-suid-shadow-marker', shadowId);
+      marker.setAttribute('style', 'display:none');
+      cl.appendChild(marker);
+      state.depth--;
+      // Adopted stylesheets, when exposed by the browser, are kept as links only if
+      // they are inline <style> nodes; raw sheet contents are not fetched here.
+      if (shadow.adoptedStyleSheets && shadow.adoptedStyleSheets.length) {
+        state.limitations.push('adopted-stylesheets-not-serialized');
+      }
+      if (shadow.querySelector && shadow.querySelector('slot')) state.hasSlots = true;
+    }
+  }
+  return cl;
+}
+
+function collectAnimationNames(element, elWindow) {
+  const names = new Set();
+  const visit = el => {
+    if (!el || el.nodeType !== Node.ELEMENT_NODE) return;
+    let value = '';
+    try { value = elWindow.getComputedStyle(el).getPropertyValue('animation-name') || ''; } catch (_) {}
+    String(value).split(',').forEach(n => {
+      const clean = n.trim().replace(/['"]/g, '');
+      if (clean && clean !== 'none') names.add(clean);
+    });
+    ['::before', '::after'].forEach(pseudo => {
+      try {
+        const v = elWindow.getComputedStyle(el, pseudo).getPropertyValue('animation-name') || '';
+        String(v).split(',').forEach(n => { const c = n.trim(); if (c && c !== 'none') names.add(c); });
+      } catch (_) {}
+    });
+    Array.from(el.children).forEach(visit);
+    let shadow = null;
+    try { shadow = el.shadowRoot; } catch (_) {}
+    if (shadow) Array.from(shadow.children).forEach(visit);
+  };
+  visit(element);
+  return names;
+}
+
+function animationNamesFromMarkup(markup) {
+  const names = new Set();
+  const text = String(markup || '').replace(/<script[\s\S]*?<\/script>/gi, '');
+  const re = /(?:^|[;{\s])animation(?:-name)?\s*:\s*([^;}\n]+)/gi;
+  let m;
+  while ((m = re.exec(text))) {
+    m[1].split(',').forEach(part => {
+      const token = part.trim().split(/\s+/)[0].replace(/^['"]|['"]$/g, '');
+      if (token && !/^(none|initial|inherit|unset|reverse|alternate|alternate-reverse|normal|running|paused|infinite|ease|ease-in|ease-out|ease-in-out|linear|step-start|step-end|forwards|backwards|both|[\d.]+s|[\d.]+ms)/i.test(token)) names.add(token);
+    });
+  }
+  return names;
+}
+
+function composedElementsOf(root) {
+  const out = [];
+  const visit = node => {
+    if (!node || node.nodeType !== Node.ELEMENT_NODE) return;
+    out.push(node);
+    Array.from(node.children).forEach(visit);
+    let shadow = null;
+    try { shadow = node.shadowRoot; } catch (_) {}
+    if (shadow) Array.from(shadow.children).forEach(visit);
+  };
+  visit(root);
+  return out;
+}
+
+function collectStylesheets(element) {
+  const sheets = [];
+  const doc = element.ownerDocument;
+  try { Array.from(doc.styleSheets).forEach(s => sheets.push(s)); } catch (_) {}
+  const visit = el => {
+    if (!el || el.nodeType !== Node.ELEMENT_NODE) return;
+    if (el.tagName === 'STYLE' && el.sheet) sheets.push(el.sheet);
+    Array.from(el.children).forEach(visit);
+    let shadow = null;
+    try { shadow = el.shadowRoot; } catch (_) {}
+    if (shadow) {
+      Array.from(shadow.querySelectorAll('style')).forEach(s => { if (s.sheet) sheets.push(s.sheet); });
+      if (shadow.adoptedStyleSheets) Array.from(shadow.adoptedStyleSheets).forEach(s => sheets.push(s));
+      Array.from(shadow.children).forEach(visit);
+    }
+  };
+  visit(element);
+  return sheets;
+}
+
+function harvestKeyframes(element, names, context) {
+  const found = new Set();
+  let css = '';
+  let inaccessible = 0;
+  const subtree = composedElementsOf(element);
+  const collectRuleNames = rule => {
+    try {
+      if (rule.type !== CSSRule.STYLE_RULE || !rule.selectorText) return;
+      const selectors = rule.selectorText.split(',').map(s => s.trim());
+      const used = selectors.some(sel => subtree.some(el => {
+        try { return el.matches(sel); } catch (_) { return false; }
+      }));
+      if (used) animationNamesFromMarkup(rule.style.cssText).forEach(n => names.add(n));
+    } catch (_) {}
+  };
+  const wanted = name => names.has(name) || names.has(String(name).replace(/^-webkit-/, ''));
+  const walkRules = rules => Array.from(rules || []).forEach(rule => {
+    try {
+      const isKeyframes = (typeof CSSRule !== 'undefined' && rule.type === CSSRule.KEYFRAMES_RULE) ||
+        /^@(-webkit-)?keyframes\b/i.test(rule.cssText || '');
+      if (isKeyframes && rule.name && wanted(rule.name)) {
+        css += rule.cssText + '\n';
+        found.add(rule.name);
+      } else {
+        collectRuleNames(rule);
+        if (rule.cssRules) walkRules(rule.cssRules);
+      }
+    } catch (_) { inaccessible++; }
+  });
+  collectStylesheets(element).forEach(sheet => {
+    try { walkRules(sheet.cssRules); }
+    catch (_) { inaccessible++; }
+  });
+  const missing = Array.from(names).filter(n => !found.has(n) && !found.has('-webkit-' + n));
+  if (inaccessible) context.cssLimitations.push(`inaccessible-stylesheets:${inaccessible}`);
+  if (missing.length) context.cssLimitations.push('missing-keyframes:' + missing.join(','));
+  context.animationInfo = { names: Array.from(names), found: Array.from(found), missing, inaccessible };
+  return css;
+}
+
 // ── PROCESSOR 5: Absolute Positioning Styles & Dimensional Flattening ─────────
 const StyleFlatteningProcessor = {
   name: 'StyleFlatteningProcessor',
@@ -889,25 +1098,7 @@ const StyleFlatteningProcessor = {
         const computed = elWindow.getComputedStyle(orig);
         const position = computed.getPropertyValue('position');
 
-        let inlineStyle = '';
-
-        STYLE_PROPS.forEach(prop => {
-          const val = computed.getPropertyValue(prop);
-          if (val && !SKIP_VALUES.has(val.trim())) {
-            inlineStyle += `${prop}:${val};`;
-          }
-        });
-
-        // Inline CSS custom properties
-        for (let j = 0; j < computed.length; j++) {
-          const p = computed[j];
-          if (p.startsWith('--')) {
-            const v = computed.getPropertyValue(p).trim();
-            if (v) inlineStyle += `${p}:${v};`;
-          }
-        }
-
-        cl.setAttribute('style', inlineStyle);
+        cl.setAttribute('style', inlineComputedStyle(orig, elWindow));
 
         // Tech Lead Check: Read live layout from originalElement, apply to clonedElement
         if (position === 'absolute' || position === 'fixed') {
@@ -971,6 +1162,15 @@ const StyleFlatteningProcessor = {
     // Flatten style of background element if present
     if (context.iframeBackground && context.originalIframeBackground) {
       inlineStylesForTree(context.originalIframeBackground, context.iframeBackground);
+    }
+    // CSS animation dependencies: only keyframes actually referenced by the selected
+    // subtree (including its accessible shadow roots) are copied.
+    try {
+      const animNames = collectAnimationNames(rootOrig, elWindow);
+      animationNamesFromMarkup(rootOrig.outerHTML).forEach(n => animNames.add(n));
+      context.animationCSS = harvestKeyframes(rootOrig, animNames, context);
+    } catch (err) {
+      context.cssLimitations.push('keyframe-harvest-failed:' + String(err && err.message || err).slice(0, 120));
     }
     context.appliedProcessors.push('StyleFlatteningProcessor');
   }
@@ -1062,17 +1262,28 @@ async function extractFullDocument(element) {
 // ── MODE B: Pipeline-based standalone element extraction ─────────────────────
 async function extractStandaloneElement(element) {
   const elWindow = element.ownerDocument.defaultView || window;
-  const clone = element.cloneNode(true);
+  const doc = element.ownerDocument;
+  const shadowState = { nodes: 0, depth: 0, roots: 0, limitations: [], hasSlots: false, templates: {} };
+  // Deep clone through accessible open shadow roots so their scoped markup survives.
+  const clone = cloneComposedTree(element, doc, elWindow, shadowState);
 
   // Initialize modular processing context
   const context = {
     originalElement: element,
     clonedElement: clone,
-    ownerDocument: element.ownerDocument,
+    ownerDocument: doc,
     ownerWindow: elWindow,
     iframeBackground: null,
     originalIframeBackground: null,
     pseudoCSS: '',
+    animationCSS: '',
+    cssLimitations: shadowState.limitations,
+    animationInfo: null,
+    shadowInfo: { roots: shadowState.roots, nodes: shadowState.nodes, hasSlots: shadowState.hasSlots,
+      templates: Object.keys(shadowState.templates).length,
+      templateBytes: Object.values(shadowState.templates).map(s => s.length),
+      limitations: shadowState.limitations.slice() },
+    shadowTemplates: shadowState.templates,
     extraStyles: [],
     extraScripts: [],
     appliedProcessors: []
@@ -1150,6 +1361,7 @@ async function extractStandaloneElement(element) {
     `body { margin: 0; padding: ${bodyPadding}; }`,
     rootVarsCSS,
     fontCSS             ? `/* ── Web Fonts ── */\n${fontCSS}` : '',
+    context.animationCSS ? `/* ── Keyframes required by component ── */\n${context.animationCSS}` : '',
     context.pseudoCSS   ? `/* ── Pseudo-elements ── */\n${context.pseudoCSS}` : '',
     ...context.extraStyles
   ].filter(Boolean).join('\n');
@@ -1186,7 +1398,15 @@ ${styleBlock.split('\n').map(l => '    ' + l).join('\n')}
 </body>
 </html>`;
 
-  return { html: fullHtml, css: '', mode: 'standalone', trace: context.processorTrace };
+  let finalHtml = fullHtml;
+  Object.keys(context.shadowTemplates || {}).forEach(id => {
+    const marker = new RegExp(`<span[^>]*data-suid-shadow-marker="${id}"[^>]*></span>`, 'g');
+    finalHtml = finalHtml.replace(marker, `<template shadowrootmode="open">${context.shadowTemplates[id]}</template>`);
+  });
+
+  return { html: finalHtml, css: '', mode: 'standalone', trace: context.processorTrace,
+    cssInfo: { animation: context.animationInfo, shadow: context.shadowInfo,
+      limitations: context.cssLimitations.slice() } };
 }
 
 // ── Offline Unicorn Studio Scene Processor (For Mode A / Iframes) ──────────────

@@ -323,6 +323,7 @@
         replayError: probe.replayError, errors: probe.errors.slice(0, 3) },
       runtimeFramesAdvanced: !!(probe && probe.framesAdvanced),
       engineMode: raw.mode,
+      cssInfo: raw.cssInfo || null,
       pointerCalibration: { status: pointerCalibration.status, sampleCount: pointerCalibration.sampleCount,
         overrides: (pointerCalibration.overrides || []).map(o => ({ name: o.name, program: o.program,
           comp: o.comp, status: o.status, heldOutError: o.axes && o.axes.map(a => a.heldOutError) })) },
@@ -352,7 +353,7 @@
       validation,
       evidence,
       externalDependencies: Array.from(new Set((html.match(/https?:\/\/[^\s"'<>]+/g) || []))),
-      knownLimitations: limitations,
+      knownLimitations: limitations.concat(raw.cssInfo && raw.cssInfo.limitations || []),
       failureReasons
     });
 

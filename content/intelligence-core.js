@@ -74,7 +74,7 @@
         [hv(s.cssAnimation) ? 'computed:animationName' : null,
          hv(s.cssTransition) ? 'computed:transitionDuration' : null,
          hv(s.hasComputedStyles) ? 'computed:styleSnapshot' : null].filter(Boolean));
-      if (!hv(s.keyframesAvailable)) unknowns.push('CSS keyframes not verified (not harvested by current engine)');
+
     } else if (Array.isArray(s.inlineStyleProps) && s.inlineStyleProps.length) {
       push('CSS', DETECTION_STATE.Suspected, 'medium', ['inline:style-properties']);
     }
