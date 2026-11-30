@@ -11,6 +11,7 @@ Bounded change inside the existing standalone DOM/CSS extraction pipeline. No ne
   - Scripts containing `attachShadow()` are neutralized in the clone (`type="text/plain"`) so re-execution cannot replace the reconstructed shadow DOM.
   - Added `collectAnimationNames()`, `animationNamesFromMarkup()`, `composedElementsOf()`, `collectStylesheets()` and `harvestKeyframes()`. Only referenced `@keyframes` / `@-webkit-keyframes` are copied; stylesheet rules matching subtree elements are scanned so names declared only in CSS classes are detected. Keyframes are also copied into each shadow root because document-level keyframes are not visible inside a shadow tree.
   - `styleBlock` now includes `context.animationCSS`.
+  - Final serialization rewrites shadow markers in repeated passes so nested templates revealed by an outer template are also emitted (fix commit `2f1b28f`).
   - Raw result returns `cssInfo: { animation, shadow, limitations }`.
 - `content/intelligence.js`: `evidence.cssInfo` and `knownLimitations` concatenation from `raw.cssInfo.limitations`.
 - `content/intelligence-core.js`: removed the stale static limitation “CSS keyframes not verified (not harvested by current engine)”; failures are now reported from `cssInfo.limitations`.
