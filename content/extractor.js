@@ -1399,10 +1399,15 @@ ${styleBlock.split('\n').map(l => '    ' + l).join('\n')}
 </html>`;
 
   let finalHtml = fullHtml;
-  Object.keys(context.shadowTemplates || {}).forEach(id => {
-    const marker = new RegExp(`<span[^>]*data-suid-shadow-marker="${id}"[^>]*></span>`, 'g');
-    finalHtml = finalHtml.replace(marker, `<template shadowrootmode="open">${context.shadowTemplates[id]}</template>`);
-  });
+  const templateIds = Object.keys(context.shadowTemplates || {});
+  // Nested templates are stored inner-first; repeat passes so markers revealed by
+  // an outer template are also rewritten.
+  for (let pass = 0; pass < templateIds.length; pass++) {
+    templateIds.forEach(id => {
+      const marker = new RegExp(`<span[^>]*data-suid-shadow-marker="${id}"[^>]*></span>`, 'g');
+      finalHtml = finalHtml.replace(marker, `<template shadowrootmode="open">${context.shadowTemplates[id]}</template>`);
+    });
+  }
 
   return { html: finalHtml, css: '', mode: 'standalone', trace: context.processorTrace,
     cssInfo: { animation: context.animationInfo, shadow: context.shadowInfo,
