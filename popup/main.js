@@ -20,23 +20,36 @@
 
   function byId(id) { return document.getElementById(id); }
 
+  // Firefox suspends the non-persistent background after a short idle window;
+  // a message sent while it is down fails with "Receiving end does not exist"
+  // and the restarted page answers the retry. Chrome answers the first
+  // attempt, so the retry is inert there.
+  function sendOnce(message, resolve, attempt) {
+    try {
+      chrome.runtime.sendMessage(message, function (response) {
+        if (chrome.runtime.lastError) {
+          var msg = chrome.runtime.lastError.message || '';
+          if (attempt < 2 && /receiving end does not exist/i.test(msg)) {
+            setTimeout(function () { sendOnce(message, resolve, attempt + 1); }, 700);
+            return;
+          }
+          resolve({ success: false, error: msg });
+          return;
+        }
+        resolve(response || { success: false });
+      });
+    } catch (error) {
+      resolve({ success: false, error: error && error.message });
+    }
+  }
+
   function send(action, payload) {
     return new Promise(function (resolve) {
       var message = { action: action };
       if (payload) {
         Object.keys(payload).forEach(function (key) { message[key] = payload[key]; });
       }
-      try {
-        chrome.runtime.sendMessage(message, function (response) {
-          if (chrome.runtime.lastError) {
-            resolve({ success: false, error: chrome.runtime.lastError.message });
-            return;
-          }
-          resolve(response || { success: false });
-        });
-      } catch (error) {
-        resolve({ success: false, error: error && error.message });
-      }
+      sendOnce(message, resolve, 1);
     });
   }
 
