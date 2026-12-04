@@ -234,3 +234,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* The hidden attribute must always win: an author `display` on the same element
+   otherwise overrides the UA stylesheet and the confirm overlay / toast /
+   loading blocks stay visible forever (Firefox + Chrome behave the same once
+   any display is declared). */
+[hidden] { display: none !important; }

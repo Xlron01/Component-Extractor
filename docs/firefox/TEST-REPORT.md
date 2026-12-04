@@ -117,3 +117,15 @@ NOT TESTED on this machine (no Chrome/Chromium). Required before merging to `mai
 ## Limitations carried forward
 
 See `docs/firefox/KNOWN-LIMITATIONS.md`.
+
+## User-reported bugs (found in real Firefox testing) — fixed and verified
+
+Harness: `scripts/firefox-workspace-check.mjs`, evidence `research/firefox-e2e/results-workspace-fix.json` — **11 PASS / 0 FAIL** on Firefox 161.0.
+
+| Bug | Root cause | Fix | Verification |
+|---|---|---|---|
+| A permanent "Are you sure?" dialog with dead Confirm/Cancel buttons blocked the Workspace | `.ce-overlay { display: grid }` (author rule) overrides the UA `[hidden] { display: none }`, so the confirm overlay (and the toast) rendered permanently with its default content and no pending action | `[hidden] { display: none !important; }` guard added to `workspace/style.css` and `popup/style.css` | overlay + toast `display: none` when unused; the dialog opens only when a real action requests it and Cancel/Confirm both work |
+| After the first extraction the popup offered no way to select another component | `stateCompleted` had no selection button (only "Component Library") | `doneSelectBtn` added to the Completed state and wired to the same `startSelection` path | button exists, click starts a selection, the inspector activates on the page, and the extraction is queued end-to-end |
+| (found while verifying) selection reported success without an inspector | `selectComponent` returned `{success:true}` even when the page had no injected content script, so the popup closed and the user had no signal | the tab-message failure now returns `{success:false, error}` and the popup shows the reason | popup stays open with the reason instead of silently closing |
+
+Note: the first two fixes are in shared files (`popup/*`, `workspace/*`, `background/job-manager.js`), so they also improve the Chrome build; per the port's merge gate they stay on `feature/firefox-support` until the Chrome E2E regression is run.

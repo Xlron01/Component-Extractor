@@ -571,8 +571,15 @@
       const response = await sendMessageToTab(chromeApi, tabId, {
         action: 'toggleInspector', isActive: true, queueMode: true, tabId
       });
-      if (response && response.success === false) {
-        return { success: false, error: response.error || 'Could not activate inspector' };
+      // A tab with no injected content script (e.g. the popup page itself, or a
+      // discarded/privileged page) answers with an error or never answers —
+      // that must NOT be reported as success, or the popup closes and the user
+      // has no idea the selection never started.
+      if (response && response.__chromeError) {
+        return { success: false, error: response.__chromeError };
+      }
+      if (!response || response.success === false) {
+        return { success: false, error: (response && response.error) || 'Could not activate inspector on this page' };
       }
       return { success: true, tabId };
     };

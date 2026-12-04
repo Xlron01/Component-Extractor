@@ -1,0 +1,93 @@
+{
+  "tool": "firefox-workspace-check",
+  "browser": "Firefox 161",
+  "results": [
+    {
+      "name": "internal_uuid",
+      "status": "PASS",
+      "detail": "75582770-3cc0-48b0-8049-5a3dec903673"
+    },
+    {
+      "name": "popup_completed_state_has_select",
+      "status": "PASS",
+      "detail": {
+        "exists": true,
+        "label": "Select Component",
+        "wired": true
+      }
+    },
+    {
+      "name": "confirm_overlay_hidden",
+      "status": "PASS",
+      "detail": {
+        "overlayHidden": true,
+        "overlayDisplay": "none",
+        "toastHidden": true,
+        "toastDisplay": "none"
+      }
+    },
+    {
+      "name": "toast_hidden",
+      "status": "PASS",
+      "detail": {
+        "overlayHidden": true,
+        "overlayDisplay": "none",
+        "toastHidden": true,
+        "toastDisplay": "none"
+      }
+    },
+    {
+      "name": "confirm_dialog_opens_on_demand",
+      "status": "PASS",
+      "detail": {
+        "step": "opened",
+        "overlayVisible": true,
+        "title": "Delete all data?"
+      }
+    },
+    {
+      "name": "confirm_cancel_button_works",
+      "status": "PASS",
+      "detail": {
+        "hiddenAfterCancel": true
+      }
+    },
+    {
+      "name": "confirm_confirm_button_works",
+      "status": "PASS",
+      "detail": {
+        "hiddenAfterOk": true
+      }
+    },
+    {
+      "name": "done_select_starts_selection",
+      "status": "PASS",
+      "detail": {
+        "clicked": true
+      }
+    },
+    {
+      "name": "popup_closed_after_success",
+      "status": "PASS",
+      "detail": {
+        "stillOpen": false,
+        "hint": null
+      }
+    },
+    {
+      "name": "inspector_active_on_page",
+      "status": "PASS",
+      "detail": {
+        "cursor": true
+      }
+    },
+    {
+      "name": "completed_state_extraction_end_to_end",
+      "status": "PASS",
+      "detail": {
+        "toast": true
+      }
+    }
+  ],
+  "finished": "2026-12-04T15:09:37.217Z"
+}

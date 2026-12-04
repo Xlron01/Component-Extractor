@@ -174,7 +174,8 @@
       }
       button.disabled = false;
       button.textContent = original;
-      setText('ceHint', 'Could not start selection. Open Workspace to try again.');
+      var reason = response && response.error ? response.error : 'Could not start selection';
+      setText('ceHint', reason + '. Open Workspace to try again.');
     });
   }
 
@@ -237,6 +238,7 @@
     byId('libraryBtn').addEventListener('click', function () { openWorkspace('library'); });
     byId('idleSelectBtn').addEventListener('click', function () { startSelection(this); });
     byId('activeSelectBtn').addEventListener('click', function () { startSelection(this); });
+    byId('doneSelectBtn').addEventListener('click', function () { startSelection(this); });
 
     refresh();
   });
