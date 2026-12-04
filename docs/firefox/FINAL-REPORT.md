@@ -47,7 +47,11 @@ Mozilla Firefox **161.0** (X11; Linux x86_64) — from `session.new` capabilitie
 `node --test tests/*.test.js` → **58 pass / 0 fail** (52 accepted + 6 adapter suites). Integration: real-browser BiDi harness (`scripts/firefox-e2e.mjs`), evidence in `research/firefox-e2e/`.
 
 ## 10. Real Firefox workflow evidence
-Install → popup → selection on real pages (reactbits.dev + local http sites) → job enqueued → completed → workspace → export. See `results-smoke.json` / `results-matrix.json`.
+Install → popup → selection on real pages (reactbits.dev + local http sites) → job enqueued → completed → workspace → export. See `research/firefox-e2e/`.
+
+- **Smoke (source-matched run): 24 PASS / 1 FAIL / 0 NOT TESTED** — reactbits.dev homepage, local DOM/shadow/canvas sites all extracted; 4/4 jobs Completed; real export (19.6 KB, zero external refs).
+- **Matrix (10 flows, 5+ origins): 26 PASS / 11 FAIL** — of the 11: 10 harness observation-window records (superseded by the same run's accounting: **9 jobs, 9 Completed, unique ids, attributed**) and 1 strict ≥10 count (9 of 10 flows produced a persisted job).
+- **Armed WebGL flow (reactbits flux-lines):** arming PASS + recorder hooked at `document_start` PASS; extraction of that specific WebGL background did not complete inside the harness window — recorded as FAIL, not claimed.
 
 ## 11. Ten-operation multi-tab evidence
 Matrix mode: 10 extractions across 5+ origins (reactbits.dev homepage, category and component pages incl. armed WebGL flux-lines, plus local DOM/shadow/canvas sites), multi-tab, single Workspace. `ten_job_accounting` records unique operationIds and per-source attribution.
