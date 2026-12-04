@@ -157,32 +157,68 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       height: Math.max(1, Math.floor(r.height || 1))
     };
 
-    // captureVisibleTab has no `clip` option in MV3: capture the full visible tab,
-    // then crop with OffscreenCanvas (service workers have no DOM <canvas>).
-    chrome.tabs.captureVisibleTab(tab.windowId, { format: 'png' }, async (dataUrl) => {
-      if (chrome.runtime.lastError) {
-        sendResponse({ success: false, error: chrome.runtime.lastError.message });
-        return;
-      }
-      try {
-        const scale = Math.max(1, Number(request.scale) || 1);
-        const src = await createImageBitmap(await (await fetch(dataUrl)).blob());
-        const w = Math.max(1, Math.round(clip.width * scale));
-        const h = Math.max(1, Math.round(clip.height * scale));
-        const canvas = new OffscreenCanvas(w, h);
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(src, clip.x * scale, clip.y * scale, w, h, 0, 0, w, h);
-        const blob = await canvas.convertToBlob({ type: 'image/png' });
-        const bytes = new Uint8Array(await blob.arrayBuffer());
-        let binary = '';
-        for (let i = 0; i < bytes.length; i += 8192) {
-          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+    // captureVisibleTab captures the ACTIVE tab of the window — not the source
+    // tab. The Workspace tab auto-opens right after the enqueue and becomes the
+    // active tab, so without this the "captured frame" would be a screenshot of
+    // the extension's own Workspace UI instead of the page component (the exact
+    // user-reported bug). Activate the source tab for the duration of the
+    // capture, then restore the previously active tab.
+    const captureSourceTab = (done) => {
+      if (tab.id == null) { captureNow(() => done()); return; }
+      let restoreTabId = null;
+      const finish = () => {
+        if (restoreTabId != null && restoreTabId !== tab.id) {
+          try {
+            chrome.tabs.update(restoreTabId, { active: true }, () => void chrome.runtime.lastError);
+          } catch (_) { /* best effort restore */ }
         }
-        sendResponse({ success: true, dataUrl: 'data:image/png;base64,' + btoa(binary) });
-      } catch (err) {
-        sendResponse({ success: false, error: 'clip failed: ' + err.message });
-      }
-    });
+        done();
+      };
+      chrome.tabs.query({ windowId: tab.windowId, active: true }, (activeTabs) => {
+        const active = activeTabs && activeTabs[0];
+        if (!active || active.id === tab.id) { captureNow(() => done()); return; }
+        restoreTabId = active.id;
+        try {
+          chrome.tabs.update(tab.id, { active: true }, () => {
+            if (chrome.runtime.lastError) { captureNow(() => done()); return; }
+            captureNow(finish);
+          });
+        } catch (_) { captureNow(finish); }
+      });
+    };
+
+    function captureNow(done) {
+      // captureVisibleTab has no `clip` option in MV3: capture the full visible
+      // tab, then crop with OffscreenCanvas (service workers have no DOM canvas).
+      chrome.tabs.captureVisibleTab(tab.windowId, { format: 'png' }, async (dataUrl) => {
+        try {
+          if (chrome.runtime.lastError) {
+            sendResponse({ success: false, error: chrome.runtime.lastError.message });
+            return;
+          }
+          const scale = Math.max(1, Number(request.scale) || 1);
+          const src = await createImageBitmap(await (await fetch(dataUrl)).blob());
+          const w = Math.max(1, Math.round(clip.width * scale));
+          const h = Math.max(1, Math.round(clip.height * scale));
+          const canvas = new OffscreenCanvas(w, h);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(src, clip.x * scale, clip.y * scale, w, h, 0, 0, w, h);
+          const blob = await canvas.convertToBlob({ type: 'image/png' });
+          const bytes = new Uint8Array(await blob.arrayBuffer());
+          let binary = '';
+          for (let i = 0; i < bytes.length; i += 8192) {
+            binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+          }
+          sendResponse({ success: true, dataUrl: 'data:image/png;base64,' + btoa(binary) });
+        } catch (err) {
+          sendResponse({ success: false, error: 'clip failed: ' + err.message });
+        } finally {
+          done();
+        }
+      });
+    }
+
+    captureSourceTab(() => {});
     return true;
   }
 

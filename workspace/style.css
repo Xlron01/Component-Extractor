@@ -456,3 +456,11 @@ kbd { font-family: var(--mono); font-size: 10px; border: 1px solid var(--line); 
    loading blocks stay visible forever (Firefox + Chrome behave the same once
    any display is declared). */
 [hidden] { display: none !important; }
+
+/* ── Captured frames (trusted rasters, outside the sandbox) ─────────────────── */
+.ce-captured-frames { display: grid; gap: 10px; margin: 0 14px 14px; }
+.ce-captured-frames[hidden] { display: none !important; }
+.ce-captured-frame { border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  background: var(--panel-2); }
+.ce-captured-frame img { display: block; width: 100%; height: auto; }
+.ce-captured-frame figcaption { padding: 8px 12px; font-size: 12px; color: var(--muted); }

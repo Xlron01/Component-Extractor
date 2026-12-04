@@ -1,0 +1,108 @@
+{
+  "tool": "firefox-acceptance",
+  "runId": "FX-PREVIEW-MX9JL7GS",
+  "results": [
+    {
+      "name": "isolation-A:selection",
+      "status": "PASS",
+      "detail": {
+        "r": {
+          "success": true,
+          "tabId": 4
+        },
+        "err": null
+      }
+    },
+    {
+      "name": "isolation-A:inspector",
+      "status": "PASS"
+    },
+    {
+      "name": "isolation-A:element_identity",
+      "status": "PASS",
+      "detail": {
+        "selected": "h1.sub-category",
+        "atClickPoint": "h1.sub-category",
+        "rect": {
+          "w": 928,
+          "h": 53
+        }
+      }
+    },
+    {
+      "name": "isolation-A:new_job",
+      "status": "FAIL",
+      "detail": null
+    },
+    {
+      "name": "isolation-B:selection",
+      "status": "PASS",
+      "detail": {
+        "r": {
+          "success": true,
+          "tabId": 6
+        },
+        "err": null
+      }
+    },
+    {
+      "name": "isolation-B:inspector",
+      "status": "PASS"
+    },
+    {
+      "name": "isolation-B:element_identity",
+      "status": "PASS",
+      "detail": {
+        "selected": "div.box",
+        "atClickPoint": "p.marker",
+        "rect": {
+          "w": 368,
+          "h": 162
+        }
+      }
+    },
+    {
+      "name": "isolation-B:new_job",
+      "status": "FAIL",
+      "detail": null
+    },
+    {
+      "name": "isolation-C:selection",
+      "status": "PASS",
+      "detail": {
+        "r": {
+          "success": true,
+          "tabId": 7
+        },
+        "err": null
+      }
+    },
+    {
+      "name": "isolation-C:inspector",
+      "status": "PASS"
+    },
+    {
+      "name": "isolation-C:element_identity",
+      "status": "PASS",
+      "detail": {
+        "selected": "div.micro-slats",
+        "atClickPoint": "canvas",
+        "rect": {
+          "w": 926,
+          "h": 598
+        }
+      }
+    },
+    {
+      "name": "isolation-C:new_job",
+      "status": "FAIL",
+      "detail": null
+    },
+    {
+      "name": "isolation",
+      "status": "FAIL",
+      "detail": "one of the three operations did not complete"
+    }
+  ],
+  "finished": "2026-12-04T22:23:25.130Z"
+}

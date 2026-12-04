@@ -1,0 +1,255 @@
+{
+  "tool": "firefox-crystalized-repro",
+  "page": "https://reactbits.dev/animations/crystalized-ball",
+  "steps": [
+    {
+      "name": "install",
+      "data": {
+        "uuid": "45ac5562-3364-4357-8809-eddcba743913",
+        "artifact": "local-dist"
+      },
+      "at": "2026-12-04T22:53:28.889Z"
+    },
+    {
+      "name": "page_dom_before_click",
+      "data": {
+        "tag": "div",
+        "cls": "crystalized-ball",
+        "id": null,
+        "path": "body > main.app-container > section.category-wrapper > div.category-page.category-animations > div.page-transition-fade > div#tabs:«r5» > div#tabs:«r5»:content-preview > div.demo-container.css-137x6yh > div.crystalized-ball",
+        "rect": {
+          "x": 321,
+          "y": 255,
+          "w": 926,
+          "h": 498
+        },
+        "children": 1,
+        "canvasesInside": 1,
+        "hasWebGL": false,
+        "hasTabs": false,
+        "hasContentPreview": false,
+        "contentPreviewPath": null,
+        "contentPreviewChildren": null
+      },
+      "at": "2026-12-04T22:53:41.500Z"
+    },
+    {
+      "name": "source_tab",
+      "data": {
+        "id": 4,
+        "url": "https://reactbits.dev/animations/crystalized-ball"
+      },
+      "at": "2026-12-04T22:53:41.526Z"
+    },
+    {
+      "name": "jobs_before",
+      "data": {
+        "count": 0,
+        "ids": []
+      },
+      "at": "2026-12-04T22:53:41.539Z"
+    },
+    {
+      "name": "selection",
+      "data": {
+        "r": {
+          "success": true,
+          "tabId": 4
+        },
+        "err": null
+      },
+      "at": "2026-12-04T22:53:41.612Z"
+    },
+    {
+      "name": "inspector_active",
+      "data": true,
+      "at": "2026-12-04T22:53:42.317Z"
+    },
+    {
+      "name": "click_point",
+      "data": {
+        "x": 784,
+        "y": 504,
+        "atPoint": "canvas",
+        "stack": [
+          "canvas",
+          "div.crystalized-ball",
+          "div.demo-container",
+          "div.preview-panel"
+        ],
+        "rect": {
+          "x": 321,
+          "y": 255,
+          "w": 926,
+          "h": 498
+        }
+      },
+      "at": "2026-12-04T22:53:42.326Z"
+    },
+    {
+      "name": "source_screenshot",
+      "data": {
+        "file": "source-page.png",
+        "clickInfo": {
+          "x": 784,
+          "y": 504,
+          "atPoint": "canvas",
+          "stack": [
+            "canvas",
+            "div.crystalized-ball",
+            "div.demo-container",
+            "div.preview-panel"
+          ],
+          "rect": {
+            "x": 321,
+            "y": 255,
+            "w": 926,
+            "h": 498
+          }
+        }
+      },
+      "at": "2026-12-04T22:53:46.137Z"
+    },
+    {
+      "name": "extension_messages_seen",
+      "data": [
+        {
+          "action": "suidJobEnqueue",
+          "from": "https://reactbits.dev/animations/crystalized-ball"
+        },
+        {
+          "action": "suidJobUpdated",
+          "from": "moz-extension://45ac5562-3364-4357-8809-eddcba743913/_generated_background_page."
+        },
+        {
+          "action": "suidJobUpdated",
+          "from": "moz-extension://45ac5562-3364-4357-8809-eddcba743913/_generated_background_page."
+        },
+        {
+          "action": "suidOpenWorkspace",
+          "from": "https://reactbits.dev/animations/crystalized-ball"
+        },
+        {
+          "action": "suidJobProgress",
+          "from": "https://reactbits.dev/animations/crystalized-ball"
+        },
+        {
+          "action": "suidJobUpdated",
+          "from": "moz-extension://45ac5562-3364-4357-8809-eddcba743913/_generated_background_page."
+        },
+        {
+          "action": "suidJobsList",
+          "from": "moz-extension://45ac5562-3364-4357-8809-eddcba743913/workspace/index.html"
+        },
+        {
+          "action": "captureCanvas",
+          "from": "https://reactbits.dev/animations/crystalized-ball"
+        },
+        {
+          "action": "suidJobResult",
+          "from": "https://reactbits.dev/animations/crystalized-ball"
+        },
+        {
+          "action": "suidJobUpdated",
+          "from": "moz-extension://45ac5562-3364-4357-8809-eddcba743913/_generated_background_page."
+        },
+        {
+          "action": "suidJobsList",
+          "from": "moz-extension://45ac5562-3364-4357-8809-eddcba743913/workspace/index.html"
+        }
+      ],
+      "at": "2026-12-04T22:53:48.149Z"
+    },
+    {
+      "name": "new_operation_id",
+      "data": {
+        "jobId": "op-e9e93b83-2f28-4d8f-a2da-bbad2155dfab",
+        "isNew": true
+      },
+      "at": "2026-12-04T22:53:50.693Z"
+    },
+    {
+      "name": "job_terminal_status",
+      "data": {
+        "jobId": "op-e9e93b83-2f28-4d8f-a2da-bbad2155dfab",
+        "status": "Completed"
+      },
+      "at": "2026-12-04T22:53:53.229Z"
+    },
+    {
+      "name": "stored_job",
+      "data": {
+        "error": "bidi timeout: script.evaluate"
+      },
+      "at": "2026-12-04T22:54:53.230Z"
+    },
+    {
+      "name": "workspace_preview",
+      "data": {
+        "jobOperationId": "op-e9e93b83-2f28-4d8f-a2da-bbad2155dfab",
+        "jobStatus": "Completed",
+        "srcdocLength": 419661,
+        "srcdocSha": "set",
+        "matchesHtmlLength": true,
+        "heading": "div.crystalized-ball",
+        "previewRect": {
+          "w": 445,
+          "h": 380
+        }
+      },
+      "at": "2026-12-04T22:54:59.446Z"
+    },
+    {
+      "name": "preview_rect",
+      "data": {
+        "x": 361,
+        "y": 263,
+        "w": 445,
+        "h": 380
+      },
+      "at": "2026-12-04T22:54:59.609Z"
+    },
+    {
+      "name": "workspace_captured_frames",
+      "data": "PASS",
+      "at": "2026-12-04T22:54:59.612Z"
+    },
+    {
+      "name": "workspace_frame_screenshot",
+      "data": {
+        "file": "workspace-with-frame.png"
+      },
+      "at": "2026-12-04T22:54:59.756Z"
+    },
+    {
+      "name": "downloads",
+      "data": [
+        {
+          "f": "div-crystalized-ball-ope9e93b.html",
+          "bytes": 419669
+        }
+      ],
+      "at": "2026-12-04T22:55:04.769Z"
+    },
+    {
+      "name": "downloaded_file_opened",
+      "data": {
+        "children": 1,
+        "firstTag": "div.crystalized-ball",
+        "imgNatural": {
+          "w": 926,
+          "h": 498
+        },
+        "bodyBg": "rgba(0, 0, 0, 0)"
+      },
+      "at": "2026-12-04T22:55:10.796Z"
+    },
+    {
+      "name": "downloaded_screenshot",
+      "data": {
+        "file": "downloaded-view.png"
+      },
+      "at": "2026-12-04T22:55:10.903Z"
+    }
+  ]
+}

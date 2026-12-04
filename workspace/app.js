@@ -189,6 +189,59 @@
     return '';
   }
 
+
+  // Captured frames produced by the extension's own capture path are marked in
+  // the artifact (data-suid-canvas-freeze / data-suid-static-fallback). Firefox
+  // cannot render data:/blob: images inside the opaque-origin preview sandbox,
+  // so the workspace shows those frames itself as plain <img> elements — an
+  // image cannot execute anything, and only known-raster MIME types within a
+  // bounded size are accepted (never SVG, never the sandboxed HTML).
+  var CAPTURED_FRAME_MIME = /^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=\s]+$/i;
+  var CAPTURED_FRAME_MAX = 6 * 1024 * 1024;
+  function capturedFrames(html) {
+    if (!html || typeof html !== 'string') return [];
+    try {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var imgs = doc.querySelectorAll('img[data-suid-canvas-freeze], img[data-suid-static-fallback]');
+      var out = [];
+      for (var i = 0; i < imgs.length && out.length < 4; i++) {
+        var src = imgs[i].getAttribute('src') || '';
+        if (!CAPTURED_FRAME_MIME.test(src)) continue;
+        if (src.length > CAPTURED_FRAME_MAX) continue;
+        var alt = imgs[i].getAttribute('alt') || '';
+        out.push({
+          src: src,
+          label: imgs[i].hasAttribute('data-suid-static-fallback')
+            ? 'Captured frame (static)' : 'Canvas capture (static)',
+          dimensions: alt || null
+        });
+      }
+      return out;
+    } catch (err) { return []; }
+  }
+
+  function renderCapturedFrames(html) {
+    var box = byId('capturedFrames');
+    if (!box) return;
+    box.textContent = '';
+    var frames = capturedFrames(html);
+    if (!frames.length) { box.hidden = true; return; }
+    frames.forEach(function (frame) {
+      var fig = document.createElement('figure');
+      fig.className = 'ce-captured-frame';
+      var img = document.createElement('img');
+      img.src = frame.src;
+      img.alt = frame.label;
+      var cap = document.createElement('figcaption');
+      cap.textContent = frame.label +
+        (frame.dimensions ? ' — ' + frame.dimensions : '');
+      fig.appendChild(img);
+      fig.appendChild(cap);
+      box.appendChild(fig);
+    });
+    box.hidden = false;
+  }
+
   function getThumbnail(job) {
     var result = getResult(job);
     var evidence = (job && job.evidence) || {};
@@ -712,6 +765,7 @@
     var frame = byId('previewFrame');
     frame.srcdoc = html || '<!doctype html><html><body style="font-family:sans-serif;color:#64748b;padding:24px">No preview is available yet.</body></html>';
     var hasDataImage = /<img[^>]+src=["']data:image/i.test(html) || /url\(data:image/i.test(html);
+    renderCapturedFrames(html);
     byId('previewNotice').textContent = hasDataImage
       ? 'This component contains a captured frame. Firefox cannot display embedded images inside the isolated preview — download it (Open in new tab) to view the frame; Chrome renders it here.'
       : (urls.length

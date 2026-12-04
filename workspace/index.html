@@ -120,6 +120,10 @@
                 </div>
                 <!-- Isolated preview: scripts allowed, same-origin access not allowed. -->
                 <iframe id="previewFrame" class="ce-preview" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Isolated preview of the extracted component"></iframe>
+                <!-- Captured frames (extension-produced rasters) shown outside the
+                     sandbox: Firefox cannot render data:/blob: images inside an
+                     opaque-origin sandbox, and an <img> cannot execute anything. -->
+                <div id="capturedFrames" class="ce-captured-frames" hidden></div>
                 <p id="previewNotice" class="ce-notice">The preview runs in an isolated frame.</p>
               </section>
 

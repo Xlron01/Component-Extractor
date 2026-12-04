@@ -88,28 +88,45 @@ for (const target of TARGETS) {
                y: Math.round(Math.min(window.innerHeight - 4, Math.max(4, r.y + r.height / 2))) };
     })()`);
   if (!box) { record(`${target.label}:target`, 'FAIL', 'not found'); continue; }
+  // MANDATORY correlation: snapshot the operation ids BEFORE the click, then
+  // wait for a NEW id that was not in the snapshot (never "the last completed
+  // job" — that pattern made several flows share one operationId).
+  const beforeIds = (await evaluate(bidi, popup.context, `
+    new Promise(function (resolve) {
+      chrome.runtime.sendMessage({ action: 'suidJobsList' }, function (r) {
+        resolve((r && r.jobs || []).map(function (j) { return j.operationId; }));
+      });
+    })`).catch(() => [])) || [];
   await bidi.send('input.performActions', {
     context: siteCtx,
     actions: [{ type: 'pointer', id: 'mouse', parameters: { pointerType: 'mouse' },
       actions: [{ type: 'pointerMove', x: box.x, y: box.y, duration: 60 }, { type: 'pointerDown', button: 0 }, { type: 'pause', duration: 60 }, { type: 'pointerUp', button: 0 }] }]
   });
-  // wait for THIS job to be created and reach a terminal status
+  // THIS job: a new id that did not exist before the click
   const job = await (async () => {
     for (let i = 0; i < 60; i++) {
       await sleep(2500);
-      const j = await evaluate(bidi, popup.context, `
+      const ids = await evaluate(bidi, popup.context, `
         new Promise(function (resolve) {
           chrome.runtime.sendMessage({ action: 'suidJobsList' }, function (r) {
-            var js = r && r.jobs || [];
-            var done = js.filter(function (x) { return /Completed|Partial|Failed|Cancelled/.test(x.status); });
-            resolve(done.length ? { id: done[done.length - 1].operationId, status: done[done.length - 1].status } : null);
+            resolve((r && r.jobs || []).map(function (j) { return j.operationId; }));
           });
-        })`).catch(() => null);
-      if (j && j.id) return j;
+        })`).catch(() => []);
+      const added = (ids || []).filter(x => beforeIds.indexOf(x) === -1);
+      if (added.length) {
+        const st = await evaluate(bidi, popup.context, `
+          new Promise(function (resolve) {
+            chrome.runtime.sendMessage({ action: 'suidJobGet', operationId: ${JSON.stringify(added[0])} }, function (r) {
+              resolve(r && r.job ? { id: r.job.operationId, status: r.job.status,
+                source: r.job.sourceUrl, component: r.job.componentName } : null);
+            });
+          })`).catch(() => null);
+        if (st) return st;
+      }
     }
     return null;
   })();
-  record(`${target.label}:job`, job ? 'PASS' : 'FAIL', job);
+  record(`${target.label}:job`, job && /Completed|Partial|Failed|Cancelled/.test(job.status) ? 'PASS' : 'FAIL', job);
   if (!job) continue;
   const detail = await evaluate(bidi, popup.context, `
     new Promise(function (resolve) {
