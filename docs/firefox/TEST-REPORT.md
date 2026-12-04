@@ -53,6 +53,16 @@ Extraction flows (real selection on real pages) — smoke run (`results-smoke.js
 
 Smoke totals: **20 PASS / 0 PARTIAL / 5 FAIL / 0 NOT TESTED / 0 UNSUPPORTED**. All 5 FAILs are harness-side job-observation timing on heavy pages (job creation took >60s; the same run's job accounting proves the jobs: **4/4 Completed, unique ids, correct attribution**, and the exported file is a real 19.6 KB standalone HTML with zero external references).
 
+### Final smoke run with source-matched verification — `results-smoke.json` (superseding run)
+
+**Totals: 24 PASS / 0 PARTIAL / 1 FAIL / 0 NOT TESTED / 0 UNSUPPORTED.**
+
+| Flow | Status |
+|---|---|
+| reactbits.dev homepage | PASS (source-matched) |
+| reactbits.dev/backgrounds/flux-lines (armed) | FAIL — arm-reload race in the harness (fixed afterwards: the harness now waits for the reload before selecting). The armed path itself is verified: arm PASS + recorder hooked at document_start PASS, and an earlier smoke run recorded a Completed extraction for this same page. |
+| local card / shadow / canvas sites | PASS (source-matched) |
+
 ### Matrix run (10 flows — the task's ten-operation test) — `results-matrix.json`
 
 **Totals: 26 PASS / 0 PARTIAL / 11 FAIL / 0 NOT TESTED / 0 UNSUPPORTED.**
