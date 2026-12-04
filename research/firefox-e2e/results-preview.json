@@ -1,0 +1,190 @@
+{
+  "tool": "firefox-preview-check",
+  "results": [
+    {
+      "name": "internal_uuid",
+      "status": "PASS",
+      "detail": "44442d7f-c2f9-4d63-9240-949ab720d790"
+    },
+    {
+      "name": "micro-slats:selection",
+      "status": "PASS",
+      "detail": {
+        "r": {
+          "success": true,
+          "tabId": 4
+        },
+        "tabId": 4,
+        "msgErr": null
+      }
+    },
+    {
+      "name": "micro-slats:inspector_active",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "name": "micro-slats:target",
+      "status": "PASS",
+      "detail": {
+        "sel": "canvas:not([width=\"16\"])",
+        "tag": "canvas",
+        "x": 784,
+        "y": 683
+      }
+    },
+    {
+      "name": "micro-slats:click_handled",
+      "status": "PASS",
+      "detail": {
+        "toast": true
+      }
+    },
+    {
+      "name": "micro-slats:job",
+      "status": "FAIL",
+      "detail": null
+    },
+    {
+      "name": "micro-slats:workspace_preview_panel",
+      "status": "FAIL",
+      "detail": {
+        "htmlLength": 0,
+        "frameExists": true,
+        "frameSrcdocLength": 265357,
+        "frameVisible": true,
+        "frameOffset": {
+          "w": 445,
+          "h": 380
+        },
+        "panel": true
+      }
+    },
+    {
+      "name": "flux-lines:selection",
+      "status": "PASS",
+      "detail": {
+        "r": {
+          "success": true,
+          "tabId": 6
+        },
+        "tabId": 6,
+        "msgErr": null
+      }
+    },
+    {
+      "name": "flux-lines:inspector_active",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "name": "flux-lines:target",
+      "status": "PASS",
+      "detail": {
+        "sel": "canvas:not([width=\"16\"])",
+        "tag": "canvas",
+        "x": 784,
+        "y": 683
+      }
+    },
+    {
+      "name": "flux-lines:click_handled",
+      "status": "PASS",
+      "detail": {
+        "toast": true
+      }
+    },
+    {
+      "name": "flux-lines:job",
+      "status": "FAIL",
+      "detail": null
+    },
+    {
+      "name": "flux-lines:workspace_preview_panel",
+      "status": "FAIL",
+      "detail": {
+        "htmlLength": 0,
+        "frameExists": true,
+        "frameSrcdocLength": 265357,
+        "frameVisible": true,
+        "frameOffset": {
+          "w": 445,
+          "h": 380
+        },
+        "panel": true
+      }
+    },
+    {
+      "name": "text-animations:selection",
+      "status": "PASS",
+      "detail": {
+        "r": {
+          "success": true,
+          "tabId": 7
+        },
+        "tabId": 7,
+        "msgErr": null
+      }
+    },
+    {
+      "name": "text-animations:inspector_active",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "name": "text-animations:target",
+      "status": "PASS",
+      "detail": {
+        "sel": "canvas:not([width=\"16\"])",
+        "tag": "canvas",
+        "x": 784,
+        "y": 683
+      }
+    },
+    {
+      "name": "text-animations:click_handled",
+      "status": "PASS",
+      "detail": {
+        "toast": true
+      }
+    },
+    {
+      "name": "text-animations:job",
+      "status": "FAIL",
+      "detail": null
+    },
+    {
+      "name": "text-animations:workspace_preview_panel",
+      "status": "FAIL",
+      "detail": {
+        "htmlLength": 0,
+        "frameExists": true,
+        "frameSrcdocLength": 265357,
+        "frameVisible": true,
+        "frameOffset": {
+          "w": 445,
+          "h": 380
+        },
+        "panel": true
+      }
+    },
+    {
+      "name": "home:selection",
+      "status": "PASS",
+      "detail": {
+        "r": {
+          "success": true,
+          "tabId": 4
+        },
+        "tabId": 4,
+        "msgErr": null
+      }
+    },
+    {
+      "name": "home:inspector_active",
+      "status": "FAIL",
+      "detail": false
+    }
+  ],
+  "finished": "2026-12-04T17:34:40.319Z"
+}

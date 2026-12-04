@@ -25,16 +25,36 @@ function deactivateInspector() {
 document.addEventListener('__suid_deactivate__', deactivateInspector);
 
 // ── Queue-backed extraction helpers ───────────────────────────────────────────
-function postToBackground(message) {
+// Firefox suspends the non-persistent background after a short idle window; a
+// message sent while it is down fails with "Receiving end does not exist" and
+// the restarted page answers the retry. Chrome answers the first attempt, so
+// the retry is inert there. Losing the enqueue here would silently drop the
+// whole extraction (the queue toast would lie), so retrying matters.
+function postToBackground(message, attempt) {
   return new Promise(resolve => {
+    const retry = err => {
+      const msg = String(err && err.message || err || '');
+      if ((attempt || 1) < 3 && /receiving end does not exist/i.test(msg)) {
+        setTimeout(() => postToBackground(message, (attempt || 1) + 1).then(resolve), 700);
+        return true;
+      }
+      return false;
+    };
     try {
-      const maybe = chrome.runtime.sendMessage(message, response =>
-        resolve(response || { success: true }));
+      const maybe = chrome.runtime.sendMessage(message, response => {
+        const lastErr = chrome.runtime && chrome.runtime.lastError;
+        if (lastErr) {
+          if (retry(lastErr.message)) return;
+          resolve({ success: false, error: lastErr.message });
+          return;
+        }
+        resolve(response || { success: true });
+      });
       if (maybe && typeof maybe.then === 'function') {
         maybe.then(response => resolve(response || { success: true }))
-          .catch(() => resolve({ success: false }));
+          .catch(err => { if (!retry(err)) resolve({ success: false }); });
       }
-    } catch (_) { resolve({ success: false }); }
+    } catch (err) { if (!retry(err)) resolve({ success: false }); }
   });
 }
 
@@ -254,8 +274,16 @@ function handleClick(e) {
       componentName: describeComponent(target),
       componentIdentity: componentIdentity(target),
       targetId
-    }).then(() => postToBackground({ action: 'suidOpenWorkspace' }));
-    showToast('⏳ Extraction queued…');
+    }).then(async response => {
+      if (response && response.success === false) {
+        // The extraction really did not queue: say so instead of lying.
+        showToast('Could not queue the extraction: ' +
+          (response.error || 'unknown error') + '. Try selecting again.', true);
+        return;
+      }
+      await postToBackground({ action: 'suidOpenWorkspace' });
+      showToast('⏳ Extraction queued…');
+    });
     return;
   }
 

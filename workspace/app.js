@@ -711,9 +711,12 @@
 
     var frame = byId('previewFrame');
     frame.srcdoc = html || '<!doctype html><html><body style="font-family:sans-serif;color:#64748b;padding:24px">No preview is available yet.</body></html>';
-    byId('previewNotice').textContent = urls.length
-      ? 'This preview loads files from external addresses. It may need an internet connection to look right.'
-      : 'The preview runs in an isolated frame. Scripts in it cannot reach this page.';
+    var hasDataImage = /<img[^>]+src=["']data:image/i.test(html) || /url\(data:image/i.test(html);
+    byId('previewNotice').textContent = hasDataImage
+      ? 'This component contains a captured frame. Firefox cannot display embedded images inside the isolated preview — download it (Open in new tab) to view the frame; Chrome renders it here.'
+      : (urls.length
+        ? 'This preview loads files from external addresses. It may need an internet connection to look right.'
+        : 'The preview runs in an isolated frame. Scripts in it cannot reach this page.');
 
     byId('exportCurrentBtn').disabled = !isEligible(job);
     var selectedEligible = Object.keys(state.selectedIds).filter(function (id) {
@@ -1124,20 +1127,15 @@
     });
     byId('previewOpenBtn').addEventListener('click', function () {
       if (!state.currentJob) return;
-      var html = getHtml(state.currentJob);
+      var job = state.currentJob;
+      var html = getHtml(job);
       if (!html) { toast('There is no HTML to open yet.', true); return; }
-      revokePreviewUrl();
-      state.previewUrl = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
-      var opened = window.open(state.previewUrl, '_blank', 'noopener');
-      if (!opened) {
-        var anchor = document.createElement('a');
-        anchor.href = state.previewUrl;
-        anchor.target = '_blank';
-        anchor.rel = 'noopener';
-        document.body.appendChild(anchor);
-        anchor.click();
-        anchor.remove();
-      }
+      // A blob URL opened in a tab inherits the EXTENSION origin, which would
+      // give untrusted extracted content access to extension APIs. Download
+      // instead: the file opens with its own origin and the embedded frames
+      // (data: URLs) render — Firefox cannot display them inside the sandbox.
+      downloadHtml(html, nameOf(job), job.operationId);
+      toast('Downloaded. Open the file to view the full component.');
     });
 
     byId('exportCurrentBtn').addEventListener('click', exportCurrent);

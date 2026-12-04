@@ -1,0 +1,186 @@
+{
+  "tool": "firefox-reactbits-verify",
+  "browser": "Firefox 161",
+  "results": [
+    {
+      "name": "webgl-background:selection",
+      "status": "PASS",
+      "detail": {
+        "r": {
+          "success": true,
+          "tabId": 4
+        },
+        "err": null
+      }
+    },
+    {
+      "name": "webgl-background:inspector",
+      "status": "PASS"
+    },
+    {
+      "name": "webgl-background:job",
+      "status": "PASS",
+      "detail": {
+        "id": "op-9512dd48-ea0b-464d-9958-def47e49e3a8",
+        "status": "Completed"
+      }
+    },
+    {
+      "name": "webgl-background:result_html",
+      "status": "PASS",
+      "detail": {
+        "htmlLength": 115631,
+        "hasDataImage": true
+      }
+    },
+    {
+      "name": "webgl-background:workspace_preview",
+      "status": "PASS",
+      "detail": {
+        "srcdoc": 115631,
+        "w": 445,
+        "h": 380,
+        "notice": "This component contains a captured frame. Firefox cannot display embedded images inside the isolated preview — download it (Open in new tab) to view the frame; Chrome renders it here."
+      }
+    },
+    {
+      "name": "webgl-background-2:selection",
+      "status": "PASS",
+      "detail": {
+        "r": {
+          "success": true,
+          "tabId": 7
+        },
+        "err": null
+      }
+    },
+    {
+      "name": "webgl-background-2:inspector",
+      "status": "PASS"
+    },
+    {
+      "name": "webgl-background-2:job",
+      "status": "PASS",
+      "detail": {
+        "id": "op-9512dd48-ea0b-464d-9958-def47e49e3a8",
+        "status": "Completed"
+      }
+    },
+    {
+      "name": "webgl-background-2:result_html",
+      "status": "PASS",
+      "detail": {
+        "htmlLength": 115631,
+        "hasDataImage": true
+      }
+    },
+    {
+      "name": "webgl-background-2:workspace_preview",
+      "status": "PASS",
+      "detail": {
+        "srcdoc": 115631,
+        "w": 445,
+        "h": 380,
+        "notice": "This component contains a captured frame. Firefox cannot display embedded images inside the isolated preview — download it (Open in new tab) to view the frame; Chrome renders it here."
+      }
+    },
+    {
+      "name": "animation-cards:selection",
+      "status": "PASS",
+      "detail": {
+        "r": {
+          "success": true,
+          "tabId": 9
+        },
+        "err": null
+      }
+    },
+    {
+      "name": "animation-cards:inspector",
+      "status": "PASS"
+    },
+    {
+      "name": "animation-cards:job",
+      "status": "PASS",
+      "detail": {
+        "id": "op-9512dd48-ea0b-464d-9958-def47e49e3a8",
+        "status": "Completed"
+      }
+    },
+    {
+      "name": "animation-cards:result_html",
+      "status": "PASS",
+      "detail": {
+        "htmlLength": 115631,
+        "hasDataImage": true
+      }
+    },
+    {
+      "name": "animation-cards:workspace_preview",
+      "status": "PASS",
+      "detail": {
+        "srcdoc": 115631,
+        "w": 445,
+        "h": 380,
+        "notice": "This component contains a captured frame. Firefox cannot display embedded images inside the isolated preview — download it (Open in new tab) to view the frame; Chrome renders it here."
+      }
+    },
+    {
+      "name": "text-animations:selection",
+      "status": "PASS",
+      "detail": {
+        "r": {
+          "success": true,
+          "tabId": 11
+        },
+        "err": null
+      }
+    },
+    {
+      "name": "text-animations:inspector",
+      "status": "PASS"
+    },
+    {
+      "name": "text-animations:job",
+      "status": "PASS",
+      "detail": {
+        "id": "op-9512dd48-ea0b-464d-9958-def47e49e3a8",
+        "status": "Completed"
+      }
+    },
+    {
+      "name": "text-animations:result_html",
+      "status": "PASS",
+      "detail": {
+        "htmlLength": 115631,
+        "hasDataImage": true
+      }
+    },
+    {
+      "name": "text-animations:workspace_preview",
+      "status": "PASS",
+      "detail": {
+        "srcdoc": 115631,
+        "w": 445,
+        "h": 380,
+        "notice": "This component contains a captured frame. Firefox cannot display embedded images inside the isolated preview — download it (Open in new tab) to view the frame; Chrome renders it here."
+      }
+    },
+    {
+      "name": "home-hero-text:selection",
+      "status": "PASS",
+      "detail": {
+        "r": {
+          "success": true,
+          "tabId": 4
+        },
+        "err": null
+      }
+    },
+    {
+      "name": "home-hero-text:inspector",
+      "status": "FAIL"
+    }
+  ],
+  "finished": "2026-12-04T18:23:09.918Z"
+}

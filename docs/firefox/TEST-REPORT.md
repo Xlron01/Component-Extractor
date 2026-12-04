@@ -129,3 +129,19 @@ Harness: `scripts/firefox-workspace-check.mjs`, evidence `research/firefox-e2e/r
 | (found while verifying) selection reported success without an inspector | `selectComponent` returned `{success:true}` even when the page had no injected content script, so the popup closed and the user had no signal | the tab-message failure now returns `{success:false, error}` and the popup shows the reason | popup stays open with the reason instead of silently closing |
 
 Note: the first two fixes are in shared files (`popup/*`, `workspace/*`, `background/job-manager.js`), so they also improve the Chrome build; per the port's merge gate they stay on `feature/firefox-support` until the Chrome E2E regression is run.
+
+## User-reported bug 3: "the workspace shows no preview" (reactbits.dev WebGL backgrounds)
+
+Investigated on real Firefox 161 with the real site (`scripts/firefox-reactbits-verify.mjs`, `scripts/firefox-download-view.mjs`, `scripts/firefox-sandbox-visual.mjs`; evidence `research/firefox-e2e/results-reactbits-verify.json`, `downloaded-view.png`).
+
+**It is a preview-rendering limitation, not an extraction failure.** Proven:
+
+1. Extraction on reactbits.dev works: **21 PASS / 1 FAIL** across element types (WebGL canvases on `/backgrounds/micro-slats` and `/backgrounds/flux-lines`, animation cards, text-animation cards). Jobs reach `Completed` with full standalone HTML (115–118 KB each) containing the captured frame as a `data:image/png` (`imgNatural` 926×598 when rendered).
+2. The workspace preview frame receives that HTML (`srcdoc` 115–118 KB, frame 445×380) — but **pixel analysis of the preview region shows only 5 distinct color buckets (uniform dark)**: the captured image never paints.
+3. Root cause (isolated by `firefox-sandbox-visual.mjs`): **Firefox blocks every image subresource inside a sandboxed (`allow-scripts`, opaque-origin) iframe** — `data:` URLs, parent-created `blob:` URLs, in-frame `blob:` URLs, CSS `background-image: url(data:)`, and in-frame `createImageBitmap` all render nothing, while CSS/HTML renders normally. Chrome renders the same data: images inside the sandbox.
+4. The downloaded file DOES render the captured frame (pixel analysis of the opened file: 26 distinct color buckets, image present at natural size) — so the extraction, the embedded frame and the export are all correct.
+
+**Fixes shipped (this build):**
+- The preview now shows an explicit notice when the component contains a captured frame ("Firefox cannot display embedded images inside the isolated preview — download it to view") instead of a silent empty box.
+- **Security fix found along the way:** "Open in new tab" used `window.open(blobUrl)` — a blob tab inherits the EXTENSION origin, which would have given untrusted extracted content access to extension APIs. It is now a download ("Download to view"); the file opens with its own origin and the embedded frame renders.
+- Content-script enqueue retries the lost-message case when the Firefox event page is suspended, and a failed enqueue now reports the reason instead of the old lying "Extraction queued…" toast.
