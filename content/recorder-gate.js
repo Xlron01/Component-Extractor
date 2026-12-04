@@ -27,9 +27,9 @@
   function readFlag() {
     return new Promise(function (resolve) {
       try {
-        chrome.storage.local.get({ pointerCalibrationPending: false }, function (result) {
+        chrome.storage.local.get({ webglRecorderArmed: false }, function (result) {
           const ok = !(chrome.runtime && chrome.runtime.lastError);
-          resolve(ok ? !!(result && result.pointerCalibrationPending) : false);
+          resolve(ok ? !!(result && result.webglRecorderArmed) : false);
         });
       } catch (err) { resolve(false); }
     });
@@ -37,5 +37,5 @@
 
   // Default disarmed until proven armed: never fabricate a recording.
   setGate('off');
-  readFlag().then(setGate);
+  readFlag().then(function (armed) { setGate(armed ? 'on' : 'off'); });
 })();

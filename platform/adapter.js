@@ -233,7 +233,12 @@
       const o = options_ || {};
       const calibratePointer = !!o.calibratePointer;
       const tabId = o.tabId;
-      const chain = api.storage.local.set({ pointerCalibrationPending: calibratePointer });
+      // pointerCalibrationPending keeps its accepted meaning: "the next selection
+      // should calibrate the pointer". The separate webglRecorderArmed key is the
+      // registration flag the Firefox static-gate reads (inert on Chrome: nothing
+      // reads it there, because Chrome registers the recorder dynamically).
+      const chain = api.storage.local.set({ pointerCalibrationPending: calibratePointer })
+        .then(function () { return api.storage.local.set({ webglRecorderArmed: true }); });
       if (isFirefox || !api.capabilities.dynamicContentScripts) {
         // Static registration already present in the Firefox manifest; the
         // recorder gate reads the flag on the next load. Reload still needed.

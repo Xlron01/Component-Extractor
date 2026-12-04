@@ -1,0 +1,5 @@
+node_modules/
+dist/
+research/firefox-e2e/harness-profile/
+research/firefox-e2e/tmp-profile/
+research/firefox-e2e/biDi-profile/
