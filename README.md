@@ -10,7 +10,7 @@
   [![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](https://github.com/Xlron01/Component-Extractor/releases)
   [![Manifest V3](https://img.shields.io/badge/manifest-V3-green.svg)](manifest.json)
   [![CI](https://github.com/Xlron01/Component-Extractor/actions/workflows/ci.yml/badge.svg)](https://github.com/Xlron01/Component-Extractor/actions/workflows/ci.yml)
-  [![Platform](https://img.shields.io/badge/platform-Chrome%20%2F%20Chromium-lightgrey.svg)](docs/INSTALLATION.md)
+  [![Platform](https://img.shields.io/badge/platform-Chrome%20%7C%20Firefox-lightgrey.svg)](docs/INSTALLATION.md)
   [![Privacy](https://img.shields.io/badge/data-100%25%20local-brightgreen.svg)](docs/PRIVACY.md)
 
   [Installation](#-installation) · [Quick Start](#-quick-start) · [How It Works](#-how-it-works) · [Documentation](#-documentation) · [Case Study](CASE_STUDY.md)
@@ -215,6 +215,22 @@ Issues and pull requests are welcome. Before submitting a PR, please:
 1. Run `node --test tests/*.test.js` and make sure everything passes.
 2. Keep extraction behavior honest — never present a static frame as verified motion, or generic replay as recovered interaction.
 3. Record test results as PASS, PARTIAL, FAIL, NOT TESTED or UNSUPPORTED; preserve failures and document reruns.
+
+---
+
+## 🌐 Chrome & Firefox
+
+| | Chrome | Firefox |
+|---|---|---|
+| Version | 1.1.0 | 1.1.0 |
+| Download | [GitHub Release `v1.1.0`](https://github.com/Xlron01/Component-Extractor/releases/tag/v1.1.0) | [GitHub Release `firefox-v1.1.0`](https://github.com/Xlron01/Component-Extractor/releases/tag/firefox-v1.1.0) |
+| Install | [docs/INSTALLATION.md](docs/INSTALLATION.md) | [docs/firefox/INSTALLATION.md](docs/firefox/INSTALLATION.md) |
+| Min browser | Chrome MV3 | Firefox 140+ (verified on 161.0) |
+| Extraction engine, Job Manager, Workspace, Library, Export | ✅ | ✅ |
+| Browser Observability (CDP) | ✅ | ❌ unsupported — reported honestly, not shipped |
+| `file://` page targets | toggle | ❌ match-pattern limitation |
+
+Capability-by-capability evidence: [docs/firefox/COMPATIBILITY-AUDIT.md](docs/firefox/COMPATIBILITY-AUDIT.md) · [docs/firefox/TEST-REPORT.md](docs/firefox/TEST-REPORT.md) · [docs/firefox/KNOWN-LIMITATIONS.md](docs/firefox/KNOWN-LIMITATIONS.md)
 
 ---
 
