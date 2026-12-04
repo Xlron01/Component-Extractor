@@ -21,13 +21,19 @@ Firefox 140+ (verified on 161.0 Release):
 - `web-ext lint`: 0 errors, 0 notices, 8 warnings (innerHTML, identical to Chrome 1.1.0).
 - Unit tests: 58/58.
 
+### Post-release fixes included in this build
+- The Workspace confirm dialog no longer renders permanently ("Are you sure?" with dead buttons) — the `hidden` attribute now wins over CSS `display`.
+- The popup's Completed state has a **Select Component** button again.
+- A selection that cannot start now reports the reason instead of silently closing the popup.
+All verified on real Firefox 161.0: `scripts/firefox-workspace-check.mjs` — 11 PASS / 0 FAIL.
+
 ### Known limitations
 ESR not tested; real toolbar click not tested (the popup was driven as a page — the same precedent as the Chrome 1.1.0 E2E limits); one armed WebGL-background extraction did not complete inside the harness window (arming + recorder hooks verified). Full matrix: `docs/firefox/TEST-REPORT.md`, `docs/firefox/KNOWN-LIMITATIONS.md`.
 
 ### Artifact integrity
-- Source commit: see `BUILD-INFO.txt` inside the package (afb2ebf7fbf5d7608d8f7701d2127192bb347117) — tag `firefox-v1.1.0`.
+- Source commit: see `BUILD-INFO.txt` inside the package (596a1ec) — tag `firefox-v1.1.0`.
 - Shipped code (manifest, background, content, popup, workspace, platform) is unchanged since the verified test build; only documentation and the test harness changed afterwards, and neither is part of the package.
-- SHA-256: `f0b52a8abb76606169d3b4d5a17fc4781abfd850a1c4ba5882f20500327bc9f4`
+- SHA-256: `f8cd0584f89c656b4b15deee7de0cdf65f1e43170559b81853f158a4cdc2283f`
 - Reproducible build: `npm run build:firefox` (deterministic — identical hash from the same commit).
 
 **Merge status:** this Firefox support lives on `feature/firefox-support`; merging to `main` is intentionally deferred until the Chrome E2E regression is run on a Chrome-capable machine (task gate). `v1.1.0` and the published Chrome artifact are unchanged.
