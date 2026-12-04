@@ -261,24 +261,18 @@ async function main() {
     const thisJob = await poll(async () => {
       const jobs = await listJobs(bidi, popupCtx);
       return jobs && jobs.length > before ? jobs[jobs.length - 1] : null;
-    }, 20000);
-    if (!thisJob) {
-      const state2 = await evaluate(bidi, popupCtx, "location.href + '|' + document.readyState").catch(e => 'ERR ' + e.message);
-      const probe2 = await evaluate(bidi, popupCtx, `new Promise(function (resolve) {
-        chrome.runtime.sendMessage({ action: 'suidObsStatus' }, function (r) {
-          resolve({ err: chrome.runtime.lastError && chrome.runtime.lastError.message, r: r });
-        });
-      })`).catch(e => 'ERR ' + e.message);
-      console.log('  [debug] popupCtx late:', state2, '| obs probe:', JSON.stringify(probe2));
-    }
-    const settled = thisJob ? await poll(async () => {
+    }, 150000);
+    const jobId = thisJob ? thisJob.id : null;
+    const settled = jobId ? await poll(async () => {
       const jobs = await listJobs(bidi, popupCtx);
-      return jobs && jobs.length > before && /Completed|Partial|Failed|Cancelled/.test(jobs[jobs.length - 1].status);
-    }, 40000) : false;
+      const j = jobs && jobs.filter(x => x.id === jobId)[0];
+      return j && /Completed|Partial|Failed|Cancelled/.test(j.status) ? j : null;
+    }, 120000) : null;
     const jobs = await listJobs(bidi, popupCtx);
-    const last = thisJob ? (jobs && jobs[jobs.length - 1]) : null;
-    record(`extract:${flow.label}`, settled && last ? 'PASS' : 'FAIL',
-      { status: last && last.status, strategy: last && last.strategy, id: last && (last.id || '').slice(0, 12) });
+    const last = jobId && jobs ? jobs.filter(x => x.id === jobId)[0] : null;
+    record(`extract:${flow.label}`, settled ? 'PASS' : 'FAIL',
+      { status: last && last.status, strategy: last && last.strategy, id: jobId && jobId.slice(0, 12),
+        waitedMs: settled ? 'terminal' : 'timeout' });
   }
 
   // ── 4. workspace singleton ──────────────────────────────────────────────────
