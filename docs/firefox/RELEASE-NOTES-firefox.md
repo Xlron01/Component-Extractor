@@ -21,6 +21,11 @@ Firefox 140+ (verified on 161.0 Release):
 - `web-ext lint`: 0 errors, 0 notices, 8 warnings (innerHTML, identical to Chrome 1.1.0).
 - Unit tests: 58/58.
 
+### 1.1.1 — Preview/Export identity fix (BUGFIX-FIREFOX-PREVIEW-01)
+- **Root cause**: `captureVisibleTab` captures the ACTIVE tab, and the Workspace tab auto-opens right after the enqueue and becomes active — so captured frames (Canvas/WebGL components) were screenshots of the extension's own Workspace UI (a flat dark surface), not the component. The capture now activates the source tab for the capture and restores the previous tab afterwards.
+- The Workspace now shows the extension-produced captured frame as a plain image (MIME-restricted to png/jpeg/webp, size-bounded) outside the sandbox, so the component is visible on Firefox too; the download path was already correct and now contains the right frame.
+- Evidence: real reactbits.dev extraction (crystalized ball) — new operationId, 419 KB artifact, captured frame matches the source region; plus harness correlation fixes and 5 new regression tests (63/63 unit tests).
+
 ### Post-release fixes included in this build
 - The Workspace confirm dialog no longer renders permanently ("Are you sure?" with dead buttons) — the `hidden` attribute now wins over CSS `display`.
 - The popup's Completed state has a **Select Component** button again.
@@ -33,9 +38,9 @@ All verified on real Firefox 161.0: `scripts/firefox-workspace-check.mjs` — 11
 ESR not tested; real toolbar click not tested (the popup was driven as a page — the same precedent as the Chrome 1.1.0 E2E limits); one armed WebGL-background extraction did not complete inside the harness window (arming + recorder hooks verified). Full matrix: `docs/firefox/TEST-REPORT.md`, `docs/firefox/KNOWN-LIMITATIONS.md`.
 
 ### Artifact integrity
-- Source commit: see `BUILD-INFO.txt` inside the package (602238d) — tag `firefox-v1.1.0`.
+- Source commit: see `BUILD-INFO.txt` inside the package (3f05b8a) — tag `firefox-v1.1.0`.
 - Shipped code (manifest, background, content, popup, workspace, platform) is unchanged since the verified test build; only documentation and the test harness changed afterwards, and neither is part of the package.
-- SHA-256: `8e5a2634ffe92ca2eb3999fe3f9cd595766399c02d7ba02f36105ad236d7e02c`
+- SHA-256: `6312d55252a6e09c025efa81918c14cd9e30f5a2530e75f255123df385f58659`
 - Reproducible build: `npm run build:firefox` (deterministic — identical hash from the same commit).
 
 **Merge status:** this Firefox support lives on `feature/firefox-support`; merging to `main` is intentionally deferred until the Chrome E2E regression is run on a Chrome-capable machine (task gate). `v1.1.0` and the published Chrome artifact are unchanged.
