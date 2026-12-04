@@ -25,9 +25,9 @@ Firefox 140+ (verified on 161.0 Release):
 ESR not tested; real toolbar click not tested (the popup was driven as a page — the same precedent as the Chrome 1.1.0 E2E limits); one armed WebGL-background extraction did not complete inside the harness window (arming + recorder hooks verified). Full matrix: `docs/firefox/TEST-REPORT.md`, `docs/firefox/KNOWN-LIMITATIONS.md`.
 
 ### Artifact integrity
-- Source commit: see `BUILD-INFO.txt` inside the package (830619b3d6c7fc51e18a19cc7ea93b50e1289c6c).
+- Source commit: see `BUILD-INFO.txt` inside the package (afb2ebf7fbf5d7608d8f7701d2127192bb347117) — tag `firefox-v1.1.0`.
 - Shipped code (manifest, background, content, popup, workspace, platform) is unchanged since the verified test build; only documentation and the test harness changed afterwards, and neither is part of the package.
-- SHA-256: `bf174ba0a34b5519d5cf274d1646d2480fae89018cef90e6f404a104ad399920`
+- SHA-256: `f0b52a8abb76606169d3b4d5a17fc4781abfd850a1c4ba5882f20500327bc9f4`
 - Reproducible build: `npm run build:firefox` (deterministic — identical hash from the same commit).
 
 **Merge status:** this Firefox support lives on `feature/firefox-support`; merging to `main` is intentionally deferred until the Chrome E2E regression is run on a Chrome-capable machine (task gate). `v1.1.0` and the published Chrome artifact are unchanged.
