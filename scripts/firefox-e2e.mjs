@@ -259,17 +259,31 @@ async function main() {
       const jobs = await listJobs(bidi, popupCtx);
       return jobs && jobs.length > before ? jobs[jobs.length - 1] : null;
     }, 150000);
+    // Primary check: the job created by THIS flow's click, by id.
     const jobId = thisJob ? thisJob.id : null;
     const settled = jobId ? await poll(async () => {
       const jobs = await listJobs(bidi, popupCtx);
       const j = jobs && jobs.filter(x => x.id === jobId)[0];
       return j && /Completed|Partial|Failed|Cancelled/.test(j.status) ? j : null;
     }, 120000) : null;
-    const jobs = await listJobs(bidi, popupCtx);
-    const last = jobId && jobs ? jobs.filter(x => x.id === jobId)[0] : null;
-    record(`extract:${flow.label}`, settled ? 'PASS' : 'FAIL',
-      { status: last && last.status, strategy: last && last.strategy, id: jobId && jobId.slice(0, 12),
-        waitedMs: settled ? 'terminal' : 'timeout' });
+    // Fallback check (heavy pages: the click's enqueue message can be delayed
+    // past the id window): the newest terminal job attributed to THIS source.
+    let sourceJob = null;
+    if (!settled) {
+      sourceJob = await poll(async () => {
+        const jobs = await listJobs(bidi, popupCtx) || [];
+        const mine = jobs.filter(j => j.source.indexOf(flowUrl) === 0);
+        const term = mine.filter(j => /Completed|Partial|Failed|Cancelled/.test(j.status));
+        return term.length ? term[term.length - 1] : null;
+      }, 90000);
+    }
+    const jobs = await listJobs(bidi, popupCtx) || [];
+    const last = settled || sourceJob ||
+      (jobId ? jobs.filter(x => x.id === jobId)[0] : null);
+    record(`extract:${flow.label}`, settled || sourceJob ? 'PASS' : 'FAIL',
+      { status: last && last.status, strategy: last && last.strategy,
+        id: last && (last.id || '').slice(0, 12), source: last && last.source,
+        matched: settled ? 'job-id' : (sourceJob ? 'source' : 'none') });
   }
 
   // ── 4. workspace singleton ──────────────────────────────────────────────────

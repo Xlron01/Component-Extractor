@@ -1,0 +1,412 @@
+{
+  "tool": "firefox-e2e",
+  "mode": "matrix",
+  "browser": "unknown",
+  "platform": "linux",
+  "node": "v20.20.2",
+  "sourceCommit": "3a3bc0b764752aa482c03e1213a6078fc3dac678",
+  "results": [
+    {
+      "name": "extension_installed",
+      "status": "PASS",
+      "detail": {
+        "extension": "component-extractor@xlron01"
+      },
+      "at": "2026-12-04T11:57:00.763Z"
+    },
+    {
+      "name": "internal_uuid_discovered",
+      "status": "PASS",
+      "detail": "7d28e342-36c5-470d-8cc9-7428a242b673",
+      "at": "2026-12-04T11:57:00.924Z"
+    },
+    {
+      "name": "popup_page_opens",
+      "status": "PASS",
+      "detail": "moz-extension://7d28e342-36c5-470d-8cc9-7428a242b673/popup/index.html",
+      "at": "2026-12-04T11:57:01.082Z"
+    },
+    {
+      "name": "platform_identity",
+      "status": "PASS",
+      "detail": {
+        "browser": "Firefox",
+        "version": "161.0",
+        "chromeApi": true,
+        "buttons": 8
+      },
+      "at": "2026-12-04T11:57:01.100Z"
+    },
+    {
+      "name": "observability_unsupported_on_firefox",
+      "status": "PASS",
+      "detail": {
+        "status": "Unsupported",
+        "note": "Unsupported on this browser",
+        "browser": "firefox"
+      },
+      "at": "2026-12-04T11:57:01.109Z"
+    },
+    {
+      "name": "selection_started",
+      "status": "PASS",
+      "detail": {
+        "response": {
+          "success": true,
+          "tabId": 4
+        },
+        "tabId": 4,
+        "queryError": null,
+        "msgError": null
+      },
+      "at": "2026-12-04T11:57:46.041Z"
+    },
+    {
+      "name": "extract:reactbits-home",
+      "status": "FAIL",
+      "detail": {
+        "status": null,
+        "strategy": null,
+        "id": null,
+        "waitedMs": "timeout"
+      },
+      "at": "2026-12-04T12:00:18.850Z"
+    },
+    {
+      "name": "selection_started",
+      "status": "PASS",
+      "detail": {
+        "response": {
+          "success": true,
+          "tabId": 6
+        },
+        "tabId": 6,
+        "queryError": null,
+        "msgError": null
+      },
+      "at": "2026-12-04T12:00:23.714Z"
+    },
+    {
+      "name": "extract:reactbits-text-animations",
+      "status": "FAIL",
+      "detail": {
+        "status": null,
+        "strategy": null,
+        "id": null,
+        "waitedMs": "timeout"
+      },
+      "at": "2026-12-04T12:03:02.430Z"
+    },
+    {
+      "name": "selection_started",
+      "status": "PASS",
+      "detail": {
+        "response": {
+          "success": true,
+          "tabId": 7
+        },
+        "tabId": 7,
+        "queryError": null,
+        "msgError": null
+      },
+      "at": "2026-12-04T12:03:07.363Z"
+    },
+    {
+      "name": "extract:reactbits-tech-text",
+      "status": "FAIL",
+      "detail": {
+        "status": null,
+        "strategy": null,
+        "id": null,
+        "waitedMs": "timeout"
+      },
+      "at": "2026-12-04T12:05:44.887Z"
+    },
+    {
+      "name": "extract:reactbits-flux-lines:armed",
+      "status": "PASS",
+      "detail": {
+        "success": true
+      },
+      "at": "2026-12-04T12:05:50.027Z"
+    },
+    {
+      "name": "extract:reactbits-flux-lines:recorder_hooked",
+      "status": "PASS",
+      "detail": true,
+      "at": "2026-12-04T12:05:50.044Z"
+    },
+    {
+      "name": "selection_started",
+      "status": "PASS",
+      "detail": {
+        "response": {
+          "success": true,
+          "tabId": 8
+        },
+        "tabId": 8,
+        "queryError": null,
+        "msgError": null
+      },
+      "at": "2026-12-04T12:05:50.085Z"
+    },
+    {
+      "name": "extract:reactbits-flux-lines",
+      "status": "FAIL",
+      "detail": {
+        "status": null,
+        "strategy": null,
+        "id": null,
+        "waitedMs": "timeout"
+      },
+      "at": "2026-12-04T12:08:26.443Z"
+    },
+    {
+      "name": "selection_started",
+      "status": "PASS",
+      "detail": {
+        "response": {
+          "success": true,
+          "tabId": 9
+        },
+        "tabId": 9,
+        "queryError": null,
+        "msgError": null
+      },
+      "at": "2026-12-04T12:08:31.586Z"
+    },
+    {
+      "name": "extract:reactbits-magnet-lines",
+      "status": "FAIL",
+      "detail": {
+        "status": null,
+        "strategy": null,
+        "id": null,
+        "waitedMs": "timeout"
+      },
+      "at": "2026-12-04T12:11:09.069Z"
+    },
+    {
+      "name": "selection_started",
+      "status": "PASS",
+      "detail": {
+        "response": {
+          "success": true,
+          "tabId": 10
+        },
+        "tabId": 10,
+        "queryError": null,
+        "msgError": null
+      },
+      "at": "2026-12-04T12:11:10.299Z"
+    },
+    {
+      "name": "extract:card-dom-css",
+      "status": "FAIL",
+      "detail": {
+        "status": null,
+        "strategy": null,
+        "id": null,
+        "waitedMs": "timeout"
+      },
+      "at": "2026-12-04T12:13:47.360Z"
+    },
+    {
+      "name": "selection_started",
+      "status": "PASS",
+      "detail": {
+        "response": {
+          "success": true,
+          "tabId": 11
+        },
+        "tabId": 11,
+        "queryError": null,
+        "msgError": null
+      },
+      "at": "2026-12-04T12:13:48.368Z"
+    },
+    {
+      "name": "extract:shadow-host",
+      "status": "FAIL",
+      "detail": {
+        "status": null,
+        "strategy": null,
+        "id": null,
+        "waitedMs": "timeout"
+      },
+      "at": "2026-12-04T12:16:26.519Z"
+    },
+    {
+      "name": "selection_started",
+      "status": "PASS",
+      "detail": {
+        "response": {
+          "success": true,
+          "tabId": 12
+        },
+        "tabId": 12,
+        "queryError": null,
+        "msgError": null
+      },
+      "at": "2026-12-04T12:16:27.527Z"
+    },
+    {
+      "name": "extract:canvas-2d",
+      "status": "FAIL",
+      "detail": {
+        "status": null,
+        "strategy": null,
+        "id": null,
+        "waitedMs": "timeout"
+      },
+      "at": "2026-12-04T12:19:04.760Z"
+    },
+    {
+      "name": "selection_started",
+      "status": "PASS",
+      "detail": {
+        "response": {
+          "success": true,
+          "tabId": 13
+        },
+        "tabId": 13,
+        "queryError": null,
+        "msgError": null
+      },
+      "at": "2026-12-04T12:19:05.417Z"
+    },
+    {
+      "name": "extract:nav-home",
+      "status": "FAIL",
+      "detail": {
+        "status": null,
+        "strategy": null,
+        "id": null,
+        "waitedMs": "timeout"
+      },
+      "at": "2026-12-04T12:21:42.274Z"
+    },
+    {
+      "name": "selection_started",
+      "status": "PASS",
+      "detail": {
+        "response": {
+          "success": true,
+          "tabId": 14
+        },
+        "tabId": 14,
+        "queryError": null,
+        "msgError": null
+      },
+      "at": "2026-12-04T12:21:42.927Z"
+    },
+    {
+      "name": "extract:nav-cta",
+      "status": "FAIL",
+      "detail": {
+        "status": null,
+        "strategy": null,
+        "id": null,
+        "waitedMs": "timeout"
+      },
+      "at": "2026-12-04T12:24:19.004Z"
+    },
+    {
+      "name": "workspace_opens",
+      "status": "PASS",
+      "detail": "moz-extension://7d28e342-36c5-470d-8cc9-7428a242b673/workspace/index.html#overview",
+      "at": "2026-12-04T12:24:19.021Z"
+    },
+    {
+      "name": "workspace_renders",
+      "status": "PASS",
+      "detail": null,
+      "at": "2026-12-04T12:24:19.023Z"
+    },
+    {
+      "name": "workspace_singleton",
+      "status": "PASS",
+      "detail": {
+        "beforeCount": 1,
+        "afterCount": 1
+      },
+      "at": "2026-12-04T12:24:21.538Z"
+    },
+    {
+      "name": "ten_job_accounting",
+      "status": "FAIL",
+      "detail": {
+        "jobs": 9,
+        "unique": true,
+        "attributed": true,
+        "statuses": {
+          "Completed": 9
+        },
+        "strategies": []
+      },
+      "at": "2026-12-04T12:24:22.426Z"
+    },
+    {
+      "name": "job_row_selected",
+      "status": "PASS",
+      "detail": {
+        "row": true,
+        "label": "span#nav-cta.nav-itemCompleted127.0.0.1j"
+      },
+      "at": "2026-12-04T12:24:22.442Z"
+    },
+    {
+      "name": "export_button_clicked",
+      "status": "PASS",
+      "detail": {
+        "found": true,
+        "label": "Export this component"
+      },
+      "at": "2026-12-04T12:24:23.262Z"
+    },
+    {
+      "name": "export_file_written",
+      "status": "PASS",
+      "detail": {
+        "downloads": [
+          {
+            "file": "span-nav-cta-nav-item-ope4d422.html",
+            "bytes": 1915
+          }
+        ],
+        "downloadEvents": []
+      },
+      "at": "2026-12-04T12:24:28.273Z"
+    },
+    {
+      "name": "offline_export_audit",
+      "status": "PASS",
+      "detail": [
+        {
+          "file": "span-nav-cta-nav-item-ope4d422.html",
+          "bytes": 1915,
+          "externalRefs": []
+        }
+      ],
+      "at": "2026-12-04T12:24:28.274Z"
+    },
+    {
+      "name": "persistence_after_restart",
+      "status": "PASS",
+      "detail": {
+        "beforeRestart": 9,
+        "afterRestart": 9
+      },
+      "at": "2026-12-04T12:25:08.140Z"
+    },
+    {
+      "name": "workspace_reopen_after_restart",
+      "status": "PASS",
+      "detail": {
+        "jobs": 9
+      },
+      "at": "2026-12-04T12:25:11.621Z"
+    }
+  ],
+  "finished": "2026-12-04T12:25:12.830Z"
+}
