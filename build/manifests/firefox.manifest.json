@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Component Extractor",
+  "version": "1.1.0",
+  "description": "Select, manage, preview and export standalone UI components from any web page.",
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup/index.html",
+    "default_title": "Smart UI Decompiler"
+  },
+  "background": {
+    "scripts": [
+      "platform/adapter.js",
+      "background/security.js",
+      "background/storage.js",
+      "background/job-manager.js",
+      "background.js"
+    ]
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/recorder-gate.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/webgl-recorder.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "component-extractor@xlron01",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

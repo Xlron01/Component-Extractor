@@ -72,6 +72,7 @@ test('chrome detection: capabilities enabled, arm path registers dynamic content
 
   await api.armWebGLRecorder({ tabId: 3, calibratePointer: true });
   assert.equal(chromeLike.storage.local.__data.pointerCalibrationPending, true);
+  assert.equal(chromeLike.storage.local.__data.webglRecorderArmed, true);
   const kinds = (chromeLike.scripting.calls || []).map(c => c[0]);
   assert.deepEqual(kinds, ['unregister', 'register']);
   const registration = chromeLike.scripting.calls.find(c => c[0] === 'register')[1][0];
@@ -110,6 +111,7 @@ test('firefox arm path: flag + reload only, no registerContentScripts call', asy
 
   await api.armWebGLRecorder({ tabId: 5, calibratePointer: false });
   assert.equal(chromeLike.storage.local.__data.pointerCalibrationPending, false);
+  assert.equal(chromeLike.storage.local.__data.webglRecorderArmed, true);
   assert.equal(chromeLike.scripting.calls, undefined);
 });
 

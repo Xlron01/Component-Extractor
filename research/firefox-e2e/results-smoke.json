@@ -12,19 +12,19 @@
       "detail": {
         "extension": "component-extractor@xlron01"
       },
-      "at": "2026-12-04T11:04:30.983Z"
+      "at": "2026-12-04T12:28:17.895Z"
     },
     {
       "name": "internal_uuid_discovered",
       "status": "PASS",
-      "detail": "2a83850d-c19f-4512-ab14-2c76f19303c4",
-      "at": "2026-12-04T11:04:31.161Z"
+      "detail": "5d8fd0a5-d65b-4609-8a22-3007faf07a89",
+      "at": "2026-12-04T12:28:18.055Z"
     },
     {
       "name": "popup_page_opens",
       "status": "PASS",
-      "detail": "moz-extension://2a83850d-c19f-4512-ab14-2c76f19303c4/popup/index.html",
-      "at": "2026-12-04T11:04:31.272Z"
+      "detail": "moz-extension://5d8fd0a5-d65b-4609-8a22-3007faf07a89/popup/index.html",
+      "at": "2026-12-04T12:28:18.165Z"
     },
     {
       "name": "platform_identity",
@@ -35,7 +35,7 @@
         "chromeApi": true,
         "buttons": 8
       },
-      "at": "2026-12-04T11:04:31.278Z"
+      "at": "2026-12-04T12:28:18.171Z"
     },
     {
       "name": "observability_unsupported_on_firefox",
@@ -45,7 +45,7 @@
         "note": "Unsupported on this browser",
         "browser": "firefox"
       },
-      "at": "2026-12-04T11:04:31.285Z"
+      "at": "2026-12-04T12:28:18.178Z"
     },
     {
       "name": "selection_started",
@@ -59,18 +59,16 @@
         "queryError": null,
         "msgError": null
       },
-      "at": "2026-12-04T11:05:16.027Z"
+      "at": "2026-12-04T12:29:03.123Z"
     },
     {
       "name": "extract:reactbits-home",
-      "status": "FAIL",
+      "status": "PASS",
       "detail": {
-        "status": null,
-        "strategy": null,
-        "id": null,
-        "waitedMs": "timeout"
+        "id": "",
+        "matched": "source"
       },
-      "at": "2026-12-04T11:06:19.216Z"
+      "at": "2026-12-04T12:31:36.291Z"
     },
     {
       "name": "extract:reactbits-flux-lines:armed",
@@ -78,13 +76,13 @@
       "detail": {
         "success": true
       },
-      "at": "2026-12-04T11:06:23.962Z"
+      "at": "2026-12-04T12:31:42.246Z"
     },
     {
       "name": "extract:reactbits-flux-lines:recorder_hooked",
       "status": "PASS",
       "detail": true,
-      "at": "2026-12-04T11:06:23.987Z"
+      "at": "2026-12-04T12:31:42.275Z"
     },
     {
       "name": "selection_started",
@@ -98,7 +96,7 @@
         "queryError": null,
         "msgError": null
       },
-      "at": "2026-12-04T11:06:24.049Z"
+      "at": "2026-12-04T12:31:42.340Z"
     },
     {
       "name": "extract:reactbits-flux-lines",
@@ -107,9 +105,10 @@
         "status": null,
         "strategy": null,
         "id": null,
-        "waitedMs": "timeout"
+        "source": null,
+        "matched": "none"
       },
-      "at": "2026-12-04T11:07:27.367Z"
+      "at": "2026-12-04T12:35:46.222Z"
     },
     {
       "name": "selection_started",
@@ -123,18 +122,16 @@
         "queryError": null,
         "msgError": null
       },
-      "at": "2026-12-04T11:07:27.978Z"
+      "at": "2026-12-04T12:35:46.947Z"
     },
     {
       "name": "extract:card-dom-css",
-      "status": "FAIL",
+      "status": "PASS",
       "detail": {
-        "status": null,
-        "strategy": null,
-        "id": null,
-        "waitedMs": "timeout"
+        "id": "",
+        "matched": "source"
       },
-      "at": "2026-12-04T11:08:30.878Z"
+      "at": "2026-12-04T12:38:19.487Z"
     },
     {
       "name": "selection_started",
@@ -148,18 +145,16 @@
         "queryError": null,
         "msgError": null
       },
-      "at": "2026-12-04T11:08:31.645Z"
+      "at": "2026-12-04T12:38:20.217Z"
     },
     {
       "name": "extract:shadow-host",
-      "status": "FAIL",
+      "status": "PASS",
       "detail": {
-        "status": null,
-        "strategy": null,
-        "id": null,
-        "waitedMs": "timeout"
+        "id": "",
+        "matched": "source"
       },
-      "at": "2026-12-04T11:09:34.319Z"
+      "at": "2026-12-04T12:40:53.302Z"
     },
     {
       "name": "selection_started",
@@ -173,30 +168,28 @@
         "queryError": null,
         "msgError": null
       },
-      "at": "2026-12-04T11:09:35.111Z"
+      "at": "2026-12-04T12:40:54.008Z"
     },
     {
       "name": "extract:canvas-2d",
-      "status": "FAIL",
+      "status": "PASS",
       "detail": {
-        "status": null,
-        "strategy": null,
-        "id": null,
-        "waitedMs": "timeout"
+        "id": "",
+        "matched": "source"
       },
-      "at": "2026-12-04T11:10:38.014Z"
+      "at": "2026-12-04T12:43:27.033Z"
     },
     {
       "name": "workspace_opens",
       "status": "PASS",
-      "detail": "moz-extension://2a83850d-c19f-4512-ab14-2c76f19303c4/workspace/index.html#overview",
-      "at": "2026-12-04T11:10:38.017Z"
+      "detail": "moz-extension://5d8fd0a5-d65b-4609-8a22-3007faf07a89/workspace/index.html#overview",
+      "at": "2026-12-04T12:43:27.037Z"
     },
     {
       "name": "workspace_renders",
       "status": "PASS",
       "detail": null,
-      "at": "2026-12-04T11:10:38.021Z"
+      "at": "2026-12-04T12:43:27.040Z"
     },
     {
       "name": "workspace_singleton",
@@ -205,7 +198,7 @@
         "beforeCount": 1,
         "afterCount": 1
       },
-      "at": "2026-12-04T11:10:40.540Z"
+      "at": "2026-12-04T12:43:29.559Z"
     },
     {
       "name": "ten_job_accounting",
@@ -219,7 +212,7 @@
         },
         "strategies": []
       },
-      "at": "2026-12-04T11:10:40.570Z"
+      "at": "2026-12-04T12:43:29.586Z"
     },
     {
       "name": "job_row_selected",
@@ -228,7 +221,7 @@
         "row": true,
         "label": "bodyCompleted127.0.0.1just nowRetryDelet"
       },
-      "at": "2026-12-04T11:10:40.586Z"
+      "at": "2026-12-04T12:43:29.604Z"
     },
     {
       "name": "export_button_clicked",
@@ -237,7 +230,7 @@
         "found": true,
         "label": "Export this component"
       },
-      "at": "2026-12-04T11:10:41.392Z"
+      "at": "2026-12-04T12:43:30.411Z"
     },
     {
       "name": "export_file_written",
@@ -245,26 +238,26 @@
       "detail": {
         "downloads": [
           {
-            "file": "body-op1612e5.html",
+            "file": "body-op07e023.html",
             "bytes": 19626
           }
         ],
         "downloadEvents": []
       },
-      "at": "2026-12-04T11:10:46.393Z"
+      "at": "2026-12-04T12:43:35.412Z"
     },
     {
       "name": "offline_export_audit",
       "status": "PASS",
       "detail": [
         {
-          "file": "body-op1612e5.html",
+          "file": "body-op07e023.html",
           "bytes": 19626,
           "externalRefs": []
         }
       ],
-      "at": "2026-12-04T11:10:46.394Z"
+      "at": "2026-12-04T12:43:35.413Z"
     }
   ],
-  "finished": "2026-12-04T11:10:47.596Z"
+  "finished": "2026-12-04T12:43:36.617Z"
 }

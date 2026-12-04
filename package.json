@@ -1,0 +1,16 @@
+{
+  "name": "component-extractor",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Select, manage, preview and export standalone UI components from any web page (Chrome + Firefox).",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build:firefox": "node scripts/build-firefox.mjs",
+    "build:firefox:check": "node scripts/build-firefox.mjs --no-zip",
+    "lint:firefox": "web-ext lint --source-dir dist/firefox",
+    "run:firefox": "web-ext run --source-dir dist/firefox"
+  },
+  "devDependencies": {
+    "ws": "^8.23.1"
+  }
+}
