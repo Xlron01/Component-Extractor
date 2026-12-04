@@ -1,8 +1,19 @@
-importScripts('platform/adapter.js');
-importScripts('background/security.js');
-importScripts('background/storage.js');
-importScripts('background/job-manager.js');
-importScripts('background/observability.js');
+// Cross-target module loading: Chrome's MV3 service worker uses importScripts;
+// Firefox MV3 background scripts load each manifest-listed file directly and
+// do not expose importScripts at all (a bare importScripts() call there would
+// kill the background at load time, before any listener registers).
+function suidImportScripts(path) {
+  try {
+    if (typeof importScripts === 'function') importScripts(path);
+  } catch (err) { /* firefox target: absent by design / already loaded */ }
+}
+suidImportScripts('platform/adapter.js');
+suidImportScripts('background/security.js');
+suidImportScripts('background/storage.js');
+suidImportScripts('background/job-manager.js');
+// CDP observability is a Chrome-only module and is not shipped in the Firefox
+// package; guarded on both counts (missing function AND missing file).
+suidImportScripts('background/observability.js');
 
 // One Job Manager for the whole background context: extraction is serialized,
 // survives popup closure, and owns all job/library data commands.

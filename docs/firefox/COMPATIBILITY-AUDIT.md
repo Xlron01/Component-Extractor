@@ -68,7 +68,7 @@ Method: `grep` over every production file; each API judged by supported surface 
 | `chrome.tabs.captureVisibleTab` | Canvas compositor capture | Supported (needs activeTab/host permission) | Reuse + real-browser verification |
 | `chrome.permissions.contains(['debugger'])` | Observability gate | Supported (API exists; `debugger` value removed from Firefox manifest → always false) | Adapter returns `false` without prompting |
 | OffscreenCanvas / createImageBitmap / fetch(dataUrl) | Clip captured frames in background | Supported in Firefox background context | Reuse + real-browser verification |
-| `importScripts()` (background.js) | Loads background modules in SW | Supported in background scripts | Reuse (import order preserved in Firefox manifest) |
+| `importScripts()` (background.js) | Loads background modules in SW | **NOT available in Firefox MV3 background scripts** — a bare call there throws at load and kills the background before any listener registers | **Adapter fix shipped**: guarded loader `suidImportScripts()`; the Firefox manifest already lists every module explicitly, so nothing depends on it. Verified by real-browser message test. |
 | `structuredClone` / `crypto.randomUUID` | Storage helpers | Supported (Firefox 161) | Reuse |
 | Blob / `URL.createObjectURL` (workspace preview + export download) | Sandbox preview + download | Supported | Reuse |
 | Message passing pattern | `sendResponse` + `return true` (async) | Supported | Reuse |
@@ -96,7 +96,12 @@ Not found in production sources: `browser.*` usage (no polyfill present), `Broad
 
 ---
 
-## A.4 Open verification items (carried into Phase J test report)
+## A.4 Additional findings from real-browser verification (carried into TEST-REPORT)
+
+- **Event-page suspension:** Firefox suspends the non-persistent background between interactions; messages then arrive with "Receiving end does not exist" unless the page is awake. Real-browser probe confirmed responses succeed once the background is alive (6/6 consecutive `suidObsStatus` calls answered). The harness primes messages with retries; no product change was required beyond the guarded import.
+- **Recorder arming key semantics:** Chrome arms the recorder by dynamic registration, so `pointerCalibrationPending: false` still records. A Firefox gate keyed on that flag alone would silence the generic recorder — the adapter now also sets a separate `webglRecorderArmed` key (inert on Chrome) that the static gate reads.
+
+## A.5 Open verification items (carried into Phase J test report)
 
 1. `world: 'MAIN'` executeScript stop-broadcast on Firefox 161.
 2. `tabs.captureVisibleTab` + OffscreenCanvas clipping on Firefox 161.
