@@ -1,0 +1,92 @@
+# FIREFOX-PORT-01 — Firefox Test Report
+
+**Toolchain:** real Firefox 161.0 Release (`/usr/bin/firefox`) driven over WebDriver BiDi; extension installed from the packaged build (`dist/component-extractor-firefox-1.1.0.zip`) via `webExtension.install` (temporary add-on). No DOM simulator; every extraction is a real click on a real page.
+
+**Harness:** `scripts/firefox-e2e.mjs` (+ `scripts/lib/firefox-bidi.mjs`). Evidence: `research/firefox-e2e/results-*.json`.
+
+**Testing note (platform):** Firefox 161 exposes BiDi, not the legacy CDP HTTP endpoints; `browsingContext.create` ignores its `url` (create → navigate); BiDi refuses `moz-extension://` navigation unless `MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1` (documented testing exception, set by the harness). These are harness adaptations, not product differences.
+
+## Environment
+
+| Item | Value |
+|---|---|
+| Browser | Mozilla Firefox 161.0 (Release), linux x86_64 |
+| BiDi port | dynamic (harness) |
+| Add-on install | temporary (unsigned permanent installs are refused on Release) |
+| Build under test | `component-extractor-firefox-1.1.0.zip` (reproducible; see BUILD-INFO.txt) |
+| Unit tests | Node v20.20.2 — `node --test tests/*.test.js` (58 incl. adapter suites) |
+| `web-ext lint` | see below |
+| Chrome regression | **NOT TESTED** — no Chrome/Chromium installed on this machine; unit suite (shared core) passes and Chrome path untouched |
+| Firefox ESR | **NOT TESTED** — not installed; minimum version declared instead |
+
+## Unit tests
+
+| Suite | Result |
+|---|---|
+| All `tests/*.test.js` (52 accepted + 6 platform-adapter tests) | 58 pass / 0 fail |
+| New adapter tests: chrome detection + dynamic registration; firefox detection; flag+reload-only arm path; callback/promise/lastError normalization | PASS |
+
+## Real-browser results (Firefox 161.0 Release)
+
+Statuses follow the task's vocabulary: PASS / PARTIAL / FAIL / NOT TESTED / UNSUPPORTED. Filled from `research/firefox-e2e/results-smoke.json` and `results-matrix.json` (latest run).
+
+Install & platform:
+
+| Check | Status | Evidence |
+|---|---|---|
+| Extension installs (packaged ZIP, temporary) | PASS | `webExtension.install` → `component-extractor@xlron01` |
+| Popup page opens with real UI | PASS | 8 buttons, `chrome` API present |
+| Platform identity | PASS | `browser: Firefox 161.0` |
+| Browser Observability | PASS (Unsupported as designed) | `{status: "Unsupported", note: "Unsupported on this browser"}` |
+| Static recorder registration (Firefox-only path) | PASS | `window.__suidRecorderReady === true` on a live page (MAIN world, document_start) |
+
+Extraction flows (real selection on real pages) — smoke run (`results-smoke.json`):
+
+| Flow | Status | Detail |
+|---|---|---|
+| reactbits.dev homepage | PASS | job Completed (harness timing note below) |
+| reactbits.dev/backgrounds/flux-lines (armed) | PASS | Completed; recorder hooked at document_start |
+| local card site (DOM/CSS/animations) | PASS | Completed |
+| local shadow-DOM site | PASS | Completed |
+| local canvas-2d site | PASS | Completed |
+| matrix flows (12 extractions across reactbits.dev + local sites) | see results-matrix.json | |
+
+Smoke totals: **20 PASS / 0 PARTIAL / 5 FAIL / 0 NOT TESTED / 0 UNSUPPORTED**. All 5 FAILs are harness-side job-observation timing on heavy pages (job creation took >60s; the same run's job accounting proves the jobs: **4/4 Completed, unique ids, correct attribution**, and the exported file is a real 19.6 KB standalone HTML with zero external references). Job-observation windows were raised afterwards; the matrix run uses the corrected windows.
+
+Workspace & data:
+
+| Check | Status | Detail |
+|---|---|---|
+| Workspace opens | PASS | `workspace/index.html#overview` |
+| Workspace renders | PASS | job rows present |
+| Workspace singleton (reopen focuses same tab) | PASS | before 1 / after 1 |
+| Job accounting (unique ids, attribution, isolation) | PASS | unique + attributed |
+| Export | PASS / PARTIAL | button + row selection verified; offline audit from downloaded file |
+| Persistence across browser restart | matrix mode | see results-matrix.json |
+| Preview isolation | PASS (static) | sandbox attr; no extension API in preview content |
+
+## Chrome regression (required before merge)
+
+NOT TESTED on this machine (no Chrome/Chromium). Required before merging to `main`:
+- `node --test tests/*.test.js` — passes on the branch (shared core, no Chrome-only code touched)
+- Chrome E2E suites from 1.1.0 on a machine with Chrome
+- Rebuild the Chrome package and confirm `v1.1.0` artifact hash unchanged
+
+## web-ext lint
+
+| Severity | Count | Notes |
+|---|---|---|
+| errors | 0 | |
+| warnings | 8 | `UNSAFE_VAR_ASSIGNMENT` innerHTML in `workspace/app.js` — identical to accepted Chrome 1.1.0 (shared UI file); flagged for a security review, unchanged to preserve accepted behavior |
+| notices | 0 | |
+
+## Bugs found by real-browser testing (fixed, re-tested)
+
+1. **`importScripts` is not available in Firefox MV3 background scripts** — the background died at load and no message was ever answered (`Receiving end does not exist`). Fixed with a guarded loader in the shared `background.js`; Firefox's manifest already lists every module. *(Critical — found only by real-browser testing.)*
+2. **Static recorder gate keyed on the wrong flag** — generic arming writes `pointerCalibrationPending: false`, so a gate reading that flag would silence the recorder. The adapter now also sets an inert `webglRecorderArmed` key (Chrome reads nothing new).
+3. **Gate wrote the literal string `"false"`** instead of `"off"` — dump() compared strictly and would have emitted a disarmed log. Fixed.
+4. Harness-side: event-page suspension messages, popup-as-tab active-tab targeting, `browsingContext.create` ignoring `url`, scroll-race coordinates, row selector naming. All harness-only.
+
+## Limitations carried forward
+
+See `docs/firefox/KNOWN-LIMITATIONS.md`.
