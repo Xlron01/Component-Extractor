@@ -90,7 +90,10 @@ Verified: tag `v1.1.0` unchanged, `git diff v1.1.0 HEAD -- manifest.json` empty,
 0 errors / 0 notices / 8 warnings — all `UNSAFE_VAR_ASSIGNMENT` innerHTML in `workspace/app.js`, identical to the accepted Chrome 1.1.0 (same shared file). Documented for a security review; unchanged to preserve accepted behavior.
 
 ## 22. GitHub branch, commits, tag and release
-Branch pushed; commits visible in `git log`. Tag/release (`firefox-v1.1.0`) to be created from the branch per §14.2 with the tested artifact — pending the Chrome regression gate for `main` merge (the release itself does not require the merge).
+- Branch: `feature/firefox-support` pushed (not merged — Chrome regression gate).
+- Tag: **`firefox-v1.1.0`** (new; `v1.1.0` untouched).
+- Release: https://github.com/Xlron01/Component-Extractor/releases/tag/firefox-v1.1.0 — "Component Extractor 1.1.0 — Firefox" with the ZIP, `.sha256` and release notes.
+- **Artifact integrity verified**: the ZIP downloaded from the release hashes to `bf174ba0a34b5519d5cf274d1646d2480fae89018cef90e6f404a104ad399920`, identical to the locally built/tested artifact.
 
 ## 23. AMO Add-on ID and submission state
 `component-extractor@xlron01`. Listing fully prepared (`docs/firefox/AMO-LISTING.md`) — **NOT SUBMITTED** (no AMO credentials authorized in this environment; owner steps documented in §6 of that file).
