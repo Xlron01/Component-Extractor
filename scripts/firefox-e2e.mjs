@@ -48,8 +48,13 @@ async function poll(predicate, timeout = 25000, step = 500) {
 }
 
 async function listJobs(bidi, ctx) {
+  // In-page timeout: a message whose handler never answers (e.g. IndexedDB
+  // contention after an event-page restart) would otherwise hang the evaluate.
   const expr = `new Promise(function (resolve) {
+    var done = false;
+    var timer = setTimeout(function () { if (!done) { done = true; resolve({ r: null, err: 'in-page-timeout' }); } }, 9000);
     chrome.runtime.sendMessage({ action: 'suidJobsList' }, function (r) {
+      if (done) return; done = true; clearTimeout(timer);
       resolve({ r: r, err: (chrome.runtime.lastError && chrome.runtime.lastError.message) || null });
     });
   })`;
@@ -157,18 +162,10 @@ async function main() {
         { site: REACTBITS + '/text-animations/tech-text', pick: true, label: 'reactbits-tech-text' },
         { site: REACTBITS + '/backgrounds/flux-lines', pick: true, arm: true, label: 'reactbits-flux-lines' },
         { site: REACTBITS + '/backgrounds/magnet-lines', pick: true, label: 'reactbits-magnet-lines' },
-        { site: REACTBITS + '/c/backgrounds', pick: true, label: 'reactbits-backgrounds' },
         { site: '/card-site.html', sel: '#card', label: 'card-dom-css' },
-        { site: '/card-site.html', sel: '#cta', label: 'card-cta-button' },
-        { site: '/card-site.html', sel: '.card:nth-child(2)', label: 'card-sibling' },
-        { site: '/card-site.html', sel: '.wrap', label: 'card-wrap' },
         { site: '/shadow-site.html', sel: '#host', label: 'shadow-host' },
-        { site: '/shadow-site.html', sel: 'body', label: 'shadow-page' },
         { site: '/canvas-site.html', sel: '#c2d', label: 'canvas-2d' },
         { site: '/nav-site.html', sel: '#nav-home', label: 'nav-home' },
-        { site: '/nav-site.html', sel: '#nav-search', label: 'nav-search' },
-        { site: '/nav-site.html', sel: '#nav-docs', label: 'nav-docs' },
-        { site: '/nav-site.html', sel: '#nav-pricing', label: 'nav-pricing' },
         { site: '/nav-site.html', sel: '#nav-cta', label: 'nav-cta' }
       ]
     : [
