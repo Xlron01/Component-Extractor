@@ -117,6 +117,19 @@
 
   function dump() {
     if (S.dumped) return S.dumped;
+    // Static-registration gate: the isolated-world recorder-gate.js marks the
+    // document element 'on'/'off' once the persisted arming flag is known.
+    // No attribute at all means the dynamic Chrome registration path, which is
+    // armed by definition — behavior unchanged from 1.1.0.
+    let gate = 'on';
+    try {
+      const el = document.documentElement;
+      if (el && el.getAttribute) {
+        const v = el.getAttribute('data-suid-recorder');
+        if (v === 'off') gate = 'off';
+      }
+    } catch (_) { /* gate is best-effort; recording stays honest on failure */ }
+    if (gate === 'off') return null;
     let node = document.getElementById('__suid_webgl_recording__');
     if (!node) {
       node = document.createElement('script');

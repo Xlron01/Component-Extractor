@@ -1,12 +1,13 @@
+importScripts('platform/adapter.js');
 importScripts('background/security.js');
 importScripts('background/storage.js');
 importScripts('background/job-manager.js');
 importScripts('background/observability.js');
 
-// One Job Manager for the whole service worker: extraction is serialized,
+// One Job Manager for the whole background context: extraction is serialized,
 // survives popup closure, and owns all job/library data commands.
 const SuidJobStore = SuidStorage.createStore({});
-// Storage initialization must never take down the service worker.
+// Storage initialization must never take down the background context.
 SuidJobStore.ready.catch(err => console.warn('[SUID] storage init failed:', err));
 const SuidJobManager = SuidJobs.create({
   storage: SuidJobStore,
@@ -16,6 +17,11 @@ const SuidJobManager = SuidJobs.create({
       ? SuidObs.detach('cancelled') : Promise.resolve({ detached: false }))
   }
 });
+
+// Cross-browser platform adapter (FIREFOX-PORT-01). Chrome branch forwards to
+// the same chrome object the product always used; Firefox branch supplies the
+// supported subset and capability flags. All browser differences live here.
+const SuidPlatform = SUIDPlatform.createApi(chrome);
 
 chrome.runtime.onInstalled.addListener(() => {
   console.log('[SUID] Component Extractor installed.');
@@ -77,22 +83,46 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   }
 
   // ── Optional CDP evidence adapter (never affects extraction) ────────────────
+  // Firefox has no debugger API: report Unsupported honestly, never fail the
+  // extraction and never imply CDP evidence.
   if (request.action === 'suidObsActivate') {
+    if (!SuidPlatform.capabilities.debugger) {
+      sendResponse({
+        status: 'Unsupported', tabId: request.tabId || (sender.tab && sender.tab.id),
+        note: 'Unsupported on this browser', browser: SuidPlatform.browserName
+      });
+      return true;
+    }
     const targetTab = request.tabId || (sender.tab && sender.tab.id);
     Promise.resolve(SuidObs.activate(targetTab, request.tabUrl)).then(r => sendResponse(r))
       .catch(err => sendResponse({ status: 'Failed', error: String(err && err.message || err) }));
     return true;
   }
   if (request.action === 'suidObsStatus') {
+    if (!SuidPlatform.capabilities.debugger) {
+      sendResponse({ status: 'Unsupported', note: 'Unsupported on this browser',
+        browser: SuidPlatform.browserName });
+      return true;
+    }
     sendResponse(SuidObs.status());
     return true;
   }
   if (request.action === 'suidObsTake') {
+    if (!SuidPlatform.capabilities.debugger) {
+      sendResponse({ status: 'Unsupported', note: 'Unsupported on this browser',
+        browser: SuidPlatform.browserName });
+      return true;
+    }
     Promise.resolve(SuidObs.take()).then(r => sendResponse(r))
       .catch(err => sendResponse({ status: 'Failed', error: String(err && err.message || err) }));
     return true;
   }
   if (request.action === 'suidObsCancel') {
+    if (!SuidPlatform.capabilities.debugger) {
+      sendResponse({ status: 'Unsupported', note: 'Unsupported on this browser',
+        browser: SuidPlatform.browserName, detached: true });
+      return true;
+    }
     Promise.resolve(SuidObs.detach('cancelled')).then(r => sendResponse(r))
       .catch(err => sendResponse({ status: 'Failed', error: String(err && err.message || err) }));
     return true;
@@ -147,27 +177,15 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
   // ── Arm the generic WebGL recorder for the next page load ───────────────────
   // document_start in MAIN world is required to see shader/program creation.
+  // Chrome uses dynamic registration; Firefox uses the static manifest script
+  // plus the persisted flag — the adapter owns that difference.
   if (request.action === 'armWebGLRecorder') {
-    const SCRIPT_ID = 'suid-webgl-recorder';
-    const registration = {
-      id: SCRIPT_ID,
-      matches: ['<all_urls>'],
-      js: ['content/webgl-recorder.js'],
-      runAt: 'document_start',
-      world: 'MAIN',
-      persistAcrossSessions: false,
-    };
-    chrome.scripting.unregisterContentScripts({ ids: [SCRIPT_ID] })
-      .catch(() => {})
-      .then(() => chrome.scripting.registerContentScripts([registration]))
-      .then(() => new Promise(resolve => {
-        chrome.storage.local.set({ pointerCalibrationPending: !!request.calibratePointer }, resolve);
-      }))
-      .then(() => {
-        if (request.tabId) chrome.tabs.reload(request.tabId);
-        sendResponse({ success: true });
-      })
-      .catch(err => sendResponse({ success: false, error: err.message }));
+    SuidPlatform.armWebGLRecorder({
+      tabId: request.tabId,
+      calibratePointer: !!request.calibratePointer
+    })
+      .then(() => sendResponse({ success: true }))
+      .catch(err => sendResponse({ success: false, error: err && err.message }));
     return true;
   }
 
