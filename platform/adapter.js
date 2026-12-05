@@ -215,6 +215,62 @@
       }
     };
 
+    // ── Source-tab screenshot capture (BUGFIX-FIREFOX-CAPTURE-01) ─────────────
+    // The captured frame of a Canvas/WebGL component must come from the tab that
+    // owns the component. `tabs.captureVisibleTab(windowId)` captures whichever
+    // tab is ACTIVE — and the Workspace tab auto-opens right after an enqueue,
+    // so the component's "captured frame" would become a screenshot of the
+    // extension's own UI.
+    //
+    // Firefox: tabs.captureTab(tabId) captures the exact tab (verified on the
+    //         tested Firefox; feature-detected, never assumed from the namespace).
+    // Chrome: no captureTab — verify the active tab of the source window IS the
+    //         source tab before capturing; otherwise FAIL CLOSED. Never switch
+    //         the user's tab and never capture a different tab's pixels.
+    const captureTabFn = chromeLike && chromeLike.tabs && chromeLike.tabs.captureTab;
+    api.capabilities.explicitTabCapture = !!(captureTabFn && isFirefox);
+    api.captureSourceTab = function captureSourceTab(sourceTabId, options) {
+      const opts = options || {};
+      if (!Number.isInteger(sourceTabId)) {
+        return Promise.reject(new Error('captureSourceTab: invalid source tab id'));
+      }
+      if (captureTabFn) {
+        // Firefox (and any browser exposing captureTab): capture the exact tab.
+        // NOTE: Firefox's captureTab is promise-only — appending a callback
+        // argument is rejected with "Incorrect argument types", so it must be
+        // invoked without one.
+        return Promise.resolve()
+          .then(function () { return captureTabFn.call(chromeLike.tabs, sourceTabId, opts); })
+          .then(function (dataUrl) {
+            if (!dataUrl) throw new Error('captureSourceTab: no image returned for tab ' + sourceTabId);
+            return { dataUrl: dataUrl, method: (isFirefox ? 'firefox' : 'browser') + '.tabs.captureTab', targetTabId: sourceTabId };
+          })
+          .catch(function (err) {
+            throw new Error((err && err.message) || String(err));
+          });
+      }
+      // Chrome path: only capture when the source tab is the active tab of its
+      // window; fail closed otherwise (no tab switching, no cross-tab pixels).
+      return api.tabs.get(sourceTabId).then(function (sourceTab) {
+        if (!sourceTab || !Number.isInteger(sourceTab.windowId)) {
+          throw new Error('captureSourceTab: source tab ' + sourceTabId + ' no longer exists');
+        }
+        return api.tabs.query({ windowId: sourceTab.windowId, active: true }).then(function (active) {
+          const activeTab = active && active[0];
+          if (!activeTab || activeTab.id !== sourceTabId) {
+            throw new Error('captureSourceTab: source tab ' + sourceTabId +
+              ' is not the active tab (active: ' + (activeTab ? activeTab.id : 'none') +
+              ') — refusing to capture another tab');
+          }
+          return callWith(boundTabs.captureVisibleTab, [sourceTab.windowId, opts], identity, null, chromeLike);
+        });
+      }).then(function (r) {
+        if (isErr(r)) throw new Error(r.__platErr);
+        if (!r) throw new Error('captureSourceTab: no image returned for tab ' + sourceTabId);
+        return { dataUrl: r, method: 'chrome.tabs.captureVisibleTab', targetTabId: sourceTabId };
+      });
+    };
+
     // ── WebGL recorder arming (the one genuine behavioral difference) ─────────
     // Chrome: dynamic registration (unregister → register) then flag → reload.
     // Firefox: static manifest registration; only the flag changes, then reload.

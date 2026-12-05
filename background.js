@@ -32,6 +32,18 @@ const SuidJobManager = SuidJobs.create({
 // Cross-browser platform adapter (FIREFOX-PORT-01). Chrome branch forwards to
 // the same chrome object the product always used; Firefox branch supplies the
 // supported subset and capability flags. All browser differences live here.
+
+// Local content hash for capture provenance (diagnostics only, never sent out).
+async function sha256Hex(bytes) {
+  try {
+    if (typeof crypto !== 'undefined' && crypto.subtle && typeof crypto.subtle.digest === 'function') {
+      const digest = await crypto.subtle.digest('SHA-256', bytes);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+  } catch (_) { /* fall through to the size-only provenance */ }
+  return null;
+}
+
 const SuidPlatform = SUIDPlatform.createApi(chrome);
 
 chrome.runtime.onInstalled.addListener(() => {
@@ -144,11 +156,15 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   // preserveDrawingBuffer is false. captureVisibleTab grabs what is really on
   // screen, which is the only faithful static fallback for shader effects.
   if (request.action === 'captureCanvas') {
+    // BUGFIX-FIREFOX-CAPTURE-01: the screenshot must come from the tab that owns
+    // the component. Identity is taken from the trusted message sender — never
+    // from a caller-supplied id — and the capture fails closed on any doubt.
     const tab = sender.tab;
-    if (!tab || !tab.windowId) {
-      sendResponse({ success: false, error: 'No sender tab/window' });
+    if (!tab || !Number.isInteger(tab.id) || !Number.isInteger(tab.windowId)) {
+      sendResponse({ success: false, error: 'No trusted sender tab identity' });
       return true;
     }
+    const sourceTabId = tab.id;
     const r = request.rect || {};
     const clip = {
       x: Math.max(0, Math.floor(r.x || 0)),
@@ -157,68 +173,45 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       height: Math.max(1, Math.floor(r.height || 1))
     };
 
-    // captureVisibleTab captures the ACTIVE tab of the window — not the source
-    // tab. The Workspace tab auto-opens right after the enqueue and becomes the
-    // active tab, so without this the "captured frame" would be a screenshot of
-    // the extension's own Workspace UI instead of the page component (the exact
-    // user-reported bug). Activate the source tab for the duration of the
-    // capture, then restore the previously active tab.
-    const captureSourceTab = (done) => {
-      if (tab.id == null) { captureNow(() => done()); return; }
-      let restoreTabId = null;
-      const finish = () => {
-        if (restoreTabId != null && restoreTabId !== tab.id) {
-          try {
-            chrome.tabs.update(restoreTabId, { active: true }, () => void chrome.runtime.lastError);
-          } catch (_) { /* best effort restore */ }
+    SuidPlatform.captureSourceTab(sourceTabId, { format: 'png' })
+      .then(async capture => {
+        // Unchanged crop pipeline: OffscreenCanvas crop of the FULL-TAB
+        // screenshot captured from the explicit source tab.
+        const scale = Math.max(1, Number(request.scale) || 1);
+        const src = await createImageBitmap(await (await fetch(capture.dataUrl)).blob());
+        const w = Math.max(1, Math.round(clip.width * scale));
+        const h = Math.max(1, Math.round(clip.height * scale));
+        const canvas = new OffscreenCanvas(w, h);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(src, clip.x * scale, clip.y * scale, w, h, 0, 0, w, h);
+        const blob = await canvas.convertToBlob({ type: 'image/png' });
+        const bytes = new Uint8Array(await blob.arrayBuffer());
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += 8192) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
         }
-        done();
-      };
-      chrome.tabs.query({ windowId: tab.windowId, active: true }, (activeTabs) => {
-        const active = activeTabs && activeTabs[0];
-        if (!active || active.id === tab.id) { captureNow(() => done()); return; }
-        restoreTabId = active.id;
-        try {
-          chrome.tabs.update(tab.id, { active: true }, () => {
-            if (chrome.runtime.lastError) { captureNow(() => done()); return; }
-            captureNow(finish);
-          });
-        } catch (_) { captureNow(finish); }
-      });
-    };
-
-    function captureNow(done) {
-      // captureVisibleTab has no `clip` option in MV3: capture the full visible
-      // tab, then crop with OffscreenCanvas (service workers have no DOM canvas).
-      chrome.tabs.captureVisibleTab(tab.windowId, { format: 'png' }, async (dataUrl) => {
-        try {
-          if (chrome.runtime.lastError) {
-            sendResponse({ success: false, error: chrome.runtime.lastError.message });
-            return;
-          }
-          const scale = Math.max(1, Number(request.scale) || 1);
-          const src = await createImageBitmap(await (await fetch(dataUrl)).blob());
-          const w = Math.max(1, Math.round(clip.width * scale));
-          const h = Math.max(1, Math.round(clip.height * scale));
-          const canvas = new OffscreenCanvas(w, h);
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(src, clip.x * scale, clip.y * scale, w, h, 0, 0, w, h);
-          const blob = await canvas.convertToBlob({ type: 'image/png' });
-          const bytes = new Uint8Array(await blob.arrayBuffer());
-          let binary = '';
-          for (let i = 0; i < bytes.length; i += 8192) {
-            binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
-          }
-          sendResponse({ success: true, dataUrl: 'data:image/png;base64,' + btoa(binary) });
-        } catch (err) {
-          sendResponse({ success: false, error: 'clip failed: ' + err.message });
-        } finally {
-          done();
-        }
-      });
-    }
-
-    captureSourceTab(() => {});
+        const dataUrl = 'data:image/png;base64,' + btoa(binary);
+        // Bounded provenance: which tab produced these pixels, and what they are.
+        const meta = {
+          captureMethod: capture.method,
+          captureTargetTabId: capture.targetTabId,
+          senderTabId: sourceTabId,
+          senderFrameId: Number.isInteger(sender.frameId) ? sender.frameId : null,
+          sourceWindowId: tab.windowId,
+          crop: { x: clip.x, y: clip.y, width: clip.width, height: clip.height },
+          scale: scale,
+          outputWidth: w,
+          outputHeight: h,
+          byteLength: bytes.length,
+          sha256: await sha256Hex(bytes)
+        };
+        sendResponse({ success: true, dataUrl: dataUrl, meta: meta });
+      })
+      .catch(err => sendResponse({
+        success: false,
+        error: 'source-tab capture failed: ' + (err && err.message ? err.message : String(err)),
+        meta: { captureMethod: 'capture-failed', captureTargetTabId: sourceTabId }
+      }));
     return true;
   }
 

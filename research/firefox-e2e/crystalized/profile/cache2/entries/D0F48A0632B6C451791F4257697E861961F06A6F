@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="chrome://global/skin/design-system/tokens-brand.css">
     <link rel="stylesheet" href="chrome://newtab/content/css/activity-stream.css" />
   </head>
-  <!-- Cached: Fri, 04 Dec 2026 22:53:33 GMT -->
+  <!-- Cached: Sat, 05 Dec 2026 01:05:53 GMT -->
   <body class="activity-stream">
     <div id="header-asrouter-container" role="presentation"></div>
     <div id="root">
@@ -642,5 +642,4 @@ window.__STARTUP_STATE__ = {
 	"FramedWidgets": {}
 };
 
-¿å4v6           kDmJ8
-êÿÿÿÿ       :about:home alt-data 1;14009,script version 20261130164531      ‰…
+ÚeäàÙ7           kcqJ8 jÿÿÿÿ       :about:home alt-data 1;14009,script version 20261130164531      ‰…

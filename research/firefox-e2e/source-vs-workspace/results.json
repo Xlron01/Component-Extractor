@@ -1,0 +1,30 @@
+{
+  "tool": "firefox-source-vs-workspace",
+  "marker": "SRC-MX9PEOS7",
+  "results": [
+    {
+      "name": "source_tab_inspector_active",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace_is_the_active_tab_at_capture_time",
+      "status": "PASS (the hard case is exercised)"
+    },
+    {
+      "name": "workspace_shows_the_new_job",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "name": "workspace_preview_has_captured_frame",
+      "status": "FAIL",
+      "detail": false
+    },
+    {
+      "name": "downloaded_artifact",
+      "status": "FAIL",
+      "detail": []
+    }
+  ],
+  "finished": "2026-12-05T00:59:34.910Z"
+}

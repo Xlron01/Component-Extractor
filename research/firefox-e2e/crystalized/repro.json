@@ -5,10 +5,10 @@
     {
       "name": "install",
       "data": {
-        "uuid": "45ac5562-3364-4357-8809-eddcba743913",
+        "uuid": "f2e2eda3-ca40-4558-8c66-2626ee73689e",
         "artifact": "local-dist"
       },
-      "at": "2026-12-04T22:53:28.889Z"
+      "at": "2026-12-05T01:05:48.461Z"
     },
     {
       "name": "page_dom_before_click",
@@ -16,7 +16,7 @@
         "tag": "div",
         "cls": "crystalized-ball",
         "id": null,
-        "path": "body > main.app-container > section.category-wrapper > div.category-page.category-animations > div.page-transition-fade > div#tabs:«r5» > div#tabs:«r5»:content-preview > div.demo-container.css-137x6yh > div.crystalized-ball",
+        "path": "body > main.app-container > section.category-wrapper > div.category-page.category-animations > div.page-transition-fade > div#tabs:«rf» > div#tabs:«rf»:content-preview > div.demo-container.css-137x6yh > div.crystalized-ball",
         "rect": {
           "x": 321,
           "y": 255,
@@ -31,7 +31,7 @@
         "contentPreviewPath": null,
         "contentPreviewChildren": null
       },
-      "at": "2026-12-04T22:53:41.500Z"
+      "at": "2026-12-05T01:06:00.694Z"
     },
     {
       "name": "source_tab",
@@ -39,7 +39,7 @@
         "id": 4,
         "url": "https://reactbits.dev/animations/crystalized-ball"
       },
-      "at": "2026-12-04T22:53:41.526Z"
+      "at": "2026-12-05T01:06:00.702Z"
     },
     {
       "name": "jobs_before",
@@ -47,7 +47,7 @@
         "count": 0,
         "ids": []
       },
-      "at": "2026-12-04T22:53:41.539Z"
+      "at": "2026-12-05T01:06:00.706Z"
     },
     {
       "name": "selection",
@@ -58,12 +58,12 @@
         },
         "err": null
       },
-      "at": "2026-12-04T22:53:41.612Z"
+      "at": "2026-12-05T01:06:00.723Z"
     },
     {
       "name": "inspector_active",
       "data": true,
-      "at": "2026-12-04T22:53:42.317Z"
+      "at": "2026-12-05T01:06:01.425Z"
     },
     {
       "name": "click_point",
@@ -84,7 +84,7 @@
           "h": 498
         }
       },
-      "at": "2026-12-04T22:53:42.326Z"
+      "at": "2026-12-05T01:06:01.427Z"
     },
     {
       "name": "source_screenshot",
@@ -108,7 +108,7 @@
           }
         }
       },
-      "at": "2026-12-04T22:53:46.137Z"
+      "at": "2026-12-05T01:06:04.789Z"
     },
     {
       "name": "extension_messages_seen",
@@ -119,11 +119,11 @@
         },
         {
           "action": "suidJobUpdated",
-          "from": "moz-extension://45ac5562-3364-4357-8809-eddcba743913/_generated_background_page."
+          "from": "moz-extension://f2e2eda3-ca40-4558-8c66-2626ee73689e/_generated_background_page."
         },
         {
           "action": "suidJobUpdated",
-          "from": "moz-extension://45ac5562-3364-4357-8809-eddcba743913/_generated_background_page."
+          "from": "moz-extension://f2e2eda3-ca40-4558-8c66-2626ee73689e/_generated_background_page."
         },
         {
           "action": "suidOpenWorkspace",
@@ -135,11 +135,11 @@
         },
         {
           "action": "suidJobUpdated",
-          "from": "moz-extension://45ac5562-3364-4357-8809-eddcba743913/_generated_background_page."
+          "from": "moz-extension://f2e2eda3-ca40-4558-8c66-2626ee73689e/_generated_background_page."
         },
         {
           "action": "suidJobsList",
-          "from": "moz-extension://45ac5562-3364-4357-8809-eddcba743913/workspace/index.html"
+          "from": "moz-extension://f2e2eda3-ca40-4558-8c66-2626ee73689e/workspace/index.html"
         },
         {
           "action": "captureCanvas",
@@ -151,44 +151,44 @@
         },
         {
           "action": "suidJobUpdated",
-          "from": "moz-extension://45ac5562-3364-4357-8809-eddcba743913/_generated_background_page."
+          "from": "moz-extension://f2e2eda3-ca40-4558-8c66-2626ee73689e/_generated_background_page."
         },
         {
           "action": "suidJobsList",
-          "from": "moz-extension://45ac5562-3364-4357-8809-eddcba743913/workspace/index.html"
+          "from": "moz-extension://f2e2eda3-ca40-4558-8c66-2626ee73689e/workspace/index.html"
         }
       ],
-      "at": "2026-12-04T22:53:48.149Z"
+      "at": "2026-12-05T01:06:06.793Z"
     },
     {
       "name": "new_operation_id",
       "data": {
-        "jobId": "op-e9e93b83-2f28-4d8f-a2da-bbad2155dfab",
+        "jobId": "op-43755a1e-5b36-476e-bf38-ed86b2cceaf2",
         "isNew": true
       },
-      "at": "2026-12-04T22:53:50.693Z"
+      "at": "2026-12-05T01:06:09.306Z"
     },
     {
       "name": "job_terminal_status",
       "data": {
-        "jobId": "op-e9e93b83-2f28-4d8f-a2da-bbad2155dfab",
+        "jobId": "op-43755a1e-5b36-476e-bf38-ed86b2cceaf2",
         "status": "Completed"
       },
-      "at": "2026-12-04T22:53:53.229Z"
+      "at": "2026-12-05T01:06:11.819Z"
     },
     {
       "name": "stored_job",
       "data": {
         "error": "bidi timeout: script.evaluate"
       },
-      "at": "2026-12-04T22:54:53.230Z"
+      "at": "2026-12-05T01:07:11.819Z"
     },
     {
       "name": "workspace_preview",
       "data": {
-        "jobOperationId": "op-e9e93b83-2f28-4d8f-a2da-bbad2155dfab",
+        "jobOperationId": "op-43755a1e-5b36-476e-bf38-ed86b2cceaf2",
         "jobStatus": "Completed",
-        "srcdocLength": 419661,
+        "srcdocLength": 416697,
         "srcdocSha": "set",
         "matchesHtmlLength": true,
         "heading": "div.crystalized-ball",
@@ -197,7 +197,7 @@
           "h": 380
         }
       },
-      "at": "2026-12-04T22:54:59.446Z"
+      "at": "2026-12-05T01:07:17.880Z"
     },
     {
       "name": "preview_rect",
@@ -207,29 +207,29 @@
         "w": 445,
         "h": 380
       },
-      "at": "2026-12-04T22:54:59.609Z"
+      "at": "2026-12-05T01:07:17.928Z"
     },
     {
       "name": "workspace_captured_frames",
       "data": "PASS",
-      "at": "2026-12-04T22:54:59.612Z"
+      "at": "2026-12-05T01:07:17.929Z"
     },
     {
       "name": "workspace_frame_screenshot",
       "data": {
         "file": "workspace-with-frame.png"
       },
-      "at": "2026-12-04T22:54:59.756Z"
+      "at": "2026-12-05T01:07:17.978Z"
     },
     {
       "name": "downloads",
       "data": [
         {
-          "f": "div-crystalized-ball-ope9e93b.html",
-          "bytes": 419669
+          "f": "div-crystalized-ball-op43755a.html",
+          "bytes": 416705
         }
       ],
-      "at": "2026-12-04T22:55:04.769Z"
+      "at": "2026-12-05T01:07:22.987Z"
     },
     {
       "name": "downloaded_file_opened",
@@ -242,14 +242,14 @@
         },
         "bodyBg": "rgba(0, 0, 0, 0)"
       },
-      "at": "2026-12-04T22:55:10.796Z"
+      "at": "2026-12-05T01:07:28.569Z"
     },
     {
       "name": "downloaded_screenshot",
       "data": {
         "file": "downloaded-view.png"
       },
-      "at": "2026-12-04T22:55:10.903Z"
+      "at": "2026-12-05T01:07:28.597Z"
     }
   ]
 }

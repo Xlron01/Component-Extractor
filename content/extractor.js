@@ -720,6 +720,7 @@ const GenericRecorderProcessor = {
         scale: (context.ownerWindow.top || context.ownerWindow).devicePixelRatio || 1 }, (res) => {
         if (chrome.runtime.lastError) return reject(chrome.runtime.lastError);
         if (!res || !res.success) return reject(new Error(res && res.error || 'capture failed'));
+        if (res.meta) { (context.captureLog = context.captureLog || []).push(res.meta); }
         resolve(res.dataUrl);
       });
     });
@@ -815,6 +816,7 @@ const CanvasFreezeProcessor = {
         scale: (context.ownerWindow.top || context.ownerWindow).devicePixelRatio || 1 }, (res) => {
         if (chrome.runtime.lastError) return reject(chrome.runtime.lastError);
         if (!res || !res.success) return reject(new Error(res && res.error || 'Canvas capture refused'));
+        if (res.meta) { (context.captureLog = context.captureLog || []).push(res.meta); }
         resolve(res.dataUrl);
       });
     });
@@ -1410,6 +1412,7 @@ ${styleBlock.split('\n').map(l => '    ' + l).join('\n')}
   }
 
   return { html: finalHtml, css: '', mode: 'standalone', trace: context.processorTrace,
+    captures: (context.captureLog || []).slice(),
     cssInfo: { animation: context.animationInfo, shadow: context.shadowInfo,
       limitations: context.cssLimitations.slice() } };
 }
