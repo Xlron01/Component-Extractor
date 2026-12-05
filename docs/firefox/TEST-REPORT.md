@@ -215,7 +215,9 @@ Evidence: `research/firefox-e2e/armed-webgl/armed-A|B|C|D.png`, pixel analysis v
 | Replay bundle is embedded in the artifact | PASS | 7.85 MB artifact, `<canvas>` + replay `<script>` present in the download |
 | Replay runs without GL errors (BUGFIX-REPLAY-01) | PASS | `__suidReplayFrames` climbs continuously, `__suidReplayError` null, static fallback stays hidden |
 | Downloaded artifact renders the component | PASS | render-target readPixels (FLOAT): 23,950+ non-zero pixels; 1,406 distinct colors in the opened file |
-| Downloaded artifact is animated | PASS | 5.16% / 5.30% / 5.22% pixel change between frames 1.2 s apart (vs **0.00% and 226 colors for the unarmed export**) |
+| Downloaded artifact is animated | PASS | **5.17% / 5.30%** pixel change between frames 1.2 s apart (same-run unarmed baseline: **0.00% / 0.00%**) |
+| Same-run control (unarmed export) | PASS (expected: static) | 422 KB artifact, 0 canvas, 1 script, 0.00% change, 1,486 colors (the captured frame only) |
+| Armed artifact shape | PASS | 7.90 MB, 1 canvas, 3 scripts, 1,407 colors, replay frames climbing, replay error null |
 | Pointer response of THIS component | UNSUPPORTED | `__suid_replay_state__` pointer model is `[]`; correlation analysis of the recording (`scripts/pointer-correlation-probe.mjs`) shows every changed uniform evolves with time only — the demo has no pointer response to recover. The mechanism itself is verified: `tests/intelligence.test.js` builds overrides and a working dispatcher model from a pointer-driven uniform, and refuses time-only data |
 
 **Fourth isolated-world defect found and fixed along the way (BUGFIX-POINTER-01):**

@@ -263,7 +263,11 @@ async function runCase(label, armed) {
   const dlDir = join(EVIDENCE, 'profile', 'downloads');
   const files = existsSync(dlDir) ? readdirSync(dlDir).filter(f => !f.endsWith('.part')) : [];
   if (!files.length) { record(`${label}:download`, 'FAIL', 'none'); return info; }
-  const filePath = join(dlDir, files[files.length - 1]);
+  // newest by mtime, not by name: a shared profile keeps older artifacts and
+  // name order is not creation order.
+  const filePath = join(dlDir, files
+    .map(f => ({ f, m: statSync(join(dlDir, f)).mtimeMs }))
+    .sort((a, b) => b.m - a.m)[0].f);
   const view = await bidi.send('browsingContext.create', { type: 'tab' });
   await bidi.send('browsingContext.navigate', { context: view.context, url: 'file://' + filePath, wait: 'complete' });
   await sleep(4000);
