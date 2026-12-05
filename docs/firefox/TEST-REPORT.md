@@ -145,3 +145,18 @@ Investigated on real Firefox 161 with the real site (`scripts/firefox-reactbits-
 - The preview now shows an explicit notice when the component contains a captured frame ("Firefox cannot display embedded images inside the isolated preview — download it to view") instead of a silent empty box.
 - **Security fix found along the way:** "Open in new tab" used `window.open(blobUrl)` — a blob tab inherits the EXTENSION origin, which would have given untrusted extracted content access to extension APIs. It is now a download ("Download to view"); the file opens with its own origin and the embedded frame renders.
 - Content-script enqueue retries the lost-message case when the Firefox event page is suspended, and a failed enqueue now reports the reason instead of the old lying "Extraction queued…" toast.
+
+## Interactive behavior verification (preview + downloaded artifact)
+
+Test: `scripts/firefox-interactive-check.mjs` (evidence `research/firefox-e2e/interactive/`).
+A local page whose SELECTED element contains pointer-driven JS (a puck that follows the mouse) was extracted with the real extension, then tested in the Workspace preview and in the downloaded artifact.
+
+| Claim | Status | Evidence |
+|---|---|---|
+| Correct element extracted (not a child) | PASS | `div-box-op657359.html`, 4,103 bytes, contains `#box` + `#puck` + the unique marker |
+| Visual appearance (CSS/computed styles) preserved | PASS | full flattened styles embedded; markers present in the artifact |
+| Preview reacts to mouse movement | **FAIL (0.0 pixel change)** | 2 frames captured at different mouse positions: identical pixels |
+| Downloaded file reacts to mouse movement | **FAIL (0.0 pixel change)** | same |
+| JS interactivity (`<script>` listeners) preserved | **FAIL** | the extracted HTML contains **0 `<script>` tags** |
+
+Conclusion: the extraction preserves **structure + CSS appearance**, and embeds a **static captured frame** for Canvas/WebGL components (honestly classified, never presented as recovered interaction). **JavaScript-driven interactivity is not carried over** — the preview and the downloaded file are static representations. Pointer-response *recovery* exists only through the explicit arming flow (`Arm WebGL Capture` / `Arm + Calibrate Pointer`) and its results are classified by evidence.

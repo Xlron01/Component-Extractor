@@ -1,0 +1,71 @@
+{
+  "tool": "firefox-interactive-check",
+  "tag": "I9SOAK7",
+  "results": [
+    {
+      "name": "inspector_active",
+      "status": "PASS"
+    },
+    {
+      "name": "job_appears",
+      "status": "PASS",
+      "detail": "op-657359b4-523b-4eb1-91f6-b021c99f1099"
+    },
+    {
+      "name": "preview_payload",
+      "status": "PASS",
+      "detail": {
+        "x": 361,
+        "y": 263,
+        "w": 445,
+        "h": 380,
+        "srcdocLen": 4103,
+        "hasMarker": true,
+        "hasScript": false,
+        "hasPuck": true
+      }
+    },
+    {
+      "name": "preview_mouse_frames_saved",
+      "status": "PASS",
+      "detail": {
+        "rect": {
+          "x": 361,
+          "y": 263,
+          "w": 445,
+          "h": 380
+        }
+      }
+    },
+    {
+      "name": "downloaded",
+      "status": "PASS",
+      "detail": [
+        {
+          "f": "div-box-op657359.html",
+          "bytes": 4103
+        }
+      ]
+    },
+    {
+      "name": "downloaded_content",
+      "status": "PASS",
+      "detail": {
+        "marker": true,
+        "hasPuck": true,
+        "hasScript": false
+      }
+    },
+    {
+      "name": "download_mouse_frames_saved",
+      "status": "PASS",
+      "detail": {
+        "files": [
+          "download-A.png",
+          "download-B.png"
+        ]
+      }
+    }
+  ],
+  "finished": "2026-12-05T02:30:15.190Z"
+}
