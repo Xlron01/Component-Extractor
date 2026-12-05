@@ -3,7 +3,15 @@
 (function () {
   if (typeof window.suidIntelligenceInitialized !== 'undefined') return;
   window.suidIntelligenceInitialized = true;
-  const I = window.SuidIntel;
+  // Firefox's isolated content-script world has TWO distinct globals: `window`
+  // is the page's Xray proxy, `globalThis` is the sandbox global. Chrome (and
+  // Node) have one. intelligence-core.js attaches SuidIntel to globalThis, so a
+  // window-only lookup silently failed on Firefox: the orchestrator never
+  // registered, the recorder dump was never requested and a recoverable WebGL
+  // replay silently fell back to a static frame. Resolve from both worlds; the
+  // first branch is the original behavior (identical on Chrome), the second is
+  // the Firefox sandbox global — a bare reference never leaks to the page.
+  const I = window.SuidIntel || (typeof SuidIntel !== 'undefined' ? SuidIntel : null);
   if (!I) { console.error('[SUID] intelligence-core not loaded'); return; }
 
   const EVIDENCE_KEY = 'extractionEvidence';
@@ -242,10 +250,19 @@
 
     // Ask the MAIN-world recorder to publish its log into the shared DOM node.
     // The old harness did this manually; the real extension never did.
+    // A large log (thousands of recorded WebGL calls) takes longer than a fixed
+    // wait to serialize into the shared node — on Firefox the previous fixed
+    // 140ms window could close before the node existed, the recorder log signal
+    // was then read as absent, and a recoverable replay silently fell back to a
+    // static frame. Wait for the node itself, bounded.
     try {
       doc.dispatchEvent(new CustomEvent('__suid_dump_webgl__'));
       window.postMessage({ type: '__suid_dump_webgl__' }, '*');
-      await new Promise(r => setTimeout(r, 140));
+      const dumpDeadline = Date.now() + 2500;
+      while (Date.now() < dumpDeadline) {
+        if (doc.getElementById('__suid_webgl_recording__')) break;
+        await new Promise(r => setTimeout(r, 50));
+      }
     } catch (_) {}
 
     const signals = gatherSignals(element, opts);
@@ -257,9 +274,15 @@
     try {
       const pNode = doc.getElementById('__suid_webgl_recording__');
       const pData = pNode && pNode.textContent ? JSON.parse(pNode.textContent) : null;
-      if (pData && pData.pointers && pData.pointers.length >= 4 && window.SuidPointer) {
-        pointerCalibration = window.SuidPointer.calibrate(pData);
-        const model = window.SuidPointer.toDispatcherModel(pointerCalibration);
+      // Same cross-world lookup as the intelligence core above: Firefox's
+      // isolated world exposes pointer-response.js's API on the sandbox global
+      // (globalThis), not on the page window. A window-only lookup silently
+      // disabled pointer calibration — the replay then carried no overrides and
+      // the exported component could not react to the mouse.
+      const SuidPointer = window.SuidPointer || (typeof SuidPointer !== 'undefined' ? SuidPointer : null);
+      if (pData && pData.pointers && pData.pointers.length >= 4 && SuidPointer) {
+        pointerCalibration = SuidPointer.calibrate(pData);
+        const model = SuidPointer.toDispatcherModel(pointerCalibration);
         if (model && model.length) window.__suidPointerModel = model;
       }
     } catch (err) {

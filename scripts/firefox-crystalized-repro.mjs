@@ -149,9 +149,13 @@ const clickInfo = await evaluate(bidi, site.context, `
     var el = ball || canvas;
     if (!el) return null;
     var r = el.getBoundingClientRect();
-    el.scrollIntoView({ block: 'center' });
+    // instant scroll (a smooth page scroll leaves the rect outside the viewport
+    // and BiDi rejects the pointer target), then clamp inside the viewport
+    window.scrollTo(Math.max(0, r.left + window.scrollX - (window.innerWidth - r.width) / 2),
+                    Math.max(0, r.top + window.scrollY - (window.innerHeight - r.height) / 2));
     var r2 = el.getBoundingClientRect();
-    var x = Math.round(r2.x + r2.width / 2), y = Math.round(r2.y + r2.height / 2);
+    var x = Math.round(Math.min(Math.max(r2.x + r2.width / 2, 1), window.innerWidth - 2));
+    var y = Math.round(Math.min(Math.max(r2.y + r2.height / 2, 1), window.innerHeight - 2));
     var at = document.elementFromPoint(x, y);
     var stack = document.elementsFromPoint(x, y).slice(0, 4).map(function (e) {
       return e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\\s+/)[0] : '');

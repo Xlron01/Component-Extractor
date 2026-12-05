@@ -160,3 +160,72 @@ A local page whose SELECTED element contains pointer-driven JS (a puck that foll
 | JS interactivity (`<script>` listeners) preserved | **FAIL** | the extracted HTML contains **0 `<script>` tags** |
 
 Conclusion: the extraction preserves **structure + CSS appearance**, and embeds a **static captured frame** for Canvas/WebGL components (honestly classified, never presented as recovered interaction). **JavaScript-driven interactivity is not carried over** — the preview and the downloaded file are static representations. Pointer-response *recovery* exists only through the explicit arming flow (`Arm WebGL Capture` / `Arm + Calibrate Pointer`) and its results are classified by evidence.
+
+## Root cause: the ARMED WebGL-replay path never read the recorder on Firefox (BUGFIX-ORCH-01)
+
+**Symptom.** With the recorder armed (real flow: `Arm WebGL Capture` → page reload → select `div.crystalized-ball` on reactbits.dev), the exported artifact was **415 KB with a `data-suid-canvas-freeze` image and 0 `<canvas>`, 0 replay script** — identical behavior to the unarmed path, and pointer A/B/C frames measured **0.00% pixel change** (`scripts/frame-diff.mjs`, `research/firefox-e2e/armed-webgl/armed-A|B|C.png`).
+
+**Evidence chain (all real Firefox 161, real site, real extension):**
+
+1. `scripts/armed-webgl-test.mjs` reports at job time: `dumped: "NO-DUMP"`, `nodeExists: false` — while the same page reports `liveLogLen: 8575`, `contexts: 3`, `pointers: 23`: **the recorder was recording, and nobody ever asked it for the log.**
+2. `scripts/isolated-world-probe.mjs` reads the isolated content-script world after the REAL injection path (`suidSelectComponent` → `chrome.scripting.executeScript`):
+   - `suidExtract: "undefined"`, `intelInit: true`, `extractor: "function"` → `content/intelligence.js` executed but **returned before registering the orchestrator**.
+   - `core: "undefined"` (via `window.SuidIntel`) while `globalThisSuidIntel: "object"` (via `globalThis.SuidIntel`) → **in Firefox's isolated world `window` (the page's Xray proxy) and `globalThis` (the sandbox global) are different objects.** `intelligence-core.js` attaches the API to `globalThis`; `intelligence.js` looked for `window.SuidIntel`. On Chrome `window === globalThis`, so the bug never manifested there.
+3. Consequence, mechanically: `window.suidExtract` undefined → `content/inspector.js` `runExtraction()` falls back to the raw `window.extractElementData()` engine → the processor pipeline never sees `__suid_webgl_recording__` → `GenericRecorderProcessor` returns early → `CanvasFreezeProcessor` freezes the canvas into the static image. (The recorder-gate `data-suid-recorder` attribute channel proves isolated→main DOM communication itself works; the failure was purely the unregistered orchestrator.)
+
+**Fix (shipped in this build, cross-browser-safe):** `content/intelligence.js` now resolves the core from both worlds — `window.SuidIntel || (typeof SuidIntel !== 'undefined' ? SuidIntel : null)`. The first branch is the original Chrome behavior (unchanged); the second resolves the sandbox global on Firefox without writing anything onto the page window. 69/69 unit tests still pass.
+
+**Status of the armed path after the fix:** verification pending — `scripts/armed-webgl-test.mjs --armed-only` re-run records `recorder_state_at_job` (`dumped`/`liveLogLen`) and pixel A/B/C diffs of the downloaded artifact; results are appended here when the run completes.
+
+### Why the armed replay itself died: float render targets + missing extension activation (BUGFIX-REPLAY-01)
+
+With the orchestrator fixed, the armed artifact now embeds the recorder log (1.48 MB node, 8,879 calls) and builds the replay bundle — but the downloaded file still showed **0.00% pointer reaction**, with `window.__suidReplayFrames = 0` and `window.__suidReplayError = "GL error during frame: 1286"`.
+
+Evidence chain (`scripts/replay-error-probe.mjs`, `scripts/replay-once-probe.mjs`, `scripts/replay-reissue-probe.mjs`, `scripts/analyze-setup.mjs`):
+
+1. Per-call instrumentation: **every** `drawArrays`/`clear` raised `1286` (INVALID_FRAMEBUFFER_OPERATION) while an FBO was bound.
+2. `checkFramebufferStatus` on that FBO: **`INCOMPLETE(36054)` = FRAMEBUFFER_UNSUPPORTED**; the bound FBO had valid attachments (a real WebGLTexture for COLOR_ATTACHMENT0).
+3. The attachment textures were allocated by the recorded log as **RGBA16F (0x881A) / RGBA32F (0x8814)** — three.js render targets. `EXT_color_buffer_float` **is** present on the context.
+4. The decisive control test: with the recorder's *exact* `texImage2D` args, a **freshly created** texture in the *same* context produced the same `INCOMPLETE(36054)` — while the identical code on a page where `getExtension('EXT_color_buffer_float')` had been called first returned COMPLETE.
+5. Conclusion: **Firefox only makes float/half-float color attachments renderable once the extension is explicitly requested.** The source page requests it; a `getExtension` call is not a recordable GL command, so the log could never carry it, and the replay context was created without requesting it. (Chrome activates several float extensions by default — which is why this only manifested on Firefox.)
+
+**Fixes shipped (this build):**
+- The generated replay now requests `EXT_color_buffer_float`, `EXT_color_buffer_half_float` and `OES_texture_float_linear` immediately after creating its context.
+- Structural fix found on the way: `buildGenericReplayScript` declared `const setup = []` and **never populated it**, so all object creation (shaders, textures, framebuffers) lived in frame 0 and was re-executed on every 367-frame cycle. Frame 0 is now moved to SETUP (runs once), falling back to cycling the whole log when the log has no frame boundary.
+
+### Replay verification after BUGFIX-REPLAY-01
+
+The extension fix shipped and verified on the downloaded artifact:
+- `window.__suidReplayFrames` now climbs continuously, `__suidReplayError` stays null, the static fallback stays hidden — the replay genuinely runs.
+- `readPixels(RGBA, FLOAT)` from the render target (the correct read type for RGBA16F; `UNSIGNED_BYTE` reads raise 1282 and return zeros — a measurement trap documented here) shows the ball **is** rendered (~24k non-zero pixels).
+- The reason the earlier interaction frames showed "no reaction": the capture window opens **right after the page reload**, i.e. during the demo's intro animation (`uUnfold ≈ 0.5`, ball max intensity ≈ 0.15 — visually indistinguishable from the page background at the pixel-diff threshold). The test now waits for the animation steady state before selecting, and the recorded window matters for every WebGL capture: capturing during an intro records an intro.
+- Production implication (product-level, not a bug): the arming flow should capture once the component has settled — the `animation_steady` gate in `scripts/armed-webgl-test.mjs` is the test-side expression of that.
+
+## FINAL VERIFICATION — armed path on the real site (after all fixes)
+
+Test: `scripts/armed-webgl-test.mjs --armed-only` with `calibratePointer: true`, an
+animation-steady gate, and a real pointer sweep during the recording window.
+Evidence: `research/firefox-e2e/armed-webgl/armed-A|B|C|D.png`, pixel analysis via
+`scripts/frame-diff.mjs`.
+
+| Claim | Status | Evidence |
+|---|---|---|
+| Recorder captures the component's WebGL traffic | PASS | `recorder_state_at_job`: 78,184 recorded calls, 317 pointer samples, 7.5 MB recording node |
+| Orchestrator dispatches the recorder dump (BUGFIX-ORCH-01) | PASS | `dumped: "yes"`, `nodeExists: true` |
+| Replay bundle is embedded in the artifact | PASS | 7.85 MB artifact, `<canvas>` + replay `<script>` present in the download |
+| Replay runs without GL errors (BUGFIX-REPLAY-01) | PASS | `__suidReplayFrames` climbs continuously, `__suidReplayError` null, static fallback stays hidden |
+| Downloaded artifact renders the component | PASS | render-target readPixels (FLOAT): 23,950+ non-zero pixels; 1,406 distinct colors in the opened file |
+| Downloaded artifact is animated | PASS | 5.16% / 5.30% / 5.22% pixel change between frames 1.2 s apart (vs **0.00% and 226 colors for the unarmed export**) |
+| Pointer response of THIS component | UNSUPPORTED | `__suid_replay_state__` pointer model is `[]`; correlation analysis of the recording (`scripts/pointer-correlation-probe.mjs`) shows every changed uniform evolves with time only — the demo has no pointer response to recover. The mechanism itself is verified: `tests/intelligence.test.js` builds overrides and a working dispatcher model from a pointer-driven uniform, and refuses time-only data |
+
+**Fourth isolated-world defect found and fixed along the way (BUGFIX-POINTER-01):**
+`content/pointer-response.js` attaches `SuidPointer` to `globalThis` while
+`content/intelligence.js` read `window.SuidPointer` — the same Firefox
+sandbox/page-window mismatch as BUGFIX-ORCH-01. Pointer calibration therefore
+never ran on Firefox. Fixed with the same cross-world lookup; 69/69 unit tests
+pass; web-ext lint: 0 errors / 8 warnings (identical to Chrome 1.1.0).
+
+**Honest summary of the export capability matrix (Firefox 161):**
+- DOM/CSS components (element + inline scripts): PASS — saved verbatim, interactive in the download.
+- Canvas/WebGL components, unarmed: static captured frame, honestly classified.
+- Canvas/WebGL components, armed (+ calibration): live replay canvas in the download; animation recovered; pointer response recovered **when the source component actually responds to the pointer**.

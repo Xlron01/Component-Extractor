@@ -594,7 +594,6 @@ const WebGLLiveProcessor = {
 // standalone replay of the recorded draw calls. A static compositor frame is
 // embedded underneath and is revealed automatically if replay setup fails.
 function buildGenericReplayScript(log, images, overrides) {
-  const setup = [];
   const frames = [];
   let current = [];
   for (const e of log) {
@@ -602,6 +601,12 @@ function buildGenericReplayScript(log, images, overrides) {
     current.push(e);
   }
   if (current.length) frames.push(current);
+  // The pre-render setup (object creation, shader compilation, render-target
+  // allocation) must run ONCE: the frame loop cycles FRAMES forever, so leaving
+  // it in frame 0 would re-create every program/texture/framebuffer on each
+  // cycle. Move it to SETUP; when the log has no frame boundary at all, keep
+  // cycling the whole log (the old behavior).
+  const setup = frames.length > 1 ? frames.shift() : [];
   const pointerOverrides = Array.isArray(overrides) ? overrides : [];
 
   return `(function(){
@@ -612,6 +617,15 @@ var fallback=c.parentNode&&c.parentNode.querySelector('img[data-suid-static-fall
 var gl=c.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true});
 function fail(e){window.__suidReplayError=String(e);if(fallback)fallback.style.display='block';c.style.display='none';}
 if(!gl){fail('WebGL2 unavailable');return;}
+ // Firefox only makes float / half-float COLOR attachments renderable once the
+ // extension is explicitly requested (Chrome activates several by default, and
+ // the source page requested it — a getExtension call is not a recordable GL
+ // command, so the log could never carry it). Without this, recorded RGBA16F /
+ // RGBA32F render targets attach into FRAMEBUFFER_UNSUPPORTED and every draw and
+ // clear raises GL_INVALID_FRAMEBUFFER_OPERATION (1286).
+ gl.getExtension('EXT_color_buffer_float');
+ gl.getExtension('EXT_color_buffer_half_float');
+ gl.getExtension('OES_texture_float_linear');
  function lerpPoints(points,x){
   if(!points||!points.length)return 0;
   if(x<=points[0][0])return points[0][1];

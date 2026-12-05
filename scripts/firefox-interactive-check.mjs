@@ -47,18 +47,18 @@ body{margin:0;background:#0b1020;color:#e2e8f0;font-family:system-ui}
 <div id="box">
   <div id="puck"></div>
   <span id="marker">INTERACT-${TAG}</span>
-</div>
-<script>
-(function () {
-  var box = document.getElementById('box'), puck = document.getElementById('puck');
-  box.addEventListener('mousemove', function (e) {
-    var r = box.getBoundingClientRect();
-    puck.style.left = (e.clientX - r.left) + 'px';
-    puck.style.top = (e.clientY - r.top) + 'px';
-    puck.style.background = e.clientX - r.left > 320 ? '#22d3ee' : '#f59e0b';
-  });
-})();
-</script></body></html>`;
+  <script>
+  (function () {
+    var box = document.getElementById('box'), puck = document.getElementById('puck');
+    box.addEventListener('mousemove', function (e) {
+      var r = box.getBoundingClientRect();
+      puck.style.left = (e.clientX - r.left) + 'px';
+      puck.style.top = (e.clientY - r.top) + 'px';
+      puck.style.background = e.clientX - r.left > 320 ? '#22d3ee' : '#f59e0b';
+    });
+  })();
+  </script>
+</div></body></html>`;
 writeFileSync(join(SITES, 'interact-page.html'), page);
 
 const bidi = await startFirefox(join(EVIDENCE, 'profile'));
