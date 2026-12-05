@@ -26,6 +26,12 @@ Firefox 140+ (verified on 161.0 Release):
 - The Workspace now shows the extension-produced captured frame as a plain image (MIME-restricted to png/jpeg/webp, size-bounded) outside the sandbox, so the component is visible on Firefox too; the download path was already correct and now contains the right frame.
 - Evidence: real reactbits.dev extraction (crystalized ball) — new operationId, 419 KB artifact, captured frame matches the source region; plus harness correlation fixes and 5 new regression tests (63/63 unit tests).
 
+### 1.2.0 — Capture source fix (BUGFIX-FIREFOX-CAPTURE-01)
+- **Root cause**: `tabs.captureVisibleTab(windowId)` captures whichever tab is ACTIVE — and the Workspace tab auto-opens right after an enqueue, so captured Canvas/WebGL frames were screenshots of the extension's own Workspace UI instead of the page component.
+- **Fix**: Firefox now captures through `browser.tabs.captureTab(sourceTabId)` (promise-only — appending a callback is rejected with "Incorrect argument types"), routed through the platform adapter. Chrome has no captureTab, so it verifies the source tab is the active tab and **fails closed** rather than capturing another tab; it never switches the user's tab.
+- **Provenance**: every capture records captureMethod, target tab, crop, scale, output size, byte length and SHA-256 in the operation's result.
+- **Evidence**: identical captures (same SHA-256) whether the source tab or the Workspace is active; the deterministic source-vs-workspace test captures the red source canvas (91.4% red, zero Workspace pixels) while the Workspace is active; the real reactbits.dev crystalized-ball component extracts and downloads with the ball visible.
+
 ### Post-release fixes included in this build
 - The Workspace confirm dialog no longer renders permanently ("Are you sure?" with dead buttons) — the `hidden` attribute now wins over CSS `display`.
 - The popup's Completed state has a **Select Component** button again.
