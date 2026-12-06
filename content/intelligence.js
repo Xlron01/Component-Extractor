@@ -278,11 +278,13 @@
       // isolated world exposes pointer-response.js's API on the sandbox global
       // (globalThis), not on the page window. A window-only lookup silently
       // disabled pointer calibration — the replay then carried no overrides and
-      // the exported component could not react to the mouse.
-      const SuidPointer = window.SuidPointer || (typeof SuidPointer !== 'undefined' ? SuidPointer : null);
-      if (pData && pData.pointers && pData.pointers.length >= 4 && SuidPointer) {
-        pointerCalibration = SuidPointer.calibrate(pData);
-        const model = SuidPointer.toDispatcherModel(pointerCalibration);
+      // the exported component could not react to the mouse. NOTE: the local
+      // alias MUST NOT be named SuidPointer — a same-named const hits the
+      // temporal dead zone inside its own initializer (typeof throws).
+      const pointerApi = window.SuidPointer || (typeof SuidPointer !== 'undefined' ? SuidPointer : null);
+      if (pData && pData.pointers && pData.pointers.length >= 4 && pointerApi) {
+        pointerCalibration = pointerApi.calibrate(pData);
+        const model = pointerApi.toDispatcherModel(pointerCalibration);
         if (model && model.length) window.__suidPointerModel = model;
       }
     } catch (err) {

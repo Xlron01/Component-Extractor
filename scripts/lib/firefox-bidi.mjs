@@ -4,7 +4,7 @@
 // webExtension.install to load the packaged build as a temporary add-on.
 import { spawn, execSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, rmSync, readdirSync, existsSync, copyFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, extname } from 'node:path';
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import WebSocket from 'ws';
@@ -33,7 +33,17 @@ export function startSiteServer(sitesDir, portBase = 8901) {
       const rel = req.url.split('?')[0];
       const file = join(sitesDir, rel === '/' ? '/card-site.html' : rel);
       const data = readFileSync(file);
-      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+      // research fidelity: serve real content types (images/JSON), the earlier
+      // text/html-for-everything behavior broke asset-dependent fixtures.
+      const ext = extname(file).toLowerCase();
+      const types = {
+        '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
+        '.js': 'text/javascript; charset=utf-8', '.json': 'application/json',
+        '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+        '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2',
+        '.txt': 'text/plain; charset=utf-8'
+      };
+      res.writeHead(200, { 'content-type': types[ext] || 'application/octet-stream' });
       res.end(data);
     } catch (_) {
       res.writeHead(404, { 'content-type': 'text/plain' });
