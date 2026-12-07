@@ -116,6 +116,35 @@ const CASES = [
     })()`
   },
   {
+    // React Bits PRO (user-requested site) — the Horizon Bloom component page's
+    // title block: a real Pro DOM/CSS element of the site's design system.
+    // (The page's live WebGL/SVG demo is fully covered by child layers, so a
+    // real click there extracts the top layer — click behavior stays honest and
+    // that is documented as a limitation, not forced.)
+    id: 'T11-pro-dom', page: 'https://pro.reactbits.dev/docs/components/horizon-bloom', target: 'h1', armed: false,
+    inputs: [[0.5, 0.5], [0.85, 0.3]],
+    state: `(function () {
+      var h1 = document.querySelector('h1') || document.body.firstElementChild;
+      var cs = getComputedStyle(h1);
+      return { heading: h1.textContent.trim().slice(0, 40), tag: h1.tagName.toLowerCase(),
+               fontSize: cs.fontSize, fontWeight: cs.fontWeight, letterSpacing: cs.letterSpacing,
+               fontFamily: cs.fontFamily.slice(0, 40), color: cs.color };
+    })()`
+  },
+  {
+    // React Bits PRO — a library component card (DOM/CSS, real site).
+    id: 'T12-pro-card', page: 'https://pro.reactbits.dev/docs/components?category=Backgrounds', target: 'a.group', armed: false,
+    inputs: [[0.5, 0.5], [0.8, 0.3]],
+    state: `(function () {
+      var card = document.querySelector('a.group') || document.body.firstElementChild;
+      var h3 = card.querySelector ? card.querySelector('h3') : null;
+      var cs = getComputedStyle(card);
+      return { heading: h3 ? h3.textContent.trim() : null, tag: card.tagName.toLowerCase(),
+               radius: cs.borderRadius, borderWidth: cs.borderTopWidth,
+               position: cs.position, overflow: cs.overflow, display: cs.display };
+    })()`
+  },
+  {
     id: 'T7-shadow-dom', page: 'shadow-site.html', target: '#host', armed: false,
     inputs: [[0.5, 0.5]],
     state: `(function () {
@@ -350,21 +379,21 @@ for (const c of (ONLY ? CASES.filter(x => ONLY.includes(x.id)) : CASES)) {
         // find a point where the intended element is the composed event target
         // (clicking a container's center often hits a child, which changes what
         // the product extracts)
-        var best = null;
-        for (var gy = 0.15; gy <= 0.9 && !best; gy += 0.1) {
-          for (var gx = 0.1; gx <= 0.9 && !best; gx += 0.1) {
+        var best = null, exact = null;
+        for (var gy = 0.1; gy <= 0.95; gy += 0.08) {
+          for (var gx = 0.05; gx <= 0.95; gx += 0.08) {
             var x = Math.round(r.x + r.width * gx), y = Math.round(r.y + r.height * gy);
             if (x < 1 || y < 1 || x > window.innerWidth - 2 || y > window.innerHeight - 2) continue;
             var hit = document.elementFromPoint(x, y);
             if (!hit) continue;
             var path = (hit.composedPath && hit.composedPath()) || [hit];
-            if (path.indexOf(el) !== -1 || hit === el) {
-              // prefer the shallowest hit that still includes the target
-              if (path.length && path[0] === el) { best = { x: x, y: y, hit: 'exact' }; }
-              else if (!best) { best = { x: x, y: y, hit: 'composed' }; }
-            }
+            if (path.indexOf(el) === -1 && hit !== el) continue;
+            if (path[0] === el) { exact = { x: x, y: y, hit: 'exact' }; break; }
+            if (!best) best = { x: x, y: y, hit: 'composed' };
           }
+          if (exact) break;
         }
+        if (exact) best = exact;
         if (!best) {
           best = { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), hit: 'center-fallback' };
         }

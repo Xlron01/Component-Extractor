@@ -101,6 +101,46 @@ function findTargetById(targetId) {
   return null;
 }
 
+// ── Extraction root resolution (BUGFIX-IFRAME-IDENTITY-01) ────────────────────
+// Historical behavior: selecting an IFRAME extracts its CONTENT (srcdoc is
+// materialized; same-origin frames are read from contentDocument). The queued
+// flow previously extracted the iframe element itself — an empty shell. One
+// resolver is used by both the legacy click path and the queued job path.
+async function resolveExtractionRoot(target) {
+  const tag = target && target.tagName ? target.tagName.toLowerCase() : '';
+  if (tag !== 'iframe') return { element: target, cleanup: null };
+
+  if (target.hasAttribute('srcdoc')) {
+    const srcdoc = target.getAttribute('srcdoc') || '';
+    const tmpFrame = document.createElement('iframe');
+    tmpFrame.style.cssText =
+      'position:fixed;width:1280px;height:800px;opacity:0;pointer-events:none;z-index:-9999;top:0;left:0;';
+    tmpFrame.srcdoc = srcdoc;
+    document.body.appendChild(tmpFrame);
+    await new Promise(resolve => {
+      tmpFrame.addEventListener('load', resolve, { once: true });
+      setTimeout(resolve, 2500); // a hidden srcdoc frame may never fire load
+    });
+    try {
+      const inner = tmpFrame.contentDocument && tmpFrame.contentDocument.body;
+      if (inner) {
+        const firstReal = inner.children.length === 1 && inner.firstElementChild.tagName !== 'SCRIPT'
+          ? inner.firstElementChild : inner;
+        // keep the frame alive until extraction finished: clone now, remove later
+        return { element: firstReal, cleanup: () => tmpFrame.remove() };
+      }
+    } catch (_) { /* cross-origin materialization — fall through */ }
+    tmpFrame.remove();
+    return { element: target, cleanup: null };
+  }
+
+  try {
+    const inner = target.contentDocument && target.contentDocument.body;
+    if (inner) return { element: inner.firstElementChild || inner, cleanup: null };
+  } catch (_) { /* cross-origin iframe — cannot access */ }
+  return { element: target, cleanup: null };
+}
+
 async function runQueuedJob(operationId, targetId) {
   postToBackground({ action: 'suidJobProgress', operationId, status: 'Validating' });
   const target = findTargetById(targetId);
@@ -109,8 +149,11 @@ async function runQueuedJob(operationId, targetId) {
       status: 'Failed', error: 'Target element no longer present in the source tab' });
     return;
   }
+  let cleanup = null;
   try {
-    const data = await runExtraction(target);
+    const resolved = await resolveExtractionRoot(target);
+    cleanup = resolved.cleanup;
+    const data = await runExtraction(resolved.element);
     await postToBackground({
       action: 'suidJobResult', operationId, result: data,
       evidence: data && data.evidence ? data.evidence : null
@@ -119,6 +162,8 @@ async function runQueuedJob(operationId, targetId) {
   } catch (err) {
     await postToBackground({ action: 'suidJobResult', operationId,
       status: 'Failed', error: String(err && err.message || err) });
+  } finally {
+    if (cleanup) cleanup();
   }
 }
 
@@ -166,15 +211,29 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 });
 
 // ── Precise Element targeting — ignores transparent overlay shells & extensions ──
+// A "shield" is an invisible wrapper that only forwards pointer events. Media and
+// replaced elements are CONTENT even when they are transparent and childless:
+// a WebGL/2D canvas is exactly that, so treating it as a shield made a direct
+// canvas click fall through to the body and extract the whole page.
+const CONTENT_ELEMENTS = new Set(['CANVAS', 'SVG', 'VIDEO', 'AUDIO', 'IMG', 'IFRAME', 'PICTURE']);
+
+function isContentElement(el) {
+  var tag = el && el.tagName ? el.tagName.toUpperCase() : '';
+  return CONTENT_ELEMENTS.has(tag);
+}
+
 function getTargetElement(e) {
   const elements = document.elementsFromPoint(e.clientX, e.clientY);
   for (const el of elements) {
     if (el === document.body || el === document.documentElement) return el;
-    
+
     // Ignore Chrome extension elements or inspector overlays
     if (el.id === '__suid_toast__' || el.tagName.toLowerCase().startsWith('plasmo-')) {
       continue;
     }
+
+    // Never skip content elements (a canvas is not an overlay).
+    if (isContentElement(el)) return el;
 
     const style = (el.ownerDocument.defaultView || window).getComputedStyle(el);
     const isShield =
@@ -182,7 +241,7 @@ function getTargetElement(e) {
       style.backgroundImage === 'none' &&
       el.textContent.trim() === '' &&
       el.children.length === 0;
-    
+
     if (isShield) continue;
     return el;
   }
@@ -267,10 +326,20 @@ function handleClick(e) {
 
   if (enqueueMode) {
     const targetId = assignTargetId(target);
+    // Frame identity vs TAB identity (BUGFIX-IFRAME-IDENTITY-01): a selection
+    // inside a frame used to send the FRAME's location as the job's sourceUrl
+    // while sourceTabId stayed the tab's id. The background validates the job
+    // against the live TAB url, so every frame selection failed with
+    // "Source tab navigated". Only a top-level document may speak for the tab;
+    // frames send their own URL separately as evidence (frameUrl), and the
+    // background fills the trusted sourceUrl from the sender's tab.
+    let isTopFrame = true;
+    try { isTopFrame = window.self === window.top; } catch (_) { isTopFrame = true; }
     postToBackground({
       action: 'suidJobEnqueue',
       sourceTabId: selectionTabId,
-      sourceUrl: location.href,
+      ...(isTopFrame ? { sourceUrl: location.href } : {}),
+      frameUrl: location.href,
       componentName: describeComponent(target),
       componentIdentity: componentIdentity(target),
       targetId
@@ -290,46 +359,16 @@ function handleClick(e) {
   const tag = target.tagName.toLowerCase();
 
   // ── Case 1: srcdoc iframe (e.g. aura.build, ui.aceternity.com) ─────────────
-  if (tag === 'iframe' && target.hasAttribute('srcdoc')) {
-    const srcdoc = target.getAttribute('srcdoc');
-    const tmpFrame = document.createElement('iframe');
-    tmpFrame.style.cssText =
-      'position:fixed;width:1280px;height:800px;opacity:0;pointer-events:none;z-index:-9999;top:0;left:0;';
-    tmpFrame.srcdoc = srcdoc;
-    document.body.appendChild(tmpFrame);
-
-    tmpFrame.addEventListener('load', () => {
-      setTimeout(() => {
-        const inner = tmpFrame.contentDocument.body;
-        const firstReal =
-          inner.children.length === 1 && inner.firstElementChild.tagName !== 'SCRIPT'
-            ? inner.firstElementChild
-            : inner;
-        runExtraction(firstReal).then(data => {
-          tmpFrame.remove();
-          finishExtraction(data);
-        }).catch(err => {
-          console.error('[SUID] Extraction failed:', err);
-          tmpFrame.remove();
-        });
-      }, 600);
+  // ── Case 2: same-origin live iframe ────────────────────────────────────────
+  // Both share resolveExtractionRoot with the queued path (single resolver,
+  // no duplicated iframe logic).
+  if (tag === 'iframe') {
+    resolveExtractionRoot(target).then(resolved => {
+      runExtraction(resolved.element)
+        .then(data => { if (resolved.cleanup) resolved.cleanup(); finishExtraction(data); })
+        .catch(err => { console.error('[SUID] Extraction failed:', err); if (resolved.cleanup) resolved.cleanup(); });
     });
     return;
-  }
-
-  // ── Case 2: same-origin live iframe ─────────────────────────────────────────
-  if (tag === 'iframe') {
-    try {
-      const inner = target.contentDocument && target.contentDocument.body;
-      if (inner) {
-        runExtraction(inner.firstElementChild || inner)
-          .then(finishExtraction)
-          .catch(err => console.error('[SUID] Extraction failed:', err));
-        return;
-      }
-    } catch {
-      console.warn('[SUID] Cross-origin iframe — cannot access.');
-    }
   }
 
   // ── Case 3: normal element on any website (isolates the exact element clicked) ──

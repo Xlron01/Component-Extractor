@@ -41,7 +41,7 @@
 
   const TERMINAL = new Set([STATUS.Completed, STATUS.Partial, STATUS.Failed, STATUS.Cancelled]);
   const INJECT_FILES = ['content/extractor.js', 'content/pointer-response.js',
-    'content/intelligence-core.js', 'content/intelligence.js', 'content/inspector.js'];
+    'content/spec.js', 'content/intelligence-core.js', 'content/intelligence.js', 'content/inspector.js'];
 
   function nowIso() { return new Date().toISOString(); }
   function keyFor(prefix) {
@@ -107,12 +107,20 @@
     });
   }
 
-  function sendMessageToTab(chromeApi, tabId, message) {
+  function sendMessageToTab(chromeApi, tabId, message, options) {
     if (!chromeApi || !chromeApi.tabs || !chromeApi.tabs.sendMessage) {
       return Promise.resolve({ success: true });
     }
+    // The message is delivered to EVERY frame in the tab unless a frameId is
+    // given. Extraction dispatch must reach exactly one frame (the one holding
+    // the selected element) — including the MAIN frame (frameId 0): a page with
+    // embedded iframes otherwise lets a foreign frame answer
+    // 'Target element no longer present' and race the real result away.
+    const args = options && Number.isInteger(options.frameId)
+      ? [tabId, message, { frameId: options.frameId }]
+      : [tabId, message];
     return callWithCallback(chromeApi.tabs.sendMessage.bind(chromeApi.tabs),
-      [tabId, message], response => response || { success: true }, { success: true })
+      args, response => response || { success: true }, { success: true })
       .then(response => {
         if (response && response.__chromeError) {
           return { success: false, error: response.__chromeError };
@@ -224,11 +232,13 @@
 
       try {
         await manager._validateSource(job);
+        // Exactly-once: dispatch only to the frame that owns the target
+        // (sourceFrameId is always an integer — 0 for the main frame).
         const response = await sendMessageToTab(chromeApi, job.sourceTabId, {
           action: 'suidRunJob',
           operationId: job.operationId,
           targetId: job.targetId || null
-        });
+        }, { frameId: Number.isInteger(job.sourceFrameId) ? job.sourceFrameId : 0 });
         if (response && response.__chromeError) throw new Error(response.__chromeError);
         if (response && response.success === false && response.error) {
           throw new Error(response.error);
@@ -321,6 +331,11 @@
       const frameId = Number.isInteger(req.sourceFrameId) ? req.sourceFrameId
         : (sender && Number.isInteger(sender.frameId) ? sender.frameId : 0);
       const rawUrl = req.sourceUrl || (sender && sender.tab && sender.tab.url) || '';
+      // Frame identity is recorded separately and NEVER validated against the
+      // tab: a frame URL is evidence/correlation data. The trusted job URL is
+      // the TAB url (caller-provided only when the caller is the top document,
+      // otherwise the sender's tab url fills it). See BUGFIX-IFRAME-IDENTITY-01.
+      const rawFrameUrl = req.frameUrl || '';
       const at = nowIso();
       const job = {
         // operationId is always minted here — never taken from a caller — so
@@ -329,6 +344,8 @@
         sourceTabId: tabId,
         sourceFrameId: frameId,
         sourceUrl: security ? security.redactUrl(rawUrl) : String(rawUrl).split(/[?#]/)[0],
+        frameUrl: rawFrameUrl ? (security ? security.redactUrl(rawFrameUrl)
+          : String(rawFrameUrl).split(/[?#]/)[0]) : null,
         componentName: String(req.componentName || 'Component').slice(0, 200),
         componentIdentity: String(req.componentIdentity || req.componentName || 'unknown').slice(0, 300),
         targetId: req.targetId || null,

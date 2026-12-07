@@ -1,0 +1,51 @@
+{
+ "candidates": [
+  {
+   "tag": "div",
+   "cls": "docs-route-fade",
+   "rect": {
+    "w": 936,
+    "h": 3517,
+    "x": 312,
+    "y": 145
+   },
+   "hasGradient": false,
+   "hasCanvas": false,
+   "hasVideo": false,
+   "hasImg": false,
+   "animated": true,
+   "kids": 1,
+   "textLen": 8238,
+   "gradient": null,
+   "filter": null,
+   "coveredBy": "self"
+  },
+  {
+   "tag": "div",
+   "cls": "absolute inset-0 rounded-xl pointer-events-none",
+   "rect": {
+    "w": 934,
+    "h": 600,
+    "x": 313,
+    "y": 330
+   },
+   "hasGradient": true,
+   "hasCanvas": false,
+   "hasVideo": false,
+   "hasImg": false,
+   "animated": false,
+   "kids": 0,
+   "textLen": 0,
+   "gradient": "linear-gradient(to right, rgb(31, 31, 31) 1px, rgba(0, 0, 0, 0) 1px), ",
+   "filter": null,
+   "coveredBy": "w-full h-full border-0"
+  }
+ ],
+ "unlock": [
+  {
+   "tag": "h2",
+   "text": "Unlock Horizon Bloom",
+   "size": "0x0"
+  }
+ ]
+}

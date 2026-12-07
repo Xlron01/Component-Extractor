@@ -1,0 +1,20 @@
+{
+ "paywallWords": [
+  "Unlock",
+  "Pro",
+  "Premium",
+  "Login"
+ ],
+ "stackAtCenter": [],
+ "layers": [
+  {
+   "cls": "fixed top-0 left-0 right-0 z-999998",
+   "z": "999998",
+   "size": "1280x105",
+   "visible": true
+  }
+ ],
+ "demoText": "CustomizeResetPresetDawnWarm Color#FF9FFCCool Color#5227FFBackground#0A0A0AHorizon0.72Curvature1.00Tilt0°Sun Position0.1",
+ "scriptsOnPage": 9,
+ "inlineScripts": 23
+}

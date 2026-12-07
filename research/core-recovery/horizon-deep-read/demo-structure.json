@@ -1,0 +1,257 @@
+{
+ "found": true,
+ "sectionRect": {
+  "w": 936,
+  "h": 470
+ },
+ "tree": [
+  {
+   "tag": "div",
+   "cls": "flex items-center justify-between mb-3",
+   "size": "936x32",
+   "pos": "static",
+   "overflow": "visible"
+  },
+  {
+   "tag": "h3",
+   "cls": "text-2xl font-semibold tracking-tight",
+   "size": "113x32",
+   "pos": "static",
+   "overflow": "visible",
+   "text": "Customize"
+  },
+  {
+   "tag": "button",
+   "cls": "inline-flex items-center gap-1.5 rounded-lg border px-2.5 h-",
+   "size": "75x32",
+   "pos": "static",
+   "overflow": "visible",
+   "opacity": "0.5",
+   "pe": "none"
+  },
+  {
+   "tag": "svg",
+   "cls": "",
+   "size": "14x14",
+   "pos": "static",
+   "overflow": "hidden",
+   "pe": "none"
+  },
+  {
+   "tag": "path",
+   "cls": "",
+   "size": "12x12",
+   "pos": "static",
+   "overflow": "visible",
+   "pe": "none",
+   "text": ""
+  },
+  {
+   "tag": "path",
+   "cls": "",
+   "size": "5x5",
+   "pos": "static",
+   "overflow": "visible",
+   "pe": "none",
+   "text": ""
+  },
+  {
+   "tag": "div",
+   "cls": "rounded-xl border bg-muted/50 p-[3px]",
+   "size": "936x426",
+   "pos": "static",
+   "overflow": "visible"
+  },
+  {
+   "tag": "div",
+   "cls": "rounded-lg border bg-background px-3 py-4",
+   "size": "928x418",
+   "pos": "static",
+   "overflow": "visible"
+  },
+  {
+   "tag": "div",
+   "cls": "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3",
+   "size": "902x384",
+   "pos": "static",
+   "overflow": "visible"
+  },
+  {
+   "tag": "button",
+   "cls": "relative flex h-8 w-full items-center justify-between gap-2 ",
+   "size": "293x32",
+   "pos": "relative",
+   "overflow": "visible"
+  },
+  {
+   "tag": "span",
+   "cls": "min-w-0 flex-1 truncate text-[12.5px] font-medium text-foreg",
+   "size": "211x19",
+   "pos": "static",
+   "overflow": "hidden",
+   "text": "Preset"
+  },
+  {
+   "tag": "span",
+   "cls": "flex min-w-0 shrink items-center gap-1",
+   "size": "51x19",
+   "pos": "static",
+   "overflow": "visible"
+  },
+  {
+   "tag": "span",
+   "cls": "shrink-0 text-[12.5px] font-medium text-muted-foreground min",
+   "size": "33x19",
+   "pos": "static",
+   "overflow": "hidden",
+   "text": "Dawn"
+  },
+  {
+   "tag": "svg",
+   "cls": "",
+   "size": "14x14",
+   "pos": "static",
+   "overflow": "hidden"
+  },
+  {
+   "tag": "path",
+   "cls": "",
+   "size": "9x5",
+   "pos": "static",
+   "overflow": "visible",
+   "text": ""
+  },
+  {
+   "tag": "div",
+   "cls": "flex h-8 w-full shrink-0 items-center justify-between rounde",
+   "size": "293x32",
+   "pos": "static",
+   "overflow": "visible"
+  },
+  {
+   "tag": "span",
+   "cls": "text-[12.5px] font-medium text-foreground/90",
+   "size": "71x19",
+   "pos": "static",
+   "overflow": "visible",
+   "text": "Warm Color"
+  },
+  {
+   "tag": "span",
+   "cls": "flex items-center gap-2",
+   "size": "82x20",
+   "pos": "static",
+   "overflow": "visible"
+  },
+  {
+   "tag": "button",
+   "cls": "flex cursor-pointer items-center gap-2 transition-transform ",
+   "size": "82x20",
+   "pos": "static",
+   "overflow": "visible"
+  },
+  {
+   "tag": "span",
+   "cls": "text-[12.5px] font-medium text-muted-foreground",
+   "size": "54x19",
+   "pos": "static",
+   "overflow": "visible",
+   "text": "#FF9FFC"
+  },
+  {
+   "tag": "span",
+   "cls": "size-5 rounded-nest-8 border border-border/70",
+   "size": "20x20",
+   "pos": "static",
+   "overflow": "visible",
+   "text": ""
+  },
+  {
+   "tag": "div",
+   "cls": "flex h-8 w-full shrink-0 items-center justify-between rounde",
+   "size": "293x32",
+   "pos": "static",
+   "overflow": "visible"
+  },
+  {
+   "tag": "span",
+   "cls": "text-[12.5px] font-medium text-foreground/90",
+   "size": "63x19",
+   "pos": "static",
+   "overflow": "visible",
+   "text": "Cool Color"
+  },
+  {
+   "tag": "span",
+   "cls": "flex items-center gap-2",
+   "size": "83x20",
+   "pos": "static",
+   "overflow": "visible"
+  },
+  {
+   "tag": "button",
+   "cls": "flex cursor-pointer items-center gap-2 transition-transform ",
+   "size": "83x20",
+   "pos": "static",
+   "overflow": "visible"
+  },
+  {
+   "tag": "span",
+   "cls": "text-[12.5px] font-medium text-muted-foreground",
+   "size": "55x19",
+   "pos": "static",
+   "overflow": "visible",
+   "text": "#5227FF"
+  },
+  {
+   "tag": "span",
+   "cls": "size-5 rounded-nest-8 border border-border/70",
+   "size": "20x20",
+   "pos": "static",
+   "overflow": "visible",
+   "text": ""
+  },
+  {
+   "tag": "div",
+   "cls": "flex h-8 w-full shrink-0 items-center justify-between rounde",
+   "size": "293x32",
+   "pos": "static",
+   "overflow": "visible"
+  },
+  {
+   "tag": "span",
+   "cls": "text-[12.5px] font-medium text-foreground/90",
+   "size": "72x19",
+   "pos": "static",
+   "overflow": "visible",
+   "text": "Background"
+  },
+  {
+   "tag": "span",
+   "cls": "flex items-center gap-2",
+   "size": "86x20",
+   "pos": "static",
+   "overflow": "visible"
+  }
+ ],
+ "svgs": [
+  {
+   "cls": "lucide lucide-rotate-ccw h-3.5 w-3.5",
+   "viewBox": "0 0 24 24",
+   "size": "14x14",
+   "paths": 2,
+   "defs": 0,
+   "gradients": 0,
+   "firstPathD": "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
+  },
+  {
+   "cls": "lucide lucide-chevron-down size-3.5 shrink-0 text-",
+   "viewBox": "0 0 24 24",
+   "size": "14x14",
+   "paths": 1,
+   "defs": 0,
+   "gradients": 0,
+   "firstPathD": "m6 9 6 6 6-6"
+  }
+ ]
+}

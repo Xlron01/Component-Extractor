@@ -271,9 +271,11 @@
     // Optional pointer calibration: only from an actual recording with pointer data.
     window.__suidPointerModel = [];
     let pointerCalibration = { status: 'Calibration Pending', sampleCount: 0, overrides: [] };
+    let recordedCalls = null;
     try {
       const pNode = doc.getElementById('__suid_webgl_recording__');
       const pData = pNode && pNode.textContent ? JSON.parse(pNode.textContent) : null;
+      if (pData && Array.isArray(pData.log)) recordedCalls = pData.log.length;
       // Same cross-world lookup as the intelligence core above: Firefox's
       // isolated world exposes pointer-response.js's API on the sandbox global
       // (globalThis), not on the page window. A window-only lookup silently
@@ -383,6 +385,32 @@
     });
 
     result.browserObservability = await takeObservability(result.componentId, operationId);
+
+    // Unified Component Specification (SUID-SPEC-01): an additive, read-only
+    // view over what the existing engines already collected. It introduces no
+    // new collection and never replaces {html, css, mode}; each fact carries
+    // its source and evidence status, and observable-but-unexplained items stay
+    // in unknowns/unsupported instead of becoming claims.
+    try {
+      const specApi = window.SuidSpec || (typeof SuidSpec !== 'undefined' ? SuidSpec : null);
+      if (specApi && typeof specApi.build === 'function') {
+        result.spec = specApi.build({
+          componentName: (options && options.componentName) || 'Component',
+          componentIdentity: (options && options.componentIdentity) || 'unknown',
+          targetId: (options && options.targetId) || null,
+          job: (options && options.job) || null,
+          raw, detection, plan, validation,
+          pointerCalibration,
+          runtimeProbe: probe,
+          signals: {
+            recordedCalls: recordedCalls,
+            recordedFrames: null
+          }
+        });
+      }
+    } catch (err) {
+      console.warn('[SUID] spec build skipped:', err && err.message);
+    }
 
     storeEvidence({
       componentId: result.componentId,
